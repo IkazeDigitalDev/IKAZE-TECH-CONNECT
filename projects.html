@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Projects — IKAZE CONNECT</title>
+<meta name="theme-color" content="#020617">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23020617'/%3E%3Cpath d='M22 18v28M44 18 27 32l17 14' stroke='%230a6cff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#020617;
+  --surface:#0a1128;
+  --card:rgba(8,15,35,.68);
+  --card-hover:rgba(10,108,255,.12);
+  --line:rgba(255,255,255,.11);
+  --brand:#0a6cff;
+  --brand-hover:#2563eb;
+  --cyan:#06b6d4;
+  --violet:#8b5cf6;
+  --mut:#9ca3af;
+  --ok:#22c55e;
+  --warn:#f59e0b;
+  --bad:#ef4444;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:#fff;font:15px/1.55 Inter,sans-serif;min-height:100vh;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+h1,h2,h3{font-family:'Plus Jakarta Sans',sans-serif;margin:0}
+
+/* ==========================================================================
+   3D Fading Moving Robotics & Tech Background
+   ========================================================================== */
+#robotics-3d-stage{
+  position:fixed;inset:0;z-index:-4;overflow:hidden;
+  perspective:1100px;
+  background:radial-gradient(ellipse at 50% 35%,#0c1b3d 0%,#020617 75%);
+  pointer-events:none;
+}
+#robotics-3d-world{
+  position:absolute;inset:-6%;
+  transform-style:preserve-3d;
+  transition:transform .35s ease-out;
+}
+.robo-slide{
+  position:absolute;inset:0;
+  width:100%;height:100%;
+  object-fit:cover;
+  opacity:0;
+  filter:saturate(1.15) contrast(1.08) brightness(0.78);
+  will-change:transform,opacity;
+  animation:robo3dMove 36s ease-in-out infinite;
+}
+.robo-slide:nth-child(1){animation-delay:0s}
+.robo-slide:nth-child(2){animation-delay:-6s;animation-name:robo3dMoveAlt}
+.robo-slide:nth-child(3){animation-delay:-12s}
+.robo-slide:nth-child(4){animation-delay:-18s;animation-name:robo3dMoveAlt}
+.robo-slide:nth-child(5){animation-delay:-24s}
+.robo-slide:nth-child(6){animation-delay:-30s;animation-name:robo3dMoveAlt}
+
+@keyframes robo3dMove{
+  0%{
+    opacity:0;
+    transform:translate3d(-3%,2%,-140px) scale(1.18) rotateY(-5deg) rotateX(2.5deg);
+  }
+  7%{opacity:.46}
+  16.6%{
+    opacity:.46;
+    transform:translate3d(1.5%,-1%,35px) scale(1.08) rotateY(2deg) rotateX(-1deg);
+  }
+  23%{opacity:0}
+  100%{
+    opacity:0;
+    transform:translate3d(4%,-2.5%,90px) scale(1.02) rotateY(5deg) rotateX(-2deg);
+  }
+}
+
+@keyframes robo3dMoveAlt{
+  0%{
+    opacity:0;
+    transform:translate3d(3%,-2%,-140px) scale(1.18) rotateY(5deg) rotateX(-2.5deg);
+  }
+  7%{opacity:.46}
+  16.6%{
+    opacity:.46;
+    transform:translate3d(-1.5%,1%,35px) scale(1.08) rotateY(-2deg) rotateX(1deg);
+  }
+  23%{opacity:0}
+  100%{
+    opacity:0;
+    transform:translate3d(-4%,2.5%,90px) scale(1.02) rotateY(-5deg) rotateX(2deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .robo-slide{animation:none;opacity:0}
+  .robo-slide:first-child{opacity:.28}
+}
+
+#three-tech-bg{
+  position:fixed;inset:0;width:100%;height:100%;z-index:-3;pointer-events:none;
+}
+
+.bg-vignette{
+  position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(900px 520px at 80% 0%,rgba(10,108,255,.16),transparent 65%),
+    radial-gradient(700px 440px at 15% 85%,rgba(6,182,212,.12),transparent 65%),
+    linear-gradient(180deg,rgba(2,6,23,.72) 0%,rgba(2,6,23,.62) 45%,rgba(2,6,23,.9) 100%);
+}
+
+/* ==========================================================================
+   Navigation
+   ========================================================================== */
+.side{position:fixed;inset:0 auto 0 0;width:236px;padding:20px 14px;border-right:1px solid var(--line);background:rgba(2,6,23,.78);backdrop-filter:blur(16px);display:none;flex-direction:column;gap:6px;z-index:30;overflow-y:auto}
+.brand{font-weight:800;letter-spacing:.14em;font-size:14px;padding:6px 10px 18px;display:flex;align-items:center;gap:8px}
+.brand b{color:var(--brand)}
+.nv{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;color:#cbd5e1;font-weight:600;font-size:14px;transition:.2s}
+.nv:hover{background:rgba(255,255,255,.07);color:#fff}
+.nv.on{background:rgba(10,108,255,.2);color:#fff;border:1px solid rgba(10,108,255,.5)}
+.nv-sep{height:1px;background:var(--line);margin:6px 4px}
+
+.bar{position:fixed;inset:auto 0 0 0;display:flex;justify-content:space-around;background:rgba(2,6,23,.92);backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:30}
+.bar a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--mut);padding:4px 8px;border-radius:10px}
+.bar a.on{color:#fff}
+
+main{padding:18px 16px calc(92px + env(safe-area-inset-bottom));max-width:1240px;margin:0 auto;position:relative;z-index:1}
+@media(min-width:1024px){
+  .side{display:flex}
+  .bar{display:none}
+  main{margin-left:236px;max-width:none;padding:28px 36px 64px}
+}
+
+/* ==========================================================================
+   Layout & Components
+   ========================================================================== */
+.notice{background:rgba(10,108,255,.13);border:1px solid rgba(10,108,255,.38);color:#bfdbfe;padding:10px 14px;border-radius:14px;margin-bottom:18px;font-size:13px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;backdrop-filter:blur(12px)}
+.notice.err{background:rgba(239,68,68,.14);border-color:rgba(239,68,68,.45);color:#fecaca}
+
+.hero{display:flex;flex-direction:column;gap:14px;margin-bottom:18px}
+@media(min-width:768px){.hero{flex-direction:row;align-items:flex-end;justify-content:space-between}}
+.hero h1{font-size:clamp(1.85rem,4.5vw,2.75rem);font-weight:800;letter-spacing:-.025em;line-height:1.12;text-shadow:0 4px 28px rgba(0,0,0,.6)}
+.hero p{color:#cbd5e1;max-width:650px;margin:8px 0 0}
+
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 15px;border-radius:999px;font-weight:700;font-size:12px;letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--line);background:rgba(8,15,35,.72);min-height:38px;transition:.2s;backdrop-filter:blur(10px)}
+.btn:hover{border-color:var(--brand);background:rgba(10,108,255,.18)}
+.btn.p{background:var(--brand);border-color:var(--brand);box-shadow:0 0 22px rgba(10,108,255,.38)}
+.btn.p:hover{background:var(--brand-hover)}
+.btn.d{color:#fca5a5;border-color:rgba(239,68,68,.42)}
+.btn.d:hover{background:rgba(239,68,68,.15)}
+.btn.s{padding:6px 12px;min-height:32px;font-size:11px}
+.btn[disabled]{opacity:.55;pointer-events:none}
+
+input,select,textarea{width:100%;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;padding:11px 14px;outline:0}
+input:focus,select:focus,textarea:focus{border-color:var(--brand)}
+select option{background:#0a1128;color:#fff}
+label{display:block;font-size:12px;color:var(--mut);margin:12px 0 5px;font-weight:600}
+
+.toolbar{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;backdrop-filter:blur(14px);margin-bottom:16px}
+.search-wrap{position:relative;display:flex;align-items:center}
+.search-ico{left:14px;position:absolute;color:var(--mut);pointer-events:none;font-size:16px}
+.search-input{width:100%;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:14px;padding:12px 76px 12px 42px;outline:0;font-size:14px}
+.search-input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(10,108,255,.18)}
+.search-clear{position:absolute;right:10px;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;color:#cbd5e1;background:rgba(255,255,255,.1)}
+
+.controls-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:12px}
+.sort-box{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut);font-weight:600;margin:0}
+.sort-select{width:auto;min-width:170px;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:12px;font-weight:600}
+
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 6px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;border:1px solid var(--line);font-size:12px;font-weight:600;color:#cbd5e1;background:rgba(255,255,255,.04);transition:.2s}
+.chip:hover{border-color:rgba(10,108,255,.5);color:#fff}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 0 16px rgba(10,108,255,.35)}
+.chip-count{font-size:10px;padding:1px 6px;border-radius:999px;background:rgba(255,255,255,.15)}
+
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;backdrop-filter:blur(12px)}
+.stat span{font-size:12px;color:var(--mut);display:block}
+.stat b{font-size:24px;display:block;margin-top:4px;font-family:'Plus Jakarta Sans',sans-serif}
+
+h2.sec{font-size:1.15rem;margin:20px 0 12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(295px,1fr));gap:16px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;backdrop-filter:blur(14px);overflow:hidden;transition:.25s;display:flex;flex-direction:column}
+.card:hover{border-color:rgba(6,182,212,.55);background:var(--card-hover);transform:translateY(-3px);box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.cov{height:82px;background-size:cover;background-position:center;position:relative}
+.ico{position:absolute;left:14px;bottom:-18px;width:44px;height:44px;border-radius:14px;background:#0a1128;border:1px solid var(--line);display:grid;place-items:center;font-size:21px}
+.pad{padding:16px;flex:1;display:flex;flex-direction:column}
+.card h3{font-size:1.05rem;margin:14px 0 6px;line-height:1.3}
+
+.tag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700;border:1px solid var(--line);color:#cbd5e1;margin:0 5px 5px 0}
+.tag.proj{color:#67e8f9;border-color:rgba(6,182,212,.45);background:rgba(6,182,212,.12)}
+.tag.st-active{color:#86efac;border-color:rgba(34,197,94,.45);background:rgba(34,197,94,.1)}
+.tag.st-proto{color:#fcd34d;border-color:rgba(245,158,11,.45);background:rgba(245,158,11,.1)}
+.tag.st-done{color:#c4b5fd;border-color:rgba(139,92,246,.45);background:rgba(139,92,246,.1)}
+.tag.comm{color:#93c5fd;border-color:rgba(10,108,255,.45);background:rgba(10,108,255,.1)}
+.tag.stack{font-weight:600;color:#e2e8f0;background:rgba(255,255,255,.06)}
+
+.desc{color:#cbd5e1;font-size:13px;margin:6px 0 12px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.meta{color:var(--mut);font-size:12px;margin-top:auto;padding-bottom:12px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+
+.empty{text-align:center;padding:42px 18px;color:#cbd5e1;border:1px dashed var(--line);border-radius:20px;background:var(--card);backdrop-filter:blur(12px)}
+.spin{width:32px;height:32px;border:3px solid var(--line);border-top-color:var(--brand);border-radius:50%;animation:sp .8s linear infinite;margin:48px auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(8px);z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.md{background:#0a1128;border:1px solid var(--line);width:100%;max-height:94vh;overflow:auto;border-radius:22px 22px 0 0;padding:22px}
+@media(min-width:700px){.ov{align-items:center}.md{max-width:600px;border-radius:22px}}
+.g2{display:grid;gap:0 12px}@media(min-width:600px){.g2{grid-template-columns:1fr 1fr}}
+.err{color:#fca5a5;font-size:12px;margin-top:6px}
+
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:99;display:flex;flex-direction:column;gap:8px;width:max-content;max-width:92vw}
+.t{background:#0f1a3a;border:1px solid var(--line);padding:11px 16px;border-radius:14px;font-size:13px;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.t.ok{border-color:var(--ok)}
+.t.err{border-color:var(--bad)}
+</style>
+</head>
+<body>
+
+<!-- 3D Continuous Fading & Moving Robotics Background -->
+<div id="robotics-3d-stage" aria-hidden="true">
+  <div id="robotics-3d-world">
+    <img class="robo-slide" src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1920&q=80" alt="" onerror="this.style.display='none'">
+    <img class="robo-slide" src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1920&q=80" alt="" onerror="this.style.display='none'">
+    <img class="robo-slide" src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1920&q=80" alt="" onerror="this.style.display='none'">
+    <img class="robo-slide" src="https://images.unsplash.com/photo-1561557944-6e7860d1a7eb?auto=format&fit=crop&w=1920&q=80" alt="" onerror="this.style.display='none'">
+    <img class="robo-slide" src="https://images.unsplash.com/photo-1531746790731-6c087fecd65a?auto=format&fit=crop&w=1920&q=80" alt="" onerror="this.style.display='none'">
+    <img class="robo-slide" src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1920&q=80" alt="" onerror="this.style.display='none'">
+  </div>
+</div>
+<canvas id="three-tech-bg" aria-hidden="true"></canvas>
+<div class="bg-vignette" aria-hidden="true"></div>
+
+<!-- Navigation -->
+<aside class="side">
+  <a href="index.html" class="brand">IKAZE <b>CONNECT</b></a>
+  <div id="navS" style="display:flex;flex-direction:column;gap:6px"></div>
+</aside>
+<nav class="bar" id="navB"></nav>
+
+<!-- Main App -->
+<main id="app"><div class="spin" role="status" aria-label="Loading"></div></main>
+<div id="toast"></div>
+
+<script type="module">
+/* ---------- Firebase Config ---------- */
+const firebaseConfig = {
+  apiKey: "AIzaSyC8Jufh5-E714z6pEhAVfXU-IVKYJBAljE",
+  authDomain: "ikaze-tech-connect.firebaseapp.com",
+  projectId: "ikaze-tech-connect",
+  storageBucket: "ikaze-tech-connect.firebasestorage.app",
+  messagingSenderId: "22476064598",
+  appId: "1:22476064598:web:44edeef1688e7d64a1b8f7",
+  measurementId: "G-NECD5KHXWW"
+};
+
+const ADMIN_EMAILS = ['ikazedigital@gmail.com', 'admin@ikazeconnect.com', 'imenahub@gmail.com'];
+
+const NAV_SIDE = [
+  ['🏠', 'Home', 'index.html'],
+  ['🔎', 'Discover', 'discover.html'],
+  ['👥', 'Communities', 'community.html'],
+  ['🧩', 'My Groups', 'my-groups.html'],
+  ['📅', 'Meetings', 'meetings.html'],
+  ['📁', 'Projects', null],
+  ['💬', 'Member Hub', 'sign-in.html']
+];
+
+const NAV_BAR = [
+  ['🏠', 'Home', 'index.html'],
+  ['🔎', 'Discover', 'discover.html'],
+  ['👥', 'Comms', 'community.html'],
+  ['🧩', 'Groups', 'my-groups.html'],
+  ['📁', 'Projects', null]
+];
+
+const CATS = [
+  'Robotics & Automation',
+  'Artificial Intelligence',
+  'Web Development',
+  'Software Engineering',
+  'Electronics & Engineering',
+  'ICT & Digital Education',
+  'Cybersecurity',
+  'Data Science',
+  'Graphic Design & Digital Creativity',
+  'Entrepreneurship & Innovation'
+];
+
+const ICO_MAP = {
+  'Robotics & Automation': '🤖',
+  'Artificial Intelligence': '🧠',
+  'Web Development': '🌐',
+  'Software Engineering': '💻',
+  'Electronics & Engineering': '🔌',
+  'ICT & Digital Education': '🎓',
+  'Cybersecurity': '🛡️',
+  'Data Science': '📊',
+  'Graphic Design & Digital Creativity': '🎨',
+  'Entrepreneurship & Innovation': '🚀'
+};
+
+const GRAD = [
+  '#0a6cff,#06b6d4','#0891b2,#4f46e5','#2563eb,#0ea5e9','#4f46e5,#0a6cff','#059669,#06b6d4',
+  '#7c3aed,#0a6cff','#0284c7,#22c55e','#d97706,#0a6cff'
+];
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toMs = t => !t ? 0 : (typeof t.toMillis === 'function' ? t.toMillis() : (t.seconds ? t.seconds * 1000 : +new Date(t) || 0));
+const ago = t => {
+  const ms = toMs(t);
+  if (!ms) return 'just now';
+  const m = (Date.now() - ms) / 60000;
+  if (m < 1) return 'just now';
+  if (m < 60) return Math.floor(m) + 'm ago';
+  if (m < 1440) return Math.floor(m / 60) + 'h ago';
+  return new Date(ms).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+};
+const toast = (m, k = '') => {
+  const e = document.createElement('div');
+  e.className = 't ' + k;
+  e.textContent = m;
+  $('#toast').append(e);
+  setTimeout(() => e.remove(), 3600);
+};
+const cover = p => `linear-gradient(135deg,${GRAD[Math.abs((p.category || '').length + (p.title || '').length) % GRAD.length]})`;
+
+let F = {}, app, auth, db, ME = null, isAdmin = false, shellReady = false;
+let unsubs = [];
+
+const state = {
+  q: '',
+  tab: 'all', // all | robotics | software | mine
+  cat: '',
+  sort: 'newest',
+  communities: [],
+  memberships: {},
+  commProjects: [],
+  topProjects: [],
+  projects: [],
+  loadError: ''
+};
+
+/* ==========================================================================
+   3D Tech Particle & Cyber-Ring Overlay + 3D Mouse Tilt
+   ========================================================================== */
+function init3DEffects() {
+  const world = $('#robotics-3d-world');
+  if (world && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    window.addEventListener('mousemove', (e) => {
+      const rx = ((e.clientY / window.innerHeight) - 0.5) * -5;
+      const ry = ((e.clientX / window.innerWidth) - 0.5) * 7;
+      world.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+    }, { passive: true });
+  }
+
+  const canvas = $('#three-tech-bg');
+  if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  (async () => {
+    let THREE = null;
+    for (const url of ['https://esm.sh/three@0.128.0', 'https://unpkg.com/three@0.128.0/build/three.module.js']) {
+      try {
+        const mod = await import(url);
+        if (mod && mod.Scene) { THREE = mod; break; }
+      } catch {}
+    }
+    if (!THREE) return;
+
+    try {
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 200);
+      camera.position.set(0, 0, 26);
+
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+      // Floating cybernetic robotics rings & core
+      const group = new THREE.Group();
+      scene.add(group);
+
+      const core = new THREE.Mesh(
+        new THREE.IcosahedronGeometry(5.5, 1),
+        new THREE.MeshBasicMaterial({ color: 0x0a6cff, wireframe: true, transparent: true, opacity: 0.16 })
+      );
+      group.add(core);
+
+      const ring1 = new THREE.Mesh(
+        new THREE.TorusGeometry(9.5, 0.05, 8, 90),
+        new THREE.MeshBasicMaterial({ color: 0x06b6d4, transparent: true, opacity: 0.25 })
+      );
+      ring1.rotation.x = Math.PI / 3;
+      group.add(ring1);
+
+      const ring2 = new THREE.Mesh(
+        new THREE.TorusGeometry(12.2, 0.04, 8, 100),
+        new THREE.MeshBasicMaterial({ color: 0x8b5cf6, transparent: true, opacity: 0.2 })
+      );
+      ring2.rotation.y = Math.PI / 4;
+      group.add(ring2);
+
+      // 3D particles
+      const count = window.innerWidth < 700 ? 180 : 360;
+      const geo = new THREE.BufferGeometry();
+      const pos = new Float32Array(count * 3);
+      for (let i = 0; i < count; i++) {
+        pos[i * 3] = (Math.random() - 0.5) * 60;
+        pos[i * 3 + 1] = (Math.random() - 0.5) * 40;
+        pos[i * 3 + 2] = (Math.random() - 0.5) * 35;
+      }
+      geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      const pts = new THREE.Points(geo, new THREE.PointsMaterial({
+        color: 0x67e8f9, size: 0.18, transparent: true, opacity: 0.65,
+        blending: THREE.AdditiveBlending, depthWrite: false
+      }));
+      scene.add(pts);
+
+      let mx = 0, my = 0;
+      window.addEventListener('mousemove', e => {
+        mx = (e.clientX / window.innerWidth) * 2 - 1;
+        my = -(e.clientY / window.innerHeight) * 2 + 1;
+      }, { passive: true });
+
+      let raf;
+      function tick() {
+        raf = requestAnimationFrame(tick);
+        core.rotation.y += 0.0022;
+        core.rotation.x += 0.0012;
+        ring1.rotation.z += 0.0028;
+        ring2.rotation.x -= 0.0018;
+        pts.rotation.y += 0.0005;
+        camera.position.x += (mx * 2.2 - camera.position.x) * 0.03;
+        camera.position.y += (my * 1.4 - camera.position.y) * 0.03;
+        camera.lookAt(0, 0, 0);
+        renderer.render(scene, camera);
+      }
+      tick();
+
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+      window.addEventListener('beforeunload', () => { cancelAnimationFrame(raf); renderer.dispose(); });
+    } catch {}
+  })();
+}
+
+/* ==========================================================================
+   Firebase Connection & Data Loading
+   ========================================================================== */
+async function boot() {
+  init3DEffects();
+
+  try {
+    const B = 'https://www.gstatic.com/firebasejs/10.12.2/';
+    const mods = await Promise.all(['app', 'auth', 'firestore'].map(m => import(`${B}firebase-${m}.js`)));
+    mods.forEach(m => Object.assign(F, m));
+
+    app = F.getApps().length ? F.getApp() : F.initializeApp(firebaseConfig);
+    auth = F.getAuth(app);
+    try { db = F.initializeFirestore(app, { experimentalAutoDetectLongPolling: true }); }
+    catch { db = F.getFirestore(app); }
+
+    await F.setPersistence(auth, F.browserLocalPersistence).catch(() => {});
+
+    F.onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        ME = {
+          uid: user.uid,
+          email: user.email || '',
+          name: user.displayName || user.email?.split('@')[0] || 'Member'
+        };
+        try {
+          const p = await F.getDoc(F.doc(db, 'users', user.uid));
+          if (p.exists()) ME.name = p.data().name || p.data().displayName || ME.name;
+        } catch {}
+
+        isAdmin = ADMIN_EMAILS.includes(ME.email.toLowerCase());
+        if (!isAdmin) {
+          try {
+            const adm = await F.getDoc(F.doc(db, 'admins', user.uid));
+            isAdmin = adm.exists();
+          } catch {}
+        }
+      } else {
+        ME = null;
+        isAdmin = false;
+      }
+
+      startRealtime();
+    });
+
+    bindEvents();
+  } catch (err) {
+    console.error('Firebase init failed:', err);
+    state.loadError = 'Could not connect to Firebase. Check your connection and retry.';
+    renderNav();
+    renderShell();
+  }
+}
+
+function stopRealtime() {
+  unsubs.forEach(u => { try { u(); } catch {} });
+  unsubs = [];
+}
+
+function startRealtime() {
+  stopRealtime();
+  state.loadError = '';
+
+  // 1. Communities (readable by everyone)
+  try {
+    unsubs.push(F.onSnapshot(
+      F.query(F.collection(db, 'communities'), F.limit(100)),
+      async (snap) => {
+        state.communities = snap.docs
+          .map(d => ({ id: d.id, ...d.data() }))
+          .filter(c => c.status !== 'archived');
+        if (ME) await fetchCommunityProjects();
+        rebuildProjects();
+      },
+      (err) => {
+        console.warn('Communities error:', err);
+        state.loadError = 'Could not load communities from Firebase.';
+        renderDynamic();
+      }
+    ));
+  } catch {}
+
+  if (!ME) {
+    state.memberships = {};
+    state.commProjects = [];
+    state.topProjects = [];
+    rebuildProjects();
+    return;
+  }
+
+  // 2. Memberships
+  try {
+    unsubs.push(F.onSnapshot(
+      F.collection(db, 'users', ME.uid, 'communityMemberships'),
+      async (snap) => {
+        const map = {};
+        snap.forEach(d => { map[d.id] = d.data(); });
+        state.memberships = map;
+        await fetchCommunityProjects();
+        rebuildProjects();
+      },
+      () => {}
+    ));
+  } catch {}
+
+  // 3. Optional top-level /projects collection (if rules allow)
+  try {
+    unsubs.push(F.onSnapshot(
+      F.query(F.collection(db, 'projects'), F.limit(80)),
+      (snap) => {
+        state.topProjects = snap.docs.map(d => ({ id: d.id, _source: 'top', ...d.data() }));
+        rebuildProjects();
+      },
+      () => {} // silently ignored if /projects collection isn't enabled in rules
+    ));
+  } catch {}
+}
+
+async function fetchCommunityProjects() {
+  if (!ME || !state.communities.length) return;
+  const accessible = state.communities.filter(c =>
+    c.visibility === 'public' || state.memberships[c.id]?.status === 'member'
+  );
+
+  const lists = await Promise.all(accessible.map(async (c) => {
+    try {
+      const snap = await F.getDocs(F.query(
+        F.collection(db, 'communities', c.id, 'items'),
+        F.where('kind', '==', 'project'),
+        F.limit(40)
+      ));
+      return snap.docs.map(d => ({
+        id: d.id,
+        _source: 'comm',
+        communityId: c.id,
+        communityName: c.name,
+        communityRole: state.memberships[c.id]?.role || 'member',
+        category: c.category || 'Robotics & Automation',
+        ...d.data()
+      }));
+    } catch {
+      return [];
+    }
+  }));
+
+  state.commProjects = lists.flat();
+  rebuildProjects();
+}
+
+function rebuildProjects() {
+  const merged = [...state.commProjects, ...state.topProjects].map(p => ({
+    id: p._source === 'comm' ? `${p.communityId}__${p.id}` : p.id,
+    rawId: p.id,
+    source: p._source || 'comm',
+    communityId: p.communityId || '',
+    communityName: p.communityName || '',
+    communityRole: p.communityRole || 'member',
+    title: p.title || p.name || 'Untitled Project',
+    description: p.description || '',
+    category: p.category || 'Robotics & Automation',
+    status: p.status || 'Active',
+    tags: Array.isArray(p.tags) ? p.tags : [],
+    url: /^https?:\/\//.test(p.url || '') ? p.url : '',
+    by: p.by || p.ownerId || '',
+    byName: p.byName || p.ownerName || 'Member',
+    createdAt: toMs(p.createdAt) || Date.now()
+  }));
+
+  state.projects = merged;
+  renderNav();
+  if (!shellReady) renderShell();
+  else renderDynamic();
+}
+
+/* ==========================================================================
+   Rendering
+   ========================================================================== */
+function renderNav() {
+  const side = NAV_SIDE.map(([i, l, u]) =>
+    u ? `<a class="nv" href="${u}">${i} ${l}</a>` : `<a class="nv on" href="projects.html" aria-current="page">${i} ${l}</a>`
+  );
+  if (isAdmin) side.push(`<div class="nv-sep"></div><a class="nv" href="admin.html" style="color:#fcd34d">🛡️ Super Admin</a>`);
+  $('#navS').innerHTML = side.join('');
+
+  $('#navB').innerHTML = NAV_BAR.map(([i, l, u]) =>
+    `<a href="${u || 'projects.html'}" class="${u ? '' : 'on'}"><span style="font-size:19px">${i}</span>${l}</a>`
+  ).join('');
+}
+
+function joinedCommunities() {
+  return state.communities.filter(c => state.memberships[c.id]?.status === 'member');
+}
+
+function filteredProjects() {
+  const q = state.q.trim().toLowerCase();
+  let list = state.projects.slice();
+
+  if (state.tab === 'mine' && ME) {
+    list = list.filter(p => p.by === ME.uid);
+  } else if (state.tab === 'robotics') {
+    list = list.filter(p => /robot|automation|electron|hardware|iot|embed/i.test([p.category, p.title, p.description, ...(p.tags || [])].join(' ')));
+  } else if (state.tab === 'software') {
+    list = list.filter(p => /web|software|ai|intelligence|data|cyber|app|code/i.test([p.category, p.title, p.description, ...(p.tags || [])].join(' ')));
+  }
+
+  if (state.cat) {
+    list = list.filter(p => p.category === state.cat);
+  }
+
+  if (q) {
+    list = list.filter(p => [p.title, p.description, p.category, p.communityName, p.byName, p.status, ...(p.tags || [])].join(' ').toLowerCase().includes(q));
+  }
+
+  if (state.sort === 'az') list.sort((a, b) => a.title.localeCompare(b.title));
+  else if (state.sort === 'comm') list.sort((a, b) => (a.communityName || 'zzz').localeCompare(b.communityName || 'zzz'));
+  else list.sort((a, b) => b.createdAt - a.createdAt);
+
+  return list;
+}
+
+function statusClass(s) {
+  const v = (s || '').toLowerCase();
+  if (v.includes('complete') || v.includes('done')) return 'st-done';
+  if (v.includes('proto') || v.includes('progress')) return 'st-proto';
+  return 'st-active';
+}
+
+function renderCard(p) {
+  const canDelete = ME && (
+    p.by === ME.uid ||
+    isAdmin ||
+    (p.source === 'comm' && ['owner', 'moderator'].includes(p.communityRole))
+  );
+
+  return `
+    <article class="card">
+      <div class="cov" style="background-image:${cover(p)}">
+        <div class="ico">${ICO_MAP[p.category] || '🤖'}</div>
+      </div>
+      <div class="pad">
+        <h3>${esc(p.title)}</h3>
+        <div>
+          <span class="tag proj">Project</span>
+          <span class="tag ${statusClass(p.status)}">${esc(p.status)}</span>
+          <span class="tag">${esc(p.category)}</span>
+          ${p.communityName ? `<a class="tag comm" href="community.html#/c/${encodeURIComponent(p.communityId)}/projects">👥 ${esc(p.communityName)}</a>` : ''}
+        </div>
+        <p class="desc">${esc(p.description || 'Collaborative technology project in the IKAZE CONNECT network.')}</p>
+        ${p.tags.length ? `<div style="margin-bottom:10px">${p.tags.slice(0, 5).map(t => `<span class="tag stack">#${esc(t)}</span>`).join('')}</div>` : ''}
+        <div class="meta">
+          <span>Builder: <b>${esc(p.byName)}</b></span>
+          <span>${ago(p.createdAt)}</span>
+        </div>
+        <div class="row">
+          <button type="button" class="btn p s" data-act="details" data-id="${esc(p.id)}">Details</button>
+          ${p.url ? `<a class="btn s" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Open Link ↗</a>` : ''}
+          ${ME && p.by && p.by !== ME.uid ? `<a class="btn s" href="sign-in.html?chat=${encodeURIComponent(p.by)}">Message</a>` : ''}
+          ${canDelete ? `<button type="button" class="btn d s" data-act="del" data-id="${esc(p.id)}">Delete</button>` : ''}
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+function renderShell() {
+  shellReady = true;
+  $('#app').innerHTML = `
+    <div id="noticeArea"></div>
+
+    <div class="hero">
+      <div>
+        <h1>IKAZE Tech Projects</h1>
+        <p>Explore and launch real robotics, AI, software, and engineering builds across IKAZE CONNECT communities.</p>
+      </div>
+      <div class="row">
+        <a class="btn" href="community.html">👥 Communities</a>
+        <a class="btn" href="my-groups.html">🧩 My Groups</a>
+        <button type="button" class="btn p" data-act="create">＋ New Project</button>
+      </div>
+    </div>
+
+    <div class="stats-row" id="statsArea"></div>
+
+    <section class="toolbar" aria-label="Filter and search projects">
+      <div class="search-wrap">
+        <span class="search-ico" aria-hidden="true">🔍</span>
+        <input id="searchBox" class="search-input" type="search" value="${esc(state.q)}" placeholder="Search projects, robotics builds, tech stack, communities, or builders… (Ctrl+K)" autocomplete="off">
+        <button type="button" class="search-clear" id="clearSearch" style="${state.q ? '' : 'display:none'}">Clear</button>
+      </div>
+      <div class="controls-row">
+        <div class="chips" id="tabChips"></div>
+        <label class="sort-box">
+          <span>Sort:</span>
+          <select id="sortSelect" class="sort-select">
+            <option value="newest" ${state.sort === 'newest' ? 'selected' : ''}>Newest first</option>
+            <option value="az" ${state.sort === 'az' ? 'selected' : ''}>Title (A–Z)</option>
+            <option value="comm" ${state.sort === 'comm' ? 'selected' : ''}>Community</option>
+          </select>
+        </label>
+      </div>
+      <div class="chips" id="catChips" style="margin-top:8px"></div>
+    </section>
+
+    <div id="resultsArea"></div>
+  `;
+
+  const input = $('#searchBox');
+  const clear = $('#clearSearch');
+  input.addEventListener('input', () => {
+    state.q = input.value;
+    clear.style.display = state.q ? '' : 'none';
+    renderDynamic();
+  });
+  clear.addEventListener('click', () => {
+    state.q = '';
+    input.value = '';
+    clear.style.display = 'none';
+    renderDynamic();
+    input.focus();
+  });
+  $('#sortSelect').addEventListener('change', e => {
+    state.sort = e.target.value;
+    renderDynamic();
+  });
+
+  renderDynamic();
+}
+
+function renderDynamic() {
+  if (!shellReady) return;
+
+  $('#noticeArea').innerHTML = `
+    ${state.loadError ? `<div class="notice err"><span>⚠ ${esc(state.loadError)}</span><button type="button" class="btn s" data-act="retry">Retry</button></div>` : ''}
+    <div class="notice">
+      <span>
+        ${ME
+          ? `Signed in as <b>${esc(ME.name)}</b> — projects sync live with your <a href="community.html" style="text-decoration:underline;font-weight:700;">Communities</a> and <a href="discover.html" style="text-decoration:underline;font-weight:700;">Discover</a>.`
+          : `Sign in to view and publish live community projects. <a href="sign-in.html?redirect=projects.html" style="text-decoration:underline;font-weight:700;">Sign in now</a>.`}
+      </span>
+      <div class="row">
+        ${ME ? `<a class="btn s" href="sign-in.html">💬 Member Hub</a>` : `<a class="btn s p" href="sign-in.html?redirect=projects.html">Sign In / Join</a>`}
+      </div>
+    </div>
+  `;
+
+  const roboCount = state.projects.filter(p => /robot|automation|electron|hardware|iot/i.test([p.category, p.title, p.description].join(' '))).length;
+  const mineCount = ME ? state.projects.filter(p => p.by === ME.uid).length : 0;
+
+  $('#statsArea').innerHTML = `
+    <div class="stat"><span>Total Live Projects</span><b>${state.projects.length}</b></div>
+    <div class="stat"><span>Robotics &amp; Hardware</span><b>${roboCount}</b></div>
+    <div class="stat"><span>Active Communities</span><b>${state.communities.length}</b></div>
+    <div class="stat"><span>My Projects</span><b>${mineCount}</b></div>
+  `;
+
+  const tabs = [
+    ['all', 'All Projects'],
+    ['robotics', '🤖 Robotics & Hardware'],
+    ['software', '💻 Software & AI'],
+    ...(ME ? [['mine', 'My Projects']] : [])
+  ];
+  $('#tabChips').innerHTML = tabs.map(([k, l]) =>
+    `<button type="button" class="chip ${state.tab === k ? 'on' : ''}" data-act="tab" data-k="${k}">${l}</button>`
+  ).join('');
+
+  $('#catChips').innerHTML = `
+    <button type="button" class="chip ${!state.cat ? 'on' : ''}" data-act="cat" data-k="">All categories</button>
+    ${CATS.map(c => `<button type="button" class="chip ${state.cat === c ? 'on' : ''}" data-act="cat" data-k="${esc(c)}">${ICO_MAP[c] || '⚡'} ${esc(c)}</button>`).join('')}
+  `;
+
+  const list = filteredProjects();
+  $('#resultsArea').innerHTML = `
+    <h2 class="sec">
+      <span>📌 Projects</span>
+      <span class="tag">${list.length} project${list.length === 1 ? '' : 's'}</span>
+    </h2>
+    ${list.length
+      ? `<div class="grid">${list.map(renderCard).join('')}</div>`
+      : `<div class="empty">
+          ${!ME
+            ? `<p>Sign in to browse and publish live projects from IKAZE CONNECT communities.</p><a class="btn p" href="sign-in.html?redirect=projects.html">Sign In to Continue</a>`
+            : `<p>No projects match this filter yet. Launch the first one or join a community!</p>
+               <div class="row" style="justify-content:center;margin-top:12px">
+                 <button type="button" class="btn p" data-act="create">＋ New Project</button>
+                 <a class="btn" href="community.html">Explore Communities</a>
+               </div>`}
+        </div>`
+    }
+  `;
+}
+
+/* ==========================================================================
+   Modals (Details & Create)
+   ========================================================================== */
+function modal(html) {
+  const o = document.createElement('div');
+  o.className = 'ov';
+  o.innerHTML = `<div class="md" role="dialog" aria-modal="true">${html}</div>`;
+  o.onclick = e => { if (e.target === o) o.remove(); };
+  document.body.append(o);
+  return o;
+}
+
+function showDetails(id) {
+  const p = state.projects.find(x => x.id === id);
+  if (!p) return;
+
+  modal(`
+    <div class="row" style="justify-content:space-between;margin-bottom:10px">
+      <h2>${esc(p.title)}</h2>
+      <button type="button" class="btn s" data-act="close">✕</button>
+    </div>
+    <div style="margin-bottom:12px">
+      <span class="tag proj">Project</span>
+      <span class="tag ${statusClass(p.status)}">${esc(p.status)}</span>
+      <span class="tag">${esc(p.category)}</span>
+      ${p.communityName ? `<a class="tag comm" href="community.html#/c/${encodeURIComponent(p.communityId)}/projects">👥 ${esc(p.communityName)}</a>` : ''}
+    </div>
+    <p style="color:#cbd5e1;white-space:pre-wrap;line-height:1.65">${esc(p.description || 'No description provided.')}</p>
+    ${p.tags.length ? `<div style="margin:12px 0">${p.tags.map(t => `<span class="tag stack">#${esc(t)}</span>`).join('')}</div>` : ''}
+    <p style="color:var(--mut);font-size:13px">Created by <b style="color:#fff">${esc(p.byName)}</b> · ${ago(p.createdAt)}</p>
+    <div class="row" style="margin-top:16px">
+      ${p.url ? `<a class="btn p" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Open Repository / Link ↗</a>` : ''}
+      ${p.communityId ? `<a class="btn" href="community.html#/c/${encodeURIComponent(p.communityId)}/projects">Open Community</a>` : ''}
+      ${ME && p.by && p.by !== ME.uid ? `<a class="btn" href="sign-in.html?chat=${encodeURIComponent(p.by)}">Message Builder</a>` : ''}
+    </div>
+  `);
+}
+
+function openCreateModal() {
+  if (!ME) {
+    window.location.href = `sign-in.html?redirect=${encodeURIComponent('projects.html')}`;
+    return;
+  }
+
+  const joined = joinedCommunities();
+  if (!joined.length) {
+    modal(`
+      <div class="row" style="justify-content:space-between;margin-bottom:10px">
+        <h2>Join a Community First</h2>
+        <button type="button" class="btn s" data-act="close">✕</button>
+      </div>
+      <p style="color:#cbd5e1;font-size:14px;line-height:1.6">
+        Projects on IKAZE CONNECT live inside communities so teammates can collaborate, share resources, and discuss builds together.
+      </p>
+      <div class="row" style="margin-top:16px;justify-content:flex-end">
+        <button type="button" class="btn" data-act="close">Close</button>
+        <a class="btn p" href="community.html">Join a Community</a>
+      </div>
+    `);
+    return;
+  }
+
+  const o = modal(`
+    <div class="row" style="justify-content:space-between">
+      <h2>Publish a Project</h2>
+      <button type="button" class="btn s" data-act="close">✕</button>
+    </div>
+    <label>Project Title *</label>
+    <input id="pt" maxlength="100" placeholder="e.g. Autonomous Line-Following Rover">
+
+    <div class="g2">
+      <div>
+        <label>Community *</label>
+        <select id="pc">${joined.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')}</select>
+      </div>
+      <div>
+        <label>Category</label>
+        <select id="pk">${CATS.map(c => `<option>${esc(c)}</option>`).join('')}</select>
+      </div>
+      <div>
+        <label>Status</label>
+        <select id="ps">
+          <option value="In Progress">In Progress</option>
+          <option value="Active">Active</option>
+          <option value="Prototype">Prototype</option>
+          <option value="Completed">Completed</option>
+        </select>
+      </div>
+      <div>
+        <label>Repository / Live Link (https://…)</label>
+        <input id="pu" type="url" placeholder="https://github.com/...">
+      </div>
+    </div>
+
+    <label>Tech Stack / Tags (comma separated)</label>
+    <input id="ptg" placeholder="ROS2, Arduino, Python, Sensors">
+
+    <label>Description *</label>
+    <textarea id="pd" rows="3" maxlength="800" placeholder="What are you building, and what collaborators or skills do you need?"></textarea>
+
+    <div class="err" id="pe"></div>
+    <div class="row" style="margin-top:16px;justify-content:flex-end">
+      <button type="button" class="btn" data-act="close">Cancel</button>
+      <button type="button" class="btn p" id="psave">Publish Project</button>
+    </div>
+  `);
+
+  o.querySelector('#psave').onclick = async (e) => {
+    const v = id => o.querySelector('#' + id).value.trim();
+    const err = m => o.querySelector('#pe').textContent = m;
+
+    const title = v('pt');
+    const communityId = v('pc');
+    const category = v('pk');
+    const status = v('ps');
+    const url = v('pu');
+    const description = v('pd');
+    const tags = v('ptg').split(',').map(x => x.trim()).filter(Boolean).slice(0, 8);
+
+    if (title.length < 3) return err('Project title must be at least 3 characters.');
+    if (!communityId) return err('Please select a community.');
+    if (url && !/^https?:\/\//.test(url)) return err('Link must start with https:// or http://.');
+    if (description.length < 10) return err('Please add a brief project description.');
+
+    e.target.disabled = true;
+    e.target.textContent = 'Publishing…';
+
+    try {
+      await F.addDoc(F.collection(db, 'communities', communityId, 'items'), {
+        kind: 'project',
+        title,
+        url,
+        description,
+        category,
+        status,
+        tags,
+        by: ME.uid,
+        byName: ME.name,
+        createdAt: F.serverTimestamp()
+      });
+      o.remove();
+      toast('Project published to community & Discover!', 'ok');
+      await fetchCommunityProjects();
+    } catch (x) {
+      console.error(x);
+      e.target.disabled = false;
+      e.target.textContent = 'Publish Project';
+      err(x.code === 'permission-denied'
+        ? 'Permission denied. Make sure you are a member of the selected community.'
+        : 'Could not publish project. Check your connection.');
+    }
+  };
+}
+
+async function deleteProject(id) {
+  const p = state.projects.find(x => x.id === id);
+  if (!p) return;
+  if (!confirm(`Delete "${p.title}"?`)) return;
+
+  try {
+    if (p.source === 'comm' && p.communityId) {
+      await F.deleteDoc(F.doc(db, 'communities', p.communityId, 'items', p.rawId));
+    } else {
+      await F.deleteDoc(F.doc(db, 'projects', p.rawId));
+    }
+    toast('Project deleted.', 'ok');
+    await fetchCommunityProjects();
+  } catch (err) {
+    console.error(err);
+    toast(err.code === 'permission-denied' ? 'Not allowed to delete this project.' : 'Could not delete project.', 'err');
+  }
+}
+
+/* ==========================================================================
+   Global Events
+   ========================================================================== */
+function bindEvents() {
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-act]');
+    if (!btn) return;
+    const act = btn.dataset.act;
+
+    if (act === 'close') {
+      document.querySelector('.ov')?.remove();
+    } else if (act === 'create') {
+      openCreateModal();
+    } else if (act === 'details') {
+      showDetails(btn.dataset.id);
+    } else if (act === 'del') {
+      deleteProject(btn.dataset.id);
+    } else if (act === 'tab') {
+      state.tab = btn.dataset.k;
+      renderDynamic();
+    } else if (act === 'cat') {
+      state.cat = btn.dataset.k;
+      renderDynamic();
+    } else if (act === 'retry') {
+      startRealtime();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') document.querySelector('.ov')?.remove();
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      $('#searchBox')?.focus();
+    }
+  });
+
+  window.addEventListener('beforeunload', stopRealtime);
+}
+
+boot();
+</script>
+</body>
+</html>
