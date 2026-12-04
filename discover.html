@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Discover — IKAZE CONNECT</title>
+<meta name="theme-color" content="#020617">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23020617'/%3E%3Cpath d='M22 18v28M44 18 27 32l17 14' stroke='%230a6cff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#020617;
+  --surface:#0a1128;
+  --card:rgba(255,255,255,.04);
+  --card-hover:rgba(10,108,255,.08);
+  --line:rgba(255,255,255,.1);
+  --brand:#0a6cff;
+  --brand-hover:#2563eb;
+  --mut:#9ca3af;
+  --ok:#22c55e;
+  --warn:#f59e0b;
+  --bad:#ef4444;
+  --violet:#8b5cf6;
+  --cyan:#06b6d4;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:#fff;font:15px/1.55 Inter,sans-serif;min-height:100vh;overflow-x:hidden}
+body{
+  background:
+    radial-gradient(900px 520px at 82% -8%,rgba(10,108,255,.2),transparent),
+    radial-gradient(700px 420px at 12% 15%,rgba(139,92,246,.11),transparent),
+    linear-gradient(160deg,#020617,#0a1128 58%,#020617);
+}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+h1,h2,h3{font-family:'Plus Jakarta Sans',sans-serif;margin:0}
+
+/* Navigation */
+.side{position:fixed;inset:0 auto 0 0;width:236px;padding:20px 14px;border-right:1px solid var(--line);background:rgba(2,6,23,.76);backdrop-filter:blur(16px);display:none;flex-direction:column;gap:6px;z-index:30;overflow-y:auto}
+.brand{font-weight:800;letter-spacing:.14em;font-size:14px;padding:6px 10px 18px;display:flex;align-items:center;gap:8px}
+.brand b{color:var(--brand)}
+.nv{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;color:#cbd5e1;font-weight:600;font-size:14px;transition:.2s}
+.nv:hover{background:rgba(255,255,255,.06);color:#fff}
+.nv.on{background:rgba(10,108,255,.18);color:#fff;border:1px solid rgba(10,108,255,.45)}
+.nv-pill{margin-left:auto;font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;background:rgba(34,197,94,.18);color:#86efac;border:1px solid rgba(34,197,94,.4)}
+.nv-sep{height:1px;background:var(--line);margin:6px 4px}
+
+.bar{position:fixed;inset:auto 0 0 0;display:flex;justify-content:space-around;background:rgba(2,6,23,.94);backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:30}
+.bar a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--mut);padding:4px 8px;border-radius:10px;position:relative}
+.bar a.on{color:#fff}
+.bar .dot-badge{position:absolute;top:2px;right:4px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:var(--ok);color:#020617;font-size:10px;font-weight:800;display:grid;place-items:center}
+
+main{padding:18px 16px calc(92px + env(safe-area-inset-bottom));max-width:1240px;margin:0 auto}
+@media(min-width:1024px){
+  .side{display:flex}
+  .bar{display:none}
+  main{margin-left:236px;max-width:none;padding:28px 36px 64px}
+}
+
+.notice{background:rgba(10,108,255,.1);border:1px solid rgba(10,108,255,.35);color:#bfdbfe;padding:10px 14px;border-radius:12px;margin-bottom:18px;font-size:13px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.notice.err{background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.45);color:#fecaca}
+
+/* Hero & Controls */
+.hero{display:flex;flex-direction:column;gap:14px;margin-bottom:18px}
+@media(min-width:768px){.hero{flex-direction:row;align-items:flex-end;justify-content:space-between}}
+.hero h1{font-size:clamp(1.85rem,4.5vw,2.75rem);font-weight:800;letter-spacing:-.025em;line-height:1.12}
+.hero p{color:var(--mut);max-width:650px;margin:8px 0 0}
+
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 15px;border-radius:999px;font-weight:700;font-size:12px;letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--line);background:rgba(10,17,40,.65);min-height:38px;transition:.2s}
+.btn:hover{border-color:var(--brand);background:rgba(10,108,255,.14)}
+.btn.p{background:var(--brand);border-color:var(--brand);box-shadow:0 0 20px rgba(10,108,255,.32)}
+.btn.p:hover{background:var(--brand-hover)}
+.btn.s{padding:6px 12px;min-height:32px;font-size:11px}
+.btn.ok{border-color:rgba(34,197,94,.45);color:#86efac;background:rgba(34,197,94,.1)}
+.btn[disabled]{opacity:.55;pointer-events:none}
+
+/* Search & Sort Toolbar */
+.toolbar{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;backdrop-filter:blur(12px);margin-bottom:14px}
+.search-wrap{position:relative;display:flex;align-items:center}
+.search-ico{left:14px;position:absolute;color:var(--mut);pointer-events:none;font-size:16px}
+.search-input{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:12px 76px 12px 42px;outline:0;font-size:14px;transition:.2s}
+.search-input:focus{border-color:var(--brand);background:rgba(255,255,255,.07);box-shadow:0 0 0 3px rgba(10,108,255,.15)}
+.search-clear{position:absolute;right:10px;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;color:#cbd5e1;background:rgba(255,255,255,.08)}
+.search-clear:hover{background:rgba(255,255,255,.16);color:#fff}
+
+.controls-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:12px}
+.sort-box{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut);font-weight:600}
+.sort-select{width:auto;min-width:190px;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:12px;font-weight:600;outline:0}
+.sort-select:focus{border-color:var(--brand)}
+.sort-select option{background:#0a1128;color:#fff}
+
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 6px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;border:1px solid var(--line);font-size:12px;font-weight:600;color:#cbd5e1;background:var(--card);transition:.2s}
+.chip:hover{border-color:rgba(10,108,255,.45);color:#fff}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 0 16px rgba(10,108,255,.3)}
+.chip-count{font-size:10px;padding:1px 6px;border-radius:999px;background:rgba(255,255,255,.14)}
+
+/* Updates Strip */
+.updates-banner{background:linear-gradient(120deg,rgba(10,108,255,.14),rgba(34,197,94,.08));border:1px solid rgba(10,108,255,.32);border-radius:18px;padding:14px 16px;margin:14px 0 22px;display:flex;flex-direction:column;gap:10px}
+@media(min-width:768px){.updates-banner{flex-direction:row;align-items:center;justify-content:space-between}}
+.updates-title{font-weight:700;font-size:13px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.updates-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.upd-pill{font-size:12px;padding:5px 10px;border-radius:10px;background:rgba(2,6,23,.55);border:1px solid var(--line);color:#e2e8f0;display:inline-flex;align-items:center;gap:6px}
+.upd-pill:hover{border-color:var(--brand)}
+
+/* Sections & Grid */
+h2.sec{font-size:1.15rem;margin:20px 0 12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:16px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;backdrop-filter:blur(10px);overflow:hidden;transition:.25s;display:flex;flex-direction:column;position:relative}
+.card:hover{border-color:rgba(10,108,255,.55);background:var(--card-hover);transform:translateY(-3px)}
+.card.is-new{border-color:rgba(34,197,94,.42)}
+.pad{padding:16px;flex:1;display:flex;flex-direction:column}
+
+.cov{height:88px;background-size:cover;background-position:center;position:relative}
+.ico{position:absolute;left:14px;bottom:-18px;width:44px;height:44px;border-radius:14px;background:#0a1128;border:1px solid var(--line);display:grid;place-items:center;font-size:21px}
+
+.badge-row{position:absolute;top:10px;right:10px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.upd-badge{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;backdrop-filter:blur(8px)}
+.upd-badge.new{background:rgba(34,197,94,.22);color:#86efac;border:1px solid rgba(34,197,94,.55)}
+.upd-badge.updated{background:rgba(10,108,255,.28);color:#93c5fd;border:1px solid rgba(10,108,255,.6)}
+.upd-badge.seen{background:rgba(2,6,23,.72);color:var(--mut);border:1px solid var(--line)}
+
+.card h3{font-size:1.04rem;margin:14px 0 6px;line-height:1.3}
+.tag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700;border:1px solid var(--line);color:#cbd5e1;margin:0 5px 5px 0}
+.tag.kind-comm{color:#93c5fd;border-color:rgba(10,108,255,.45);background:rgba(10,108,255,.1)}
+.tag.kind-grp{color:#c4b5fd;border-color:rgba(139,92,246,.45);background:rgba(139,92,246,.1)}
+.tag.kind-proj{color:#67e8f9;border-color:rgba(6,182,212,.45);background:rgba(6,182,212,.1)}
+.tag.kind-meet{color:#fcd34d;border-color:rgba(245,158,11,.45);background:rgba(245,158,11,.1)}
+.tag.pub{color:#86efac;border-color:rgba(34,197,94,.38)}
+.tag.prv{color:#fcd34d;border-color:rgba(245,158,11,.38)}
+
+.desc{color:#cbd5e1;font-size:13px;margin:6px 0 12px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.update-note{font-size:12px;color:#a7f3d0;background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.22);border-radius:10px;padding:7px 10px;margin-bottom:12px}
+.meta{color:var(--mut);font-size:12px;margin-top:auto;padding-bottom:12px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+
+.empty{text-align:center;padding:42px 18px;color:var(--mut);border:1px dashed var(--line);border-radius:20px;background:rgba(255,255,255,.02)}
+.spin{width:32px;height:32px;border:3px solid var(--line);border-top-color:var(--brand);border-radius:50%;animation:sp .8s linear infinite;margin:48px auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:99;display:flex;flex-direction:column;gap:8px;width:max-content;max-width:92vw}
+.t{background:#0f1a3a;border:1px solid var(--line);padding:11px 16px;border-radius:14px;font-size:13px;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.t.ok{border-color:var(--ok)}
+.t.err{border-color:var(--bad)}
+</style>
+</head>
+<body>
+<aside class="side">
+  <a href="index.html" class="brand">IKAZE <b>CONNECT</b></a>
+  <div id="navS" style="display:flex;flex-direction:column;gap:6px"></div>
+</aside>
+<nav class="bar" id="navB"></nav>
+<main id="app"><div class="spin" role="status" aria-label="Loading"></div></main>
+<div id="toast"></div>
+
+<script type="module">
+/* ---------- Firebase Configuration ---------- */
+const firebaseConfig = {
+  apiKey: "AIzaSyC8Jufh5-E714z6pEhAVfXU-IVKYJBAljE",
+  authDomain: "ikaze-tech-connect.firebaseapp.com",
+  projectId: "ikaze-tech-connect",
+  storageBucket: "ikaze-tech-connect.firebasestorage.app",
+  messagingSenderId: "22476064598",
+  appId: "1:22476064598:web:44edeef1688e7d64a1b8f7",
+  measurementId: "G-NECD5KHXWW"
+};
+
+const ADMIN_EMAILS = ['ikazedigital@gmail.com', 'admin@ikazeconnect.com', 'imenahub@gmail.com'];
+
+const NAV_SIDE = [
+  ['🏠', 'Home', 'index.html'],
+  ['🔎', 'Discover', null],
+  ['👥', 'Communities', 'community.html'],
+  ['🧩', 'My Groups', 'my-groups.html'],
+  ['📅', 'Meetings', 'meetings.html'],
+  ['📁', 'Projects', 'projects.html'],
+  ['💬', 'Member Hub', 'sign-in.html']
+];
+
+const NAV_BAR = [
+  ['🏠', 'Home', 'index.html'],
+  ['🔎', 'Discover', null],
+  ['👥', 'Comms', 'community.html'],
+  ['🧩', 'Groups', 'my-groups.html'],
+  ['📅', 'Meetings', 'meetings.html']
+];
+
+const DEFAULT_CATS = [
+  'Artificial Intelligence',
+  'Robotics & Automation',
+  'Web Development',
+  'Software Engineering',
+  'ICT & Digital Education',
+  'Cybersecurity',
+  'Data Science',
+  'Graphic Design & Digital Creativity',
+  'Electronics & Engineering',
+  'Entrepreneurship & Innovation'
+];
+const ICO_MAP = {
+  'Artificial Intelligence': '🤖',
+  'Robotics & Automation': '⚙️',
+  'Web Development': '🌐',
+  'Software Engineering': '💻',
+  'ICT & Digital Education': '🎓',
+  'Cybersecurity': '🛡️',
+  'Data Science': '📊',
+  'Graphic Design & Digital Creativity': '🎨',
+  'Electronics & Engineering': '🔌',
+  'Entrepreneurship & Innovation': '🚀',
+  'Technology': '💻',
+  'Design & Creative': '🎨',
+  'Business & Startups': '🚀',
+  'Community & Events': '👥',
+  'Education & Study': '🎓',
+  'Meetings & Events': '📅',
+  'Projects': '📁'
+};
+const GRAD = [
+  '#0a6cff,#7c3aed','#0891b2,#0a6cff','#2563eb,#0ea5e9','#4f46e5,#0a6cff','#059669,#0a6cff',
+  '#b91c1c,#4f46e5','#7c3aed,#db2777','#db2777,#f59e0b','#d97706,#0a6cff','#0a6cff,#22c55e'
+];
+
+const DAY_MS = 86400000;
+const NEW_WINDOW_MS = 7 * DAY_MS;
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toMs = t => !t ? 0 : (typeof t.toMillis === 'function' ? t.toMillis() : (t.seconds ? t.seconds * 1000 : +new Date(t) || 0));
+const ago = t => {
+  const ms = toMs(t);
+  if (!ms) return 'recently';
+  const m = (Date.now() - ms) / 60000;
+  if (m < 1) return 'just now';
+  if (m < 60) return Math.floor(m) + 'm ago';
+  if (m < 1440) return Math.floor(m / 60) + 'h ago';
+  return new Date(ms).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+};
+const fmtFuture = t => {
+  const ms = toMs(t);
+  if (!ms) return '';
+  return new Date(ms).toLocaleString([], { weekday: 'short', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+};
+const toast = (m, k = '') => {
+  const e = document.createElement('div');
+  e.className = 't ' + k;
+  e.textContent = m;
+  $('#toast').append(e);
+  setTimeout(() => e.remove(), 3500);
+};
+const catIco = cat => ICO_MAP[cat] || '⚡';
+const cover = item => /^https:\/\//.test(item.coverUrl || '')
+  ? `url(${esc(item.coverUrl)})`
+  : `linear-gradient(135deg,${GRAD[Math.abs(String(item.category || '').length + String(item.name || '').length) % GRAD.length]})`;
+
+let F = {}, app, auth, db, ME = null, isAdmin = false, loadError = '';
+let shellRendered = false;
+let unsubs = [];
+
+const state = {
+  q: '',
+  kind: 'all',      // all | updates | community | group | project | meeting
+  cat: '',
+  sort: 'newest',   // newest | popular | az
+  communities: [],
+  groups: [],
+  projects: [],
+  meetings: [],
+  items: [],
+  memberships: {},
+  seenMap: {}
+};
+
+async function boot() {
+  try {
+    const B = 'https://www.gstatic.com/firebasejs/10.12.2/';
+    const mods = await Promise.all(['app', 'auth', 'firestore'].map(m => import(`${B}firebase-${m}.js`)));
+    mods.forEach(m => Object.assign(F, m));
+
+    app = F.getApps().length ? F.getApp() : F.initializeApp(firebaseConfig);
+    auth = F.getAuth(app);
+    try { db = F.initializeFirestore(app, { experimentalAutoDetectLongPolling: true }); }
+    catch { db = F.getFirestore(app); }
+
+    await F.setPersistence(auth, F.browserLocalPersistence).catch(() => {});
+
+    F.onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        ME = {
+          uid: user.uid,
+          email: user.email || '',
+          name: user.displayName || user.email?.split('@')[0] || 'Member',
+          photo: user.photoURL || ''
+        };
+        try {
+          const p = await F.getDoc(F.doc(db, 'users', user.uid));
+          if (p.exists()) {
+            const d = p.data();
+            ME.name = d.name || d.displayName || ME.name;
+            ME.photo = /^https:\/\//.test(d.photo || '') ? d.photo : ME.photo;
+          }
+        } catch {}
+        isAdmin = ADMIN_EMAILS.includes(ME.email.toLowerCase());
+        if (!isAdmin) {
+          try {
+            const adm = await F.getDoc(F.doc(db, 'admins', user.uid));
+            isAdmin = adm.exists();
+          } catch {}
+        }
+      } else {
+        ME = null;
+        isAdmin = false;
+      }
+
+      loadSeenState();
+      startRealtimeListeners();
+    });
+
+    bindGlobalEvents();
+  } catch (err) {
+    console.error('Firebase boot error:', err);
+    loadError = 'Could not connect to Firebase. Check your connection and retry.';
+    renderNav();
+    renderShell();
+  }
+}
+
+function stopListeners() {
+  unsubs.forEach(u => { try { u(); } catch {} });
+  unsubs = [];
+}
+
+function startRealtimeListeners() {
+  stopListeners();
+  loadError = '';
+
+  // 1. Live Communities (publicly readable)
+  try {
+    const uComms = F.onSnapshot(
+      F.query(F.collection(db, 'communities'), F.limit(100)),
+      async (snap) => {
+        state.communities = snap.docs
+          .map(d => ({ id: d.id, ...d.data() }))
+          .filter(c => c.status !== 'archived');
+        rebuildItems();
+        if (ME) await loadCommunityProjects();
+      },
+      (err) => {
+        console.warn('Communities listener:', err);
+        loadError = err?.code === 'permission-denied'
+          ? 'Unable to read communities due to Firestore rules.'
+          : 'Could not load communities from Firebase.';
+        renderDynamic();
+      }
+    );
+    unsubs.push(uComms);
+  } catch (e) { console.warn(e); }
+
+  if (!ME) {
+    state.groups = [];
+    state.meetings = [];
+    state.projects = [];
+    state.memberships = {};
+    rebuildItems();
+    return;
+  }
+
+  // 2. Live User Community Memberships
+  try {
+    const uMine = F.onSnapshot(
+      F.collection(db, 'users', ME.uid, 'communityMemberships'),
+      async (snap) => {
+        const mem = {};
+        snap.forEach(d => { mem[d.id] = d.data()?.status || 'member'; });
+        state.memberships = mem;
+        rebuildItems();
+        await loadCommunityProjects();
+      },
+      (err) => console.warn('Memberships listener:', err)
+    );
+    unsubs.push(uMine);
+  } catch (e) {}
+
+  // 3. Live Groups
+  try {
+    const uGroups = F.onSnapshot(
+      F.query(F.collection(db, 'groups'), F.limit(100)),
+      (snap) => {
+        state.groups = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        rebuildItems();
+      },
+      (err) => console.warn('Groups listener:', err)
+    );
+    unsubs.push(uGroups);
+  } catch (e) {}
+
+  // 4. Live Upcoming Meetings
+  try {
+    const uMeets = F.onSnapshot(
+      F.query(F.collection(db, 'meetings'), F.limit(100)),
+      (snap) => {
+        const now = Date.now();
+        state.meetings = snap.docs
+          .map(d => ({ id: d.id, ...d.data() }))
+          .filter(m => m.status !== 'cancelled' && ((m.startsAt || 0) + (m.duration || 60) * 60000) >= now);
+        rebuildItems();
+      },
+      (err) => console.warn('Meetings listener:', err)
+    );
+    unsubs.push(uMeets);
+  } catch (e) {}
+
+  // 5. Top-level Projects collection (optional, if present in Firestore)
+  try {
+    const uTopProj = F.onSnapshot(
+      F.query(F.collection(db, 'projects'), F.limit(60)),
+      (snap) => {
+        const top = snap.docs.map(d => ({ id: d.id, _source: 'top', ...d.data() }));
+        mergeProjects(top, 'top');
+      },
+      () => {} // silently ignore if top-level /projects is absent or restricted
+    );
+    unsubs.push(uTopProj);
+  } catch (e) {}
+}
+
+let topProjectsCache = [];
+let commProjectsCache = [];
+
+function mergeProjects(list, source) {
+  if (source === 'top') topProjectsCache = list;
+  if (source === 'comm') commProjectsCache = list;
+  state.projects = [...topProjectsCache, ...commProjectsCache];
+  rebuildItems();
+}
+
+async function loadCommunityProjects() {
+  if (!ME || !state.communities.length) return;
+  const accessible = state.communities.filter(c =>
+    c.visibility === 'public' || state.memberships[c.id] === 'member' || state.memberships[c.id] === 'admin'
+  );
+
+  const results = await Promise.all(accessible.map(async (c) => {
+    try {
+      const snap = await F.getDocs(F.query(
+        F.collection(db, 'communities', c.id, 'items'),
+        F.where('kind', '==', 'project'),
+        F.limit(30)
+      ));
+      return snap.docs.map(d => ({
+        id: d.id,
+        _source: 'comm',
+        communityId: c.id,
+        communityName: c.name,
+        category: c.category || 'Projects',
+        ...d.data()
+      }));
+    } catch {
+      return [];
+    }
+  }));
+
+  mergeProjects(results.flat(), 'comm');
+}
+
+function rebuildItems() {
+  const commMap = {};
+  state.communities.forEach(c => { commMap[c.id] = c; });
+
+  const commItems = state.communities.map(c => {
+    const createdMs = toMs(c.createdAt) || Date.now();
+    const updatedMs = toMs(c.updatedAt) || createdMs;
+    return {
+      id: c.id,
+      kind: 'community',
+      name: c.name || 'Untitled Community',
+      category: c.category || 'Entrepreneurship & Innovation',
+      visibility: c.visibility || 'public',
+      approval: c.approval || 'auto',
+      memberCount: c.memberCount || 0,
+      ownerName: c.ownerName || 'Member',
+      description: c.description || '',
+      tags: Array.isArray(c.tags) ? c.tags : [],
+      coverUrl: c.coverUrl || '',
+      createdAt: createdMs,
+      updatedAt: updatedMs,
+      updateNote: c.latestUpdate || ((Date.now() - createdMs) <= NEW_WINDOW_MS ? 'New community' : ''),
+      href: `community.html#/c/${encodeURIComponent(c.id)}`
+    };
+  });
+
+  const grpItems = state.groups.map(g => {
+    const members = Array.isArray(g.members) ? g.members : [];
+    const createdMs = toMs(g.createdAt) || Date.now();
+    const updatedMs = toMs(g.updatedAt) || createdMs;
+    const parentComm = g.communityId ? commMap[g.communityId] : null;
+    return {
+      id: g.id,
+      kind: 'group',
+      name: g.name || 'Untitled Group',
+      category: g.category || 'Software Engineering',
+      visibility: 'public',
+      memberCount: g.memberCount ?? members.length,
+      members,
+      communityId: g.communityId || null,
+      communityName: parentComm?.name || '',
+      ownerName: g.creatorName || g.ownerName || 'Member',
+      description: g.description || '',
+      tags: Array.isArray(g.tags) ? g.tags : [],
+      coverUrl: g.coverUrl || '',
+      createdAt: createdMs,
+      updatedAt: updatedMs,
+      updateNote: g.latestUpdate || ((Date.now() - createdMs) <= NEW_WINDOW_MS ? 'New group' : ''),
+      href: `my-groups.html?group=${encodeURIComponent(g.id)}`
+    };
+  });
+
+  const projItems = state.projects.map(p => {
+    const createdMs = toMs(p.createdAt) || Date.now();
+    const updatedMs = toMs(p.updatedAt) || createdMs;
+    const isCommProj = p._source === 'comm' && p.communityId;
+    return {
+      id: isCommProj ? `${p.communityId}_${p.id}` : p.id,
+      rawId: p.id,
+      kind: 'project',
+      name: p.title || p.name || 'Untitled Project',
+      category: p.category || 'Projects',
+      visibility: 'public',
+      memberCount: Array.isArray(p.members) ? p.members.length : (p.memberCount || 1),
+      ownerName: p.byName || p.ownerName || p.creatorName || 'Member',
+      description: p.description || (p.communityName ? `Project inside ${p.communityName}` : 'Community technology project'),
+      url: /^https?:\/\//.test(p.url || '') ? p.url : '',
+      communityId: p.communityId || null,
+      communityName: p.communityName || '',
+      tags: Array.isArray(p.tags) ? p.tags : [],
+      coverUrl: p.coverUrl || '',
+      createdAt: createdMs,
+      updatedAt: updatedMs,
+      updateNote: (Date.now() - createdMs) <= NEW_WINDOW_MS ? 'New project' : '',
+      href: isCommProj
+        ? `community.html#/c/${encodeURIComponent(p.communityId)}/projects`
+        : `projects.html`
+    };
+  });
+
+  const meetItems = state.meetings
+    .filter(m => {
+      if (!m.communityId) return true;
+      const st = state.memberships[m.communityId];
+      if (st === 'member' || st === 'admin') return true;
+      return commMap[m.communityId]?.visibility === 'public';
+    })
+    .map(m => {
+      const attendees = Array.isArray(m.attendees) ? m.attendees : [];
+      const createdMs = toMs(m.createdAt) || m.startsAt || Date.now();
+      const parentComm = m.communityId ? commMap[m.communityId] : null;
+      return {
+        id: m.id,
+        kind: 'meeting',
+        name: m.title || 'Scheduled Meeting',
+        category: parentComm?.category || 'Meetings & Events',
+        visibility: m.type === 'online' ? 'public' : 'private',
+        meetType: m.type || 'online',
+        startsAt: m.startsAt || 0,
+        capacity: m.capacity || 100,
+        memberCount: attendees.length,
+        attendees,
+        communityId: m.communityId || null,
+        communityName: parentComm?.name || '',
+        ownerName: m.hostName || 'Host',
+        description: m.description || `Scheduled for ${fmtFuture(m.startsAt)}`,
+        tags: [],
+        coverUrl: '',
+        createdAt: createdMs,
+        updatedAt: createdMs,
+        updateNote: `Starts ${fmtFuture(m.startsAt)}`,
+        href: 'meetings.html'
+      };
+    });
+
+  state.items = [...commItems, ...grpItems, ...projItems, ...meetItems];
+
+  renderNav();
+  if (!shellRendered) {
+    renderShell();
+  } else {
+    renderDynamic();
+  }
+}
+
+async function joinCommunity(commId) {
+  const item = state.items.find(x => x.kind === 'community' && x.id === commId);
+  if (!item) return;
+
+  if (!ME) {
+    window.location.href = `sign-in.html?redirect=${encodeURIComponent('discover.html')}`;
+    return;
+  }
+
+  const isAutoPublic = item.visibility === 'public' && item.approval === 'auto';
+  const memberRef = F.doc(db, 'communities', item.id, 'members', ME.uid);
+  const reqRef = F.doc(db, 'communities', item.id, 'requests', ME.uid);
+  const mineRef = F.doc(db, 'users', ME.uid, 'communityMemberships', item.id);
+  const commRef = F.doc(db, 'communities', item.id);
+
+  await F.runTransaction(db, async tx => {
+    const [mSnap, rSnap] = await Promise.all([tx.get(memberRef), tx.get(reqRef)]);
+    if (mSnap.exists() || rSnap.exists()) return;
+
+    const meta = { name: item.name, category: item.category, at: F.serverTimestamp() };
+    if (isAutoPublic) {
+      tx.set(memberRef, {
+        uid: ME.uid,
+        name: ME.name,
+        photo: ME.photo,
+        role: 'member',
+        joinedAt: F.serverTimestamp()
+      });
+      tx.update(commRef, { memberCount: F.increment(1) });
+      tx.set(mineRef, { ...meta, status: 'member', role: 'member' });
+    } else {
+      tx.set(reqRef, {
+        uid: ME.uid,
+        name: ME.name,
+        photo: ME.photo,
+        createdAt: F.serverTimestamp()
+      });
+      tx.set(mineRef, { ...meta, status: 'pending', role: 'member' });
+    }
+  });
+
+  markItemSeen('community', item.id);
+  toast(isAutoPublic ? `Joined ${item.name}!` : `Join request sent for ${item.name}.`, 'ok');
+}
+
+function seenStorageKey() {
+  return `ikaze_discover_seen_${ME?.uid || 'guest'}`;
+}
+
+function loadSeenState() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(seenStorageKey()) || '{}');
+    state.seenMap = parsed.seenMap || {};
+  } catch {
+    state.seenMap = {};
+  }
+}
+
+function saveSeenState() {
+  try {
+    localStorage.setItem(seenStorageKey(), JSON.stringify({ seenMap: state.seenMap }));
+  } catch {}
+}
+
+function updateStatus(item) {
+  const createdMs = toMs(item.createdAt);
+  const updatedMs = toMs(item.updatedAt) || createdMs;
+  const latestActivity = Math.max(createdMs, updatedMs);
+  const isRecent = (Date.now() - latestActivity) <= NEW_WINDOW_MS;
+  const seenAt = state.seenMap[item.kind + ':' + item.id] || 0;
+  const hasUnreadUpdate = isRecent && seenAt < latestActivity;
+  const isBrandNew = (Date.now() - createdMs) <= NEW_WINDOW_MS;
+
+  return {
+    latestActivity,
+    isRecent,
+    hasUnreadUpdate,
+    badgeType: hasUnreadUpdate ? (isBrandNew ? 'new' : 'updated') : (isRecent ? 'seen' : null),
+    badgeText: hasUnreadUpdate ? (isBrandNew ? 'NEW' : 'UPDATED') : (isRecent ? 'SEEN' : '')
+  };
+}
+
+function markItemSeen(kind, id) {
+  state.seenMap[kind + ':' + id] = Date.now();
+  saveSeenState();
+}
+
+function markAllUpdatesSeen() {
+  const now = Date.now();
+  state.items.forEach(item => {
+    if (updateStatus(item).isRecent) {
+      state.seenMap[item.kind + ':' + item.id] = now;
+    }
+  });
+  saveSeenState();
+  renderNav();
+  renderDynamic();
+  toast('All recent updates marked as seen.', 'ok');
+}
+
+function getFilteredAndSorted() {
+  const q = state.q.trim().toLowerCase();
+  let list = state.items.slice();
+
+  if (state.kind === 'community') list = list.filter(x => x.kind === 'community');
+  else if (state.kind === 'group') list = list.filter(x => x.kind === 'group');
+  else if (state.kind === 'project') list = list.filter(x => x.kind === 'project');
+  else if (state.kind === 'meeting') list = list.filter(x => x.kind === 'meeting');
+  else if (state.kind === 'updates') list = list.filter(x => updateStatus(x).isRecent);
+
+  if (state.cat) list = list.filter(x => x.category === state.cat);
+
+  if (q) {
+    list = list.filter(x => {
+      const hay = [
+        x.name,
+        x.description,
+        x.category,
+        x.ownerName,
+        x.communityName,
+        x.updateNote,
+        x.kind,
+        ...(x.tags || [])
+      ].join(' ').toLowerCase();
+      return hay.includes(q);
+    });
+  }
+
+  if (state.sort === 'newest') {
+    list.sort((a, b) => (toMs(b.createdAt) || updateStatus(b).latestActivity) - (toMs(a.createdAt) || updateStatus(a).latestActivity));
+  } else if (state.sort === 'popular') {
+    list.sort((a, b) => (b.memberCount || 0) - (a.memberCount || 0));
+  } else if (state.sort === 'az') {
+    list.sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+  }
+
+  return list;
+}
+
+function renderNav() {
+  const unreadCount = state.items.filter(x => updateStatus(x).hasUnreadUpdate).length;
+
+  const sideLinks = NAV_SIDE.map(([icon, label, href]) => {
+    const pill = label === 'Discover' && unreadCount > 0
+      ? `<span class="nv-pill">${unreadCount} NEW</span>`
+      : '';
+    return href
+      ? `<a class="nv" href="${href}">${icon} ${label}${pill}</a>`
+      : `<a class="nv on" href="discover.html" aria-current="page">${icon} ${label}${pill}</a>`;
+  });
+
+  if (isAdmin) {
+    sideLinks.push(`<div class="nv-sep"></div><a class="nv" href="admin.html" style="color:#fcd34d">🛡️ Super Admin</a>`);
+  }
+
+  $('#navS').innerHTML = sideLinks.join('');
+
+  $('#navB').innerHTML = NAV_BAR.map(([icon, label, href]) => {
+    const isCurrent = !href;
+    const badge = label === 'Discover' && unreadCount > 0
+      ? `<span class="dot-badge">${unreadCount}</span>`
+      : '';
+    return `<a href="${href || 'discover.html'}" class="${isCurrent ? 'on' : ''}">${badge}<span style="font-size:19px">${icon}</span>${label}</a>`;
+  }).join('');
+}
+
+function renderActionButtons(item, st) {
+  if (item.kind === 'group') {
+    const isMember = ME && Array.isArray(item.members) && item.members.includes(ME.uid);
+    return `<a class="btn ${isMember ? 'ok' : (st.hasUnreadUpdate ? 'p' : '')}" href="${esc(item.href)}" data-open-kind="group" data-open-id="${esc(item.id)}">${isMember ? '✓ Open Group Chat' : 'Join & Open Group'}</a>`;
+  }
+
+  if (item.kind === 'project') {
+    return `<a class="btn p" href="${esc(item.href)}" data-open-kind="project" data-open-id="${esc(item.id)}">Open Project</a>` +
+      (item.url ? `<a class="btn s" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">Resource ↗</a>` : '');
+  }
+
+  if (item.kind === 'meeting') {
+    const isGoing = ME && Array.isArray(item.attendees) && item.attendees.includes(ME.uid);
+    return `<a class="btn ${isGoing ? 'ok' : 'p'}" href="meetings.html" data-open-kind="meeting" data-open-id="${esc(item.id)}">${isGoing ? '✓ Going · Meetings' : 'View & RSVP'}</a>`;
+  }
+
+  // Community actions
+  const memStatus = state.memberships[item.id];
+  if (memStatus === 'member' || memStatus === 'admin') {
+    return `<a class="btn ok" href="${esc(item.href)}" data-open-kind="community" data-open-id="${esc(item.id)}">✓ Joined · Open</a>`;
+  }
+  if (memStatus === 'pending') {
+    return `<a class="btn" href="${esc(item.href)}" data-open-kind="community" data-open-id="${esc(item.id)}">Pending Approval</a>`;
+  }
+  if (ME) {
+    const label = item.visibility === 'public' && item.approval === 'auto' ? 'Join Community' : 'Request to Join';
+    return `<button type="button" class="btn p" data-act="joinComm" data-id="${esc(item.id)}">${label}</button>
+            <a class="btn s" href="${esc(item.href)}" data-open-kind="community" data-open-id="${esc(item.id)}">Open</a>`;
+  }
+  return `<a class="btn" href="sign-in.html?redirect=${encodeURIComponent('discover.html')}">Sign in to Join</a>
+          <a class="btn s" href="${esc(item.href)}">Preview</a>`;
+}
+
+function renderCard(item) {
+  const st = updateStatus(item);
+  const kindMeta = {
+    community: ['👥 Community', 'kind-comm'],
+    group: ['🧩 Group', 'kind-grp'],
+    project: ['📁 Project', 'kind-proj'],
+    meeting: ['📅 Meeting', 'kind-meet']
+  }[item.kind] || ['⚡ Item', 'kind-comm'];
+
+  const badgeHtml = st.badgeType ? `<span class="upd-badge ${st.badgeType}">${st.badgeText}</span>` : '';
+
+  const visTag = item.kind === 'meeting'
+    ? `<span class="tag ${item.meetType === 'online' ? 'pub' : 'prv'}">${item.meetType === 'online' ? 'Online' : 'In person'}</span>`
+    : `<span class="tag ${item.visibility === 'private' ? 'prv' : 'pub'}">${item.visibility === 'private' ? 'Private' : 'Public'}</span>`;
+
+  const countLabel = item.kind === 'meeting'
+    ? `👥 ${item.memberCount || 0}/${item.capacity || 100} going · Host: ${esc(item.ownerName)}`
+    : item.kind === 'project'
+      ? `by ${esc(item.ownerName)}${item.communityName ? ' · in ' + esc(item.communityName) : ''}`
+      : `👥 ${item.memberCount || 0} members · by ${esc(item.ownerName)}`;
+
+  const titleLink = `<a href="${esc(item.href)}" data-open-kind="${item.kind}" data-open-id="${esc(item.id)}">${esc(item.name)}</a>`;
+
+  return `
+    <article class="card ${st.hasUnreadUpdate ? 'is-new' : ''}">
+      <div class="cov" style="background-image:${cover(item)}">
+        <div class="ico">${catIco(item.category)}</div>
+        <div class="badge-row">${badgeHtml}</div>
+      </div>
+      <div class="pad">
+        <h3>${titleLink}</h3>
+        <div>
+          <span class="tag ${kindMeta[1]}">${kindMeta[0]}</span>
+          ${visTag}
+          <span class="tag">${esc(item.category)}</span>
+          ${item.communityName && item.kind === 'group' ? `<span class="tag">👥 ${esc(item.communityName)}</span>` : ''}
+        </div>
+        <p class="desc">${esc(item.description)}</p>
+        ${item.updateNote ? `<div class="update-note">⚡ ${esc(item.updateNote)} · ${item.kind === 'meeting' ? esc(fmtFuture(item.startsAt)) : ago(st.latestActivity)}</div>` : ''}
+        <div class="meta">
+          <span>${countLabel}</span>
+          <span>${item.kind === 'meeting' ? fmtFuture(item.startsAt) : ago(item.createdAt)}</span>
+        </div>
+        <div class="row">
+          ${renderActionButtons(item, st)}
+          ${st.hasUnreadUpdate ? `<button type="button" class="btn s" data-act="markOne" data-kind="${item.kind}" data-id="${esc(item.id)}">Mark seen</button>` : ''}
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+function renderShell() {
+  shellRendered = true;
+  $('#app').innerHTML = `
+    <div id="topNoticeArea"></div>
+
+    <div class="hero">
+      <div>
+        <h1>Discover IKAZE CONNECT</h1>
+        <p>Live communities, groups, projects, and upcoming meetings directly from our network.</p>
+      </div>
+      <div class="row">
+        <a class="btn" href="community.html">👥 Communities</a>
+        <a class="btn" href="my-groups.html">🧩 My Groups</a>
+        <a class="btn" href="meetings.html">📅 Meetings</a>
+        <a class="btn p" href="projects.html">📁 Projects</a>
+      </div>
+    </div>
+
+    <section class="toolbar" aria-label="Search and filter controls">
+      <div class="search-wrap">
+        <span class="search-ico" aria-hidden="true">🔍</span>
+        <input
+          id="searchBox"
+          class="search-input"
+          type="search"
+          value="${esc(state.q)}"
+          placeholder="Search communities, groups, projects, meetings, or tags… (Ctrl+K)"
+          aria-label="Search IKAZE CONNECT"
+          autocomplete="off"
+        >
+        <button type="button" class="search-clear ${state.q ? '' : 'hidden'}" id="clearSearch" style="${state.q ? '' : 'display:none'}">Clear</button>
+      </div>
+
+      <div class="controls-row">
+        <div class="chips" id="kindChipsArea" role="tablist" aria-label="Filter by type"></div>
+        <label class="sort-box">
+          <span>Sort:</span>
+          <select id="sortSelect" class="sort-select" aria-label="Sort results">
+            <option value="newest" ${state.sort === 'newest' ? 'selected' : ''}>Newest to oldest</option>
+            <option value="popular" ${state.sort === 'popular' ? 'selected' : ''}>Most members / going</option>
+            <option value="az" ${state.sort === 'az' ? 'selected' : ''}>Name (A–Z)</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="chips" id="catChipsArea" aria-label="Filter by category" style="margin-top:8px"></div>
+    </section>
+
+    <div id="updatesBannerArea"></div>
+    <div id="resultsArea"></div>
+  `;
+
+  const input = $('#searchBox');
+  const clearBtn = $('#clearSearch');
+
+  input.addEventListener('input', () => {
+    state.q = input.value;
+    clearBtn.style.display = state.q ? '' : 'none';
+    renderDynamic();
+  });
+
+  clearBtn.addEventListener('click', () => {
+    state.q = '';
+    input.value = '';
+    clearBtn.style.display = 'none';
+    renderDynamic();
+    input.focus();
+  });
+
+  $('#sortSelect').addEventListener('change', e => {
+    state.sort = e.target.value;
+    renderDynamic();
+  });
+
+  renderDynamic();
+}
+
+function renderDynamic() {
+  if (!shellRendered) return;
+
+  // 1. Notice area
+  const noticeArea = $('#topNoticeArea');
+  if (noticeArea) {
+    noticeArea.innerHTML = `
+      ${loadError ? `
+        <div class="notice err">
+          <span>⚠ ${esc(loadError)}</span>
+          <button type="button" class="btn s" data-act="retry">Retry</button>
+        </div>
+      ` : ''}
+      <div class="notice">
+        <span>
+          ${ME
+            ? `Signed in as <b>${esc(ME.name)}</b> — live data synced across Communities, Groups, Projects, and Meetings.`
+            : `Showing public communities. <a href="sign-in.html?redirect=discover.html" style="text-decoration:underline;font-weight:700;">Sign in</a> to also browse Groups, Community Projects, and Meetings.`}
+        </span>
+        <div class="row">
+          ${ME
+            ? `<a class="btn s p" href="sign-in.html">💬 Member Hub</a>`
+            : `<a class="btn s p" href="sign-in.html?redirect=discover.html">Sign In / Join</a>`}
+        </div>
+      </div>
+    `;
+  }
+
+  // 2. Kind chips
+  const recentUpdates = state.items
+    .filter(x => updateStatus(x).isRecent)
+    .sort((a, b) => updateStatus(b).latestActivity - updateStatus(a).latestActivity);
+  const unreadUpdates = recentUpdates.filter(x => updateStatus(x).hasUnreadUpdate);
+
+  const commCount = state.items.filter(x => x.kind === 'community').length;
+  const grpCount = state.items.filter(x => x.kind === 'group').length;
+  const projCount = state.items.filter(x => x.kind === 'project').length;
+  const meetCount = state.items.filter(x => x.kind === 'meeting').length;
+
+  const kindChips = [
+    ['all', 'All', state.items.length],
+    ['updates', 'New Updates', recentUpdates.length],
+    ['community', 'Communities', commCount],
+    ['group', 'Groups', grpCount],
+    ['project', 'Projects', projCount],
+    ['meeting', 'Meetings', meetCount]
+  ];
+
+  $('#kindChipsArea').innerHTML = kindChips.map(([key, label, count]) => `
+    <button type="button" class="chip ${state.kind === key ? 'on' : ''}" data-act="kind" data-k="${key}">
+      ${key === 'updates' ? '🆕 ' : ''}${label} <span class="chip-count">${count}</span>
+    </button>
+  `).join('');
+
+  // 3. Category chips (default + any categories found in live data)
+  const allCats = Array.from(new Set([...DEFAULT_CATS, ...state.items.map(i => i.category).filter(Boolean)]));
+  $('#catChipsArea').innerHTML = `
+    <button type="button" class="chip ${!state.cat ? 'on' : ''}" data-act="cat" data-k="">All categories</button>
+    ${allCats.map(cat => `
+      <button type="button" class="chip ${state.cat === cat ? 'on' : ''}" data-act="cat" data-k="${esc(cat)}">
+        ${catIco(cat)} ${esc(cat)}
+      </button>
+    `).join('')}
+  `;
+
+  // 4. Updates strip
+  $('#updatesBannerArea').innerHTML = recentUpdates.length ? `
+    <section class="updates-banner" aria-label="Recent updates">
+      <div>
+        <div class="updates-title">
+          <span>⚡ Live Recent Activity</span>
+          <span class="tag kind-comm">${unreadUpdates.length} unread</span>
+        </div>
+        <div class="updates-pills">
+          ${recentUpdates.slice(0, 4).map(u => {
+            const st = updateStatus(u);
+            const ico = u.kind === 'group' ? '🧩' : u.kind === 'project' ? '📁' : u.kind === 'meeting' ? '📅' : '👥';
+            return `<a class="upd-pill" href="${esc(u.href)}" data-open-kind="${u.kind}" data-open-id="${esc(u.id)}">${ico} <b>${esc(u.name)}</b> · ${ago(st.latestActivity)}</a>`;
+          }).join('')}
+        </div>
+      </div>
+      ${unreadUpdates.length ? `<button type="button" class="btn s" data-act="markAll">Mark all seen</button>` : ''}
+    </section>
+  ` : '';
+
+  // 5. Filtered Results
+  const list = getFilteredAndSorted();
+  const sortLabelMap = {
+    newest: 'Newest to oldest',
+    popular: 'Most members / going',
+    az: 'Name (A–Z)'
+  };
+
+  let emptyAction = '';
+  if (!list.length && !loadError) {
+    if (!ME && ['group', 'project', 'meeting'].includes(state.kind)) {
+      emptyAction = `<p>Sign in to view live ${state.kind}s from IKAZE CONNECT.</p><a class="btn p" href="sign-in.html?redirect=discover.html">Sign In</a>`;
+    } else if (state.kind === 'project') {
+      emptyAction = `<p>No projects found yet.</p><a class="btn p" href="projects.html">Open Projects</a>`;
+    } else if (state.kind === 'group') {
+      emptyAction = `<p>No groups found yet.</p><a class="btn p" href="my-groups.html">Open My Groups</a>`;
+    } else if (state.kind === 'meeting') {
+      emptyAction = `<p>No upcoming meetings scheduled yet.</p><a class="btn p" href="meetings.html">Open Meetings</a>`;
+    } else {
+      emptyAction = `<p>No matching communities, groups, projects, or meetings found.</p><a class="btn p" href="community.html">Explore Communities</a>`;
+    }
+  }
+
+  $('#resultsArea').innerHTML = `
+    <h2 class="sec">
+      <span>${state.kind === 'updates' ? '🆕 Recent Updates' : '📌 Live Results'}</span>
+      <span class="tag">${list.length} item${list.length === 1 ? '' : 's'}</span>
+      <span class="tag">Sorted: ${esc(sortLabelMap[state.sort] || 'Newest to oldest')}</span>
+    </h2>
+    ${list.length
+      ? `<div class="grid">${list.map(renderCard).join('')}</div>`
+      : `<div class="empty">${loadError ? esc(loadError) : emptyAction}</div>`
+    }
+  `;
+}
+
+function bindGlobalEvents() {
+  document.addEventListener('click', async e => {
+    const openLink = e.target.closest('[data-open-kind][data-open-id]');
+    if (openLink) {
+      markItemSeen(openLink.dataset.openKind, openLink.dataset.openId);
+      return;
+    }
+
+    const actBtn = e.target.closest('[data-act]');
+    if (!actBtn) return;
+    const act = actBtn.dataset.act;
+
+    if (act === 'kind') {
+      state.kind = actBtn.dataset.k;
+      renderDynamic();
+    } else if (act === 'cat') {
+      state.cat = actBtn.dataset.k;
+      renderDynamic();
+    } else if (act === 'markOne') {
+      markItemSeen(actBtn.dataset.kind, actBtn.dataset.id);
+      renderNav();
+      renderDynamic();
+    } else if (act === 'markAll') {
+      markAllUpdatesSeen();
+    } else if (act === 'joinComm') {
+      actBtn.disabled = true;
+      try {
+        await joinCommunity(actBtn.dataset.id);
+      } catch (err) {
+        console.error(err);
+        actBtn.disabled = false;
+        toast(err?.code === 'permission-denied' ? 'Permission denied by Firestore rules.' : 'Could not join community.', 'err');
+      }
+    } else if (act === 'retry') {
+      startRealtimeListeners();
+    }
+  });
+
+  document.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      $('#searchBox')?.focus();
+    }
+  });
+
+  window.addEventListener('beforeunload', stopListeners);
+}
+
+boot();
+</script>
+</body>
+</html>
