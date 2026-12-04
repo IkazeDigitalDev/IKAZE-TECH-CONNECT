@@ -1,3 +1,4 @@
+html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -19,7 +20,7 @@
     }
 
     body {
-      background: #0a0c14;
+      background: #050a18;
       color: #ffffff;
       overflow: hidden;
       height: 100vh;
@@ -34,7 +35,7 @@
       height: 100%;
       z-index: 0;
       pointer-events: none;
-      background: radial-gradient(ellipse at 50% 50%, #1a1f35 0%, #0a0c14 100%);
+      background: radial-gradient(ellipse at 50% 35%, #112246 0%, #050a18 75%, #020510 100%);
     }
 
     .app-wrapper {
@@ -61,39 +62,41 @@
     /* ---------- SIDEBAR ---------- */
     .sidebar {
       width: 84px;
-      background: rgba(12, 16, 28, 0.85);
+      background: rgba(8, 14, 28, 0.78);
       backdrop-filter: blur(20px);
-      border-right: 1px solid rgba(255, 255, 255, 0.06);
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 16px 0;
-      gap: 8px;
+      padding: 14px 0;
+      gap: 6px;
       overflow-y: auto;
       overflow-x: hidden;
     }
 
     .sidebar .nav-item {
-      width: 60px;
-      min-height: 56px;
+      width: 62px;
+      min-height: 54px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       border-radius: 16px;
-      color: #8899bb;
+      color: #8fa2c8;
       cursor: pointer;
       transition: all 0.2s;
       font-size: 10px;
       gap: 4px;
       position: relative;
       flex-shrink: 0;
-      padding: 6px 0;
+      padding: 6px 2px;
+      text-decoration: none;
     }
 
-    .sidebar .nav-item.active { background: rgba(70, 130, 255, 0.15); color: #6a9eff; }
-    .sidebar .nav-item:hover { background: rgba(255, 255, 255, 0.05); color: #c0d0ff; }
-    .sidebar .nav-item svg { width: 20px; height: 20px; }
+    .sidebar .nav-item.active { background: rgba(70, 130, 255, 0.18); color: #6a9eff; }
+    .sidebar .nav-item:hover { background: rgba(255, 255, 255, 0.07); color: #d6e4ff; }
+    .sidebar .nav-item svg { width: 19px; height: 19px; }
+    .sidebar .nav-sep { width: 38px; height: 1px; background: rgba(255,255,255,0.08); margin: 4px 0; flex-shrink: 0; }
 
     /* ---------- CONTENT AREA ---------- */
     .content-area { flex: 1; display: flex; flex-direction: column; overflow: hidden; position: relative; }
@@ -104,12 +107,12 @@
       align-items: center;
       justify-content: space-between;
       padding: 12px 24px;
-      background: rgba(10, 14, 24, 0.7);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(8, 14, 28, 0.68);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    .logo { display: flex; align-items: center; gap: 10px; }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
 
     .logo span.brand {
       font-size: 18px;
@@ -133,7 +136,7 @@
       text-transform: uppercase;
     }
 
-    .header-actions { display: flex; align-items: center; gap: 16px; }
+    .header-actions { display: flex; align-items: center; gap: 14px; }
 
     .icon-btn {
       position: relative;
@@ -143,10 +146,11 @@
       width: 34px; height: 34px;
       border-radius: 12px;
       cursor: pointer;
-      color: #8899bb;
+      color: #8fa2c8;
       transition: all .18s;
+      text-decoration: none;
     }
-    .icon-btn:hover { background: rgba(255,255,255,.07); color: #c0d0ff; }
+    .icon-btn:hover { background: rgba(255,255,255,.08); color: #d6e4ff; }
     .icon-btn svg { width: 19px; height: 19px; }
 
     .badge-dot {
@@ -175,7 +179,7 @@
       font-size: 15px;
       color: white;
       cursor: pointer;
-      border: 2px solid rgba(255,255,255,0.15);
+      border: 2px solid rgba(255,255,255,0.18);
       transition: all 0.2s;
       background-size: cover;
       background-position: center;
@@ -198,11 +202,11 @@
       flex-wrap: wrap;
     }
     .view-header h2 { font-size: 20px; }
-    .view-header .sub { color: #667799; font-size: 12px; margin-top: 3px; }
+    .view-header .sub { color: #7a8bb0; font-size: 12px; margin-top: 3px; }
 
     .input-inline {
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.1);
       border-radius: 40px;
       padding: 9px 16px;
       color: #fff;
@@ -219,34 +223,36 @@
       align-items: center;
       justify-content: space-between;
       padding: 20px 24px;
-      background: linear-gradient(135deg, rgba(30, 40, 70, 0.8), rgba(20, 25, 45, 0.9));
+      background: linear-gradient(135deg, rgba(16, 28, 56, 0.78), rgba(10, 18, 38, 0.85));
+      backdrop-filter: blur(14px);
       border-radius: 24px;
-      border: 1px solid rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.09);
       margin-bottom: 20px;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 14px;
     }
     .welcome-banner h2 { font-size: 22px; font-weight: 600; }
-    .welcome-banner p { color: #8899bb; font-size: 14px; margin-top: 4px; }
+    .welcome-banner p { color: #9eb0d4; font-size: 14px; margin-top: 4px; }
 
-    .quick-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .quick-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
     .quick-btn {
-      background: rgba(70, 130, 255, 0.15);
-      border: 1px solid rgba(70, 130, 255, 0.25);
-      color: #c0d0ff;
-      padding: 10px 18px;
+      background: rgba(70, 130, 255, 0.16);
+      border: 1px solid rgba(70, 130, 255, 0.28);
+      color: #d0deff;
+      padding: 9px 16px;
       border-radius: 40px;
-      font-size: 13px;
-      font-weight: 500;
+      font-size: 12px;
+      font-weight: 600;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       cursor: pointer;
       transition: all 0.2s;
       white-space: nowrap;
+      text-decoration: none;
     }
-    .quick-btn:hover { background: rgba(70, 130, 255, 0.3); border-color: #6a9eff; transform: translateY(-1px); }
+    .quick-btn:hover { background: rgba(70, 130, 255, 0.32); border-color: #6a9eff; transform: translateY(-1px); color: #fff; }
     .quick-btn svg { width: 15px; height: 15px; }
 
     /* ---------- GRID DASHBOARD ---------- */
@@ -256,25 +262,29 @@
       gap: 16px;
       margin-bottom: 20px;
     }
-    @media (max-width: 760px) { .dashboard-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 820px) { .dashboard-grid { grid-template-columns: 1fr; } }
 
     .dash-card {
-      background: rgba(20, 25, 40, 0.6);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(12, 20, 40, 0.68);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 20px;
       padding: 18px 20px;
     }
     .dash-card h3 {
       font-size: 14px;
-      color: #8899bb;
-      font-weight: 500;
+      color: #9eb0d4;
+      font-weight: 600;
       margin-bottom: 12px;
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 8px;
     }
-    .dash-card h3 svg { width: 16px; height: 16px; }
+    .dash-card h3 .h-left { display: flex; align-items: center; gap: 8px; }
+    .dash-card h3 svg { width: 16px; height: 16px; color: #6a9eff; }
+    .dash-card h3 a { font-size: 11px; color: #6a9eff; text-decoration: none; font-weight: 600; }
+    .dash-card h3 a:hover { text-decoration: underline; }
 
     /* ---------- LIST ITEMS ---------- */
     .conversation-item {
@@ -282,12 +292,14 @@
       align-items: center;
       gap: 12px;
       padding: 10px 8px;
-      border-bottom: 1px solid rgba(255,255,255,0.04);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
       cursor: pointer;
       transition: all 0.15s;
       border-radius: 12px;
+      text-decoration: none;
+      color: inherit;
     }
-    .conversation-item:hover { background: rgba(255,255,255,0.04); }
+    .conversation-item:hover { background: rgba(255,255,255,0.06); }
     .conversation-item:last-child { border-bottom: none; }
 
     .conv-avatar {
@@ -309,8 +321,8 @@
 
     .conv-info { flex: 1; min-width: 0; }
     .conv-info .name { font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 6px; }
-    .conv-info .msg { font-size: 12px; color: #667799; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .conv-time { font-size: 11px; color: #556688; flex-shrink: 0; text-align: right; }
+    .conv-info .msg { font-size: 12px; color: #7a8bb0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .conv-time { font-size: 11px; color: #667799; flex-shrink: 0; text-align: right; }
 
     .online-dot {
       width: 8px; height: 8px; border-radius: 50%;
@@ -334,50 +346,87 @@
       align-items: flex-start;
       gap: 12px;
       padding: 16px;
-      background: rgba(20,25,40,.6);
-      border: 1px solid rgba(255,255,255,.06);
+      background: rgba(12, 20, 40, 0.68);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,.08);
       border-radius: 18px;
       cursor: pointer;
       transition: .16s;
     }
     .member-card:hover {
-      background: rgba(70,130,255,.12);
-      border-color: rgba(70,130,255,.3);
+      background: rgba(70,130,255,.14);
+      border-color: rgba(70,130,255,.35);
       transform: translateY(-1px);
     }
     .member-card .m-name { font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .member-card .m-handle { font-size: 11px; color: #6a9eff; font-weight: 500; }
     .member-card .m-role { font-size: 12px; color: #9eb0d4; margin-top: 2px; }
     .member-card .m-meta { font-size: 11px; color: #667799; margin-top: 3px; }
-    .member-card .m-notes { font-size: 11px; color: #7a8bb0; margin-top: 6px; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.4; }
+    .member-card .m-notes { font-size: 11px; color: #8fa2c8; margin-top: 6px; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.4; }
     .tag-pill {
       display: inline-block;
       font-size: 10px;
       padding: 2px 8px;
       border-radius: 20px;
-      background: rgba(106, 158, 255, 0.14);
-      color: #9ec0ff;
+      background: rgba(106, 158, 255, 0.16);
+      color: #a6c7ff;
       margin-top: 6px;
       margin-right: 4px;
     }
 
+    /* ---------- ECOSYSTEM CONNECT STRIP ---------- */
+    .ecosystem-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .eco-tile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      text-decoration: none;
+      color: #d6e4ff;
+      transition: all .18s;
+    }
+    .eco-tile:hover {
+      background: rgba(70, 130, 255, 0.18);
+      border-color: rgba(106, 158, 255, 0.45);
+      transform: translateY(-2px);
+    }
+    .eco-tile .eco-ico {
+      width: 34px; height: 34px;
+      border-radius: 10px;
+      background: rgba(106, 158, 255, 0.16);
+      color: #6a9eff;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .eco-tile .eco-ico svg { width: 17px; height: 17px; }
+    .eco-tile b { display: block; font-size: 13px; }
+    .eco-tile span { display: block; font-size: 11px; color: #7a8bb0; }
+
     /* ---------- CHAT VIEW ---------- */
     .msg-header {
       padding: 14px 20px;
-      border-bottom: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
       display: flex;
       align-items: center;
       gap: 12px;
-      background: rgba(12,16,28,.6);
+      background: rgba(8, 14, 28, 0.68);
       backdrop-filter: blur(12px);
       flex-shrink: 0;
     }
     .msg-header .back-btn {
       width: 34px; height: 34px; border-radius: 12px;
       display: flex; align-items: center; justify-content: center;
-      cursor: pointer; color: #8899bb; transition: .18s;
+      cursor: pointer; color: #8fa2c8; transition: .18s;
     }
-    .msg-header .back-btn:hover { background: rgba(255,255,255,.07); color: #fff; }
+    .msg-header .back-btn:hover { background: rgba(255,255,255,.08); color: #fff; }
     .msg-header .back-btn svg { width: 18px; height: 18px; }
 
     .msg-list {
@@ -393,38 +442,40 @@
       max-width: 70%;
       padding: 10px 16px;
       border-radius: 18px;
-      background: rgba(30, 40, 60, 0.85);
+      background: rgba(20, 32, 58, 0.85);
+      backdrop-filter: blur(8px);
       align-self: flex-start;
       position: relative;
       font-size: 14px;
       line-height: 1.5;
       word-break: break-word;
-      border: 1px solid rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.06);
       animation: fadeIn .18s ease;
     }
     .msg-bubble.own {
       align-self: flex-end;
       background: linear-gradient(135deg, #2a4a8a, #1a3a6a);
-      border-color: rgba(70,130,255,0.2);
+      border-color: rgba(70,130,255,0.28);
     }
     .msg-bubble .msg-time { font-size: 10px; color: #8fa2c8; margin-top: 4px; text-align: right; }
     .msg-bubble .edited-label { font-size: 9px; color: #8899bb; font-style: italic; margin-left: 6px; }
 
-    .day-sep { text-align: center; font-size: 11px; color: #556688; padding: 10px 0 4px; }
+    .day-sep { text-align: center; font-size: 11px; color: #667799; padding: 10px 0 4px; }
 
     .msg-composer {
       padding: 12px 20px;
-      border-top: 1px solid rgba(255,255,255,0.06);
+      border-top: 1px solid rgba(255,255,255,0.08);
       display: flex;
       gap: 10px;
-      background: rgba(10, 14, 24, 0.85);
+      background: rgba(8, 14, 28, 0.82);
+      backdrop-filter: blur(12px);
       flex-shrink: 0;
       align-items: center;
     }
     .msg-composer input {
       flex: 1;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.1);
       border-radius: 40px;
       padding: 12px 18px;
       color: white;
@@ -455,8 +506,8 @@
       position: fixed;
       inset: 0;
       z-index: 1100;
-      background: rgba(5, 8, 16, 0.94);
-      backdrop-filter: blur(24px);
+      background: rgba(4, 9, 22, 0.62);
+      backdrop-filter: blur(12px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -467,8 +518,10 @@
     .auth-card, .onboarding-card {
       max-width: 430px;
       width: 100%;
-      background: rgba(20, 25, 40, 0.94);
-      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(12, 20, 40, 0.86);
+      backdrop-filter: blur(22px);
+      border: 1px solid rgba(106, 158, 255, 0.2);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
       border-radius: 28px;
       padding: 32px;
       max-height: 92vh;
@@ -485,7 +538,19 @@
       -webkit-text-fill-color: transparent;
       background-clip: text;
     }
-    .auth-card .subtitle { color: #8899bb; font-size: 13px; margin-bottom: 24px; }
+    .auth-card .subtitle { color: #9eb0d4; font-size: 13px; margin-bottom: 20px; }
+
+    .auth-back-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #8fa2c8;
+      text-decoration: none;
+      margin-bottom: 14px;
+      transition: color .2s;
+    }
+    .auth-back-home:hover { color: #ffffff; }
 
     .onboarding-card h2 {
       font-size: 22px;
@@ -574,7 +639,7 @@
       display: flex;
       gap: 8px;
       margin-bottom: 22px;
-      background: rgba(255,255,255,0.04);
+      background: rgba(255,255,255,0.05);
       border-radius: 14px;
       padding: 4px;
     }
@@ -584,20 +649,20 @@
       border-radius: 12px;
       border: none;
       background: transparent;
-      color: #8899bb;
+      color: #8fa2c8;
       font-weight: 500;
       font-size: 14px;
       cursor: pointer;
       transition: all 0.2s;
     }
-    .auth-tab.active { background: rgba(70, 130, 255, 0.2); color: #c0d0ff; }
+    .auth-tab.active { background: rgba(70, 130, 255, 0.24); color: #d6e4ff; }
 
     .auth-form { display: flex; flex-direction: column; gap: 12px; }
 
     .auth-form input, .form-group input, .form-group select, .form-group textarea {
       width: 100%;
       background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.1);
       border-radius: 14px;
       padding: 12px 15px;
       color: white;
@@ -621,12 +686,12 @@
       transition: all 0.2s;
       width: 100%;
     }
-    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(70, 130, 255, 0.3); }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(70, 130, 255, 0.35); }
     .btn-primary:disabled { opacity: .6; cursor: not-allowed; transform: none; }
 
     .btn-secondary {
       background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.1);
       border-radius: 14px;
       padding: 13px 28px;
       color: #c0d0ff;
@@ -637,7 +702,7 @@
       width: 100%;
       margin-top: 8px;
     }
-    .btn-secondary:hover { background: rgba(255,255,255,0.1); }
+    .btn-secondary:hover { background: rgba(255,255,255,0.12); }
 
     .btn-google {
       display: flex;
@@ -661,16 +726,16 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      color: #556688;
+      color: #667799;
       font-size: 11px;
       margin: 4px 0;
       text-transform: uppercase;
       letter-spacing: .06em;
     }
-    .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: rgba(255,255,255,.08); }
+    .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: rgba(255,255,255,.1); }
 
     .form-group { margin-bottom: 14px; }
-    .form-group label { display: block; font-size: 12px; color: #8899bb; margin-bottom: 6px; font-weight: 500; }
+    .form-group label { display: block; font-size: 12px; color: #8fa2c8; margin-bottom: 6px; font-weight: 500; }
     .field-hint { font-size: 11px; color: #667799; margin-top: 4px; }
 
     /* ---------- TOASTS ---------- */
@@ -689,8 +754,8 @@
       max-width: 92vw;
     }
     .toast {
-      background: rgba(30, 40, 70, 0.97);
-      border: 1px solid rgba(110, 150, 255, 0.35);
+      background: rgba(16, 28, 56, 0.96);
+      border: 1px solid rgba(110, 150, 255, 0.4);
       color: #dfe8ff;
       padding: 11px 20px;
       border-radius: 40px;
@@ -712,9 +777,9 @@
       padding: 11px 24px;
       text-align: center;
       font-size: 11px;
-      color: #445566;
-      border-top: 1px solid rgba(255,255,255,0.04);
-      background: rgba(10, 14, 24, 0.6);
+      color: #667799;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      background: rgba(8, 14, 28, 0.68);
       backdrop-filter: blur(8px);
       z-index: 5;
       flex-shrink: 0;
@@ -722,43 +787,43 @@
     .app-footer a { color: #6a9eff; text-decoration: none; font-weight: 500; }
     .app-footer a:hover { text-decoration: underline; }
 
-    .empty-state { text-align: center; color: #556688; font-size: 13px; padding: 30px 12px; }
+    .empty-state { text-align: center; color: #7a8bb0; font-size: 13px; padding: 24px 12px; }
     .link { color: #6a9eff; cursor: pointer; }
 
     /* ---------- SEARCH OVERLAY ---------- */
     .search-overlay {
-      position: fixed; inset: 0; z-index: 1500; background: rgba(5, 8, 16, 0.92);
+      position: fixed; inset: 0; z-index: 1500; background: rgba(4, 9, 22, 0.88);
       backdrop-filter: blur(18px); display: none; padding: 70px 20px 20px; overflow-y: auto;
     }
     .search-overlay.open { display: block; }
     .search-box { max-width: 640px; margin: 0 auto; }
     .search-box input {
-      width: 100%; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1);
+      width: 100%; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14);
       border-radius: 16px; padding: 15px 20px; color: #fff; font-size: 15px; outline: none;
     }
     .search-box input:focus { border-color: #6a9eff; }
     .search-results { margin-top: 18px; display: flex; flex-direction: column; gap: 8px; }
-    .search-section-label { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: #556688; margin: 10px 0 4px; }
+    .search-section-label { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: #7a8bb0; margin: 10px 0 4px; }
 
     /* ---------- NOTIFICATIONS ---------- */
     .notif-panel {
       position: fixed; top: 64px; right: 16px; width: 330px; max-height: 70vh; overflow-y: auto;
-      z-index: 1300; background: rgba(20, 25, 40, 0.98); border: 1px solid rgba(255,255,255,0.1);
+      z-index: 1300; background: rgba(12, 20, 40, 0.96); border: 1px solid rgba(255,255,255,0.12);
       border-radius: 20px; padding: 12px; display: none; box-shadow: 0 24px 60px rgba(0,0,0,0.6);
     }
     .notif-panel.open { display: block; }
-    .notif-panel h4 { font-size: 13px; color: #8899bb; padding: 6px 8px 10px; display: flex; justify-content: space-between; align-items: center; }
+    .notif-panel h4 { font-size: 13px; color: #9eb0d4; padding: 6px 8px 10px; display: flex; justify-content: space-between; align-items: center; }
     .notif-item {
       padding: 10px; border-radius: 12px; font-size: 13px; color: #c0d0ff;
-      border-bottom: 1px solid rgba(255,255,255,0.04); cursor: pointer; transition: .15s;
+      border-bottom: 1px solid rgba(255,255,255,0.05); cursor: pointer; transition: .15s;
     }
-    .notif-item:hover { background: rgba(70,130,255,.1); }
-    .notif-item .n-time { font-size: 10px; color: #556688; margin-top: 3px; }
+    .notif-item:hover { background: rgba(70,130,255,.12); }
+    .notif-item .n-time { font-size: 10px; color: #667799; margin-top: 3px; }
 
     /* ---------- CONTEXT MENU ---------- */
     .context-menu {
-      position: fixed; z-index: 2000; background: rgba(20, 25, 40, 0.97);
-      backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.1);
+      position: fixed; z-index: 2000; background: rgba(12, 20, 40, 0.97);
+      backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.12);
       border-radius: 16px; padding: 6px; min-width: 160px;
       box-shadow: 0 20px 40px rgba(0,0,0,0.5); display: none;
     }
@@ -779,7 +844,7 @@
 
     @media (max-width: 700px) {
       .sidebar { width: 66px; }
-      .sidebar .nav-item { width: 50px; min-height: 48px; font-size: 9px; }
+      .sidebar .nav-item { width: 52px; min-height: 48px; font-size: 9px; }
       .sidebar .nav-item svg { width: 17px; height: 17px; }
       .app-header { padding: 10px 14px; gap: 8px; }
       .logo span.brand { font-size: 14px; }
@@ -787,7 +852,7 @@
       .page { padding: 14px 14px 60px; }
       .welcome-banner { padding: 16px; }
       .welcome-banner h2 { font-size: 18px; }
-      .quick-btn { font-size: 12px; padding: 8px 14px; }
+      .quick-btn { font-size: 12px; padding: 8px 12px; }
       .msg-bubble { max-width: 86%; }
       .msg-list { padding: 12px; }
       .msg-composer { padding: 10px 12px; }
@@ -799,12 +864,13 @@
 </head>
 <body>
 
-  <!-- THREE.JS BACKGROUND -->
+  <!-- THREE.JS 3D WINDING OCEAN BACKGROUND -->
   <canvas id="three-bg"></canvas>
 
   <!-- ================= AUTH OVERLAY ================= -->
   <div class="auth-overlay" id="authOverlay">
     <div class="auth-card fade-in">
+      <a href="index.html" class="auth-back-home"><i data-lucide="arrow-left" style="width:14px;height:14px;"></i> Back to Public Home</a>
       <h1>IKAZE TECH CONNECT</h1>
       <p class="subtitle">Connect Freely. Communicate Beyond Boundaries.</p>
 
@@ -1093,13 +1159,14 @@
 
     <!-- HEADER -->
     <header class="app-header">
-      <div class="logo">
+      <a href="index.html" class="logo" title="Back to IKAZE CONNECT Public Home">
         <i data-lucide="hexagon" style="color:#6a9eff; width:24px; height:24px;"></i>
         <span class="brand">IKAZE TECH CONNECT</span>
         <span class="mode-badge" id="modeBadge">LIVE</span>
-      </div>
+      </a>
       <div class="header-actions">
-        <div class="icon-btn" id="searchBtn" title="Search"><i data-lucide="search"></i></div>
+        <a href="index.html" class="icon-btn" title="Public Home"><i data-lucide="external-link"></i></a>
+        <div class="icon-btn" id="searchBtn" title="Search (Ctrl+K)"><i data-lucide="search"></i></div>
         <div class="icon-btn" id="bellBtn" title="Notifications">
           <i data-lucide="bell"></i>
           <span class="badge-dot hidden" id="notifBadge">0</span>
@@ -1120,20 +1187,28 @@
           <i data-lucide="message-circle"></i><span>Chats</span>
         </div>
         <div class="nav-item" data-section="contacts">
-          <i data-lucide="users"></i><span>Contacts</span>
+          <i data-section="contacts" data-lucide="users"></i><span>Contacts</span>
         </div>
-        <div class="nav-item" data-section="groups">
-          <i data-lucide="users-2"></i><span>Groups</span>
-        </div>
-        <div class="nav-item" data-section="comms">
+        <div class="nav-sep"></div>
+        <a class="nav-item" href="discover.html">
+          <i data-lucide="compass"></i><span>Discover</span>
+        </a>
+        <a class="nav-item" href="community.html">
           <i data-lucide="globe"></i><span>Comms</span>
-        </div>
-        <div class="nav-item" data-section="meet">
+        </a>
+        <a class="nav-item" href="my-groups.html">
+          <i data-lucide="users-2"></i><span>Groups</span>
+        </a>
+        <a class="nav-item" href="meetings.html">
           <i data-lucide="video"></i><span>Meet</span>
-        </div>
-        <div class="nav-item" data-section="files">
-          <i data-lucide="folder"></i><span>Files</span>
-        </div>
+        </a>
+        <a class="nav-item" href="projects.html">
+          <i data-lucide="folder-kanban"></i><span>Projects</span>
+        </a>
+        <div class="nav-sep"></div>
+        <a class="nav-item hidden" id="adminNavItem" href="admin.html" style="color:#ffb432;">
+          <i data-lucide="shield-alert"></i><span>Admin</span>
+        </a>
         <div class="nav-item" data-section="settings">
           <i data-lucide="settings"></i><span>Settings</span>
         </div>
@@ -1148,23 +1223,74 @@
             <div class="welcome-banner">
               <div>
                 <h2>Welcome back, <span id="welcomeName">Member</span> 👋</h2>
-                <p>Connect, collaborate, and innovate with the tech community.</p>
+                <p>Connect, collaborate, and innovate across IKAZE CONNECT.</p>
               </div>
               <div class="quick-actions">
                 <button type="button" class="quick-btn" id="quickNewChat"><i data-lucide="plus"></i> New Chat</button>
-                <button type="button" class="quick-btn" id="quickNewMeeting"><i data-lucide="video"></i> Meet</button>
-                <button type="button" class="quick-btn" id="quickShareFile"><i data-lucide="upload"></i> Share File</button>
+                <a href="discover.html" class="quick-btn"><i data-lucide="compass"></i> Discover</a>
+                <a href="community.html" class="quick-btn"><i data-lucide="globe"></i> Comms</a>
+                <a href="my-groups.html" class="quick-btn"><i data-lucide="users-2"></i> Groups</a>
+                <a href="meetings.html" class="quick-btn"><i data-lucide="video"></i> Meet</a>
+                <a href="projects.html" class="quick-btn"><i data-lucide="folder-kanban"></i> Projects</a>
               </div>
             </div>
 
             <div class="dashboard-grid">
               <div class="dash-card">
-                <h3><i data-lucide="message-circle"></i> Recent Conversations</h3>
+                <h3>
+                  <span class="h-left"><i data-lucide="message-circle"></i> Recent Conversations</span>
+                  <span class="link" style="font-size:11px;font-weight:600;" onclick="document.querySelector('.nav-item[data-section=chats]').click()">All chats →</span>
+                </h3>
                 <div id="recentConversations"></div>
               </div>
               <div class="dash-card">
-                <h3><i data-lucide="calendar"></i> Upcoming Meetings</h3>
+                <h3>
+                  <span class="h-left"><i data-lucide="calendar"></i> Upcoming Meetings</span>
+                  <a href="meetings.html">Open Meetings →</a>
+                </h3>
                 <div id="upcomingMeetings"></div>
+              </div>
+            </div>
+
+            <div class="dashboard-grid">
+              <div class="dash-card">
+                <h3>
+                  <span class="h-left"><i data-lucide="globe"></i> Active Communities</span>
+                  <a href="community.html">Explore Comms →</a>
+                </h3>
+                <div id="activeCommunities"></div>
+              </div>
+              <div class="dash-card">
+                <h3>
+                  <span class="h-left"><i data-lucide="layout-grid"></i> Platform Workspaces</span>
+                  <a href="index.html">Public Home →</a>
+                </h3>
+                <div class="ecosystem-grid">
+                  <a class="eco-tile" href="community.html">
+                    <div class="eco-ico"><i data-lucide="globe"></i></div>
+                    <div><b>Communities</b><span>Topics &amp; forums</span></div>
+                  </a>
+                  <a class="eco-tile" href="my-groups.html">
+                    <div class="eco-ico"><i data-lucide="users-2"></i></div>
+                    <div><b>My Groups</b><span>Team group chats</span></div>
+                  </a>
+                  <a class="eco-tile" href="discover.html">
+                    <div class="eco-ico"><i data-lucide="compass"></i></div>
+                    <div><b>Discover</b><span>Live search &amp; updates</span></div>
+                  </a>
+                  <a class="eco-tile" href="meetings.html">
+                    <div class="eco-ico"><i data-lucide="video"></i></div>
+                    <div><b>Meetings</b><span>Schedule &amp; RSVP</span></div>
+                  </a>
+                  <a class="eco-tile" href="projects.html">
+                    <div class="eco-ico"><i data-lucide="folder-kanban"></i></div>
+                    <div><b>Projects</b><span>Build together</span></div>
+                  </a>
+                  <a class="eco-tile hidden" id="adminEcoTile" href="admin.html" style="border-color:rgba(255,180,50,0.35);">
+                    <div class="eco-ico" style="color:#ffb432;background:rgba(255,180,50,0.14);"><i data-lucide="shield-alert"></i></div>
+                    <div><b>Super Admin</b><span>Manage platform</span></div>
+                  </a>
+                </div>
               </div>
             </div>
           </div>
@@ -1176,7 +1302,7 @@
             <div class="view-header">
               <div>
                 <h2>Chats</h2>
-                <div class="sub">All members of IKAZE TECH CONNECT — tap anyone to start a conversation.</div>
+                <div class="sub">All members of IKAZE TECH CONNECT — tap anyone to start a conversation, or open <a href="my-groups.html" class="link">My Groups</a>.</div>
               </div>
               <input class="input-inline" id="chatsFilter" placeholder="Filter members…">
             </div>
@@ -1205,7 +1331,7 @@
             <div class="conv-avatar" id="msgAvatar" style="width:38px;height:38px;font-size:13px;">A</div>
             <div style="flex:1;min-width:0;">
               <div style="font-size:14px;font-weight:600;display:flex;align-items:center;gap:7px;" id="msgContactName">Member</div>
-              <div style="font-size:11px;color:#667799;" id="msgContactStatus">Offline</div>
+              <div style="font-size:11px;color:#7a8bb0;" id="msgContactStatus">Offline</div>
             </div>
             <div class="icon-btn" id="chatInfoBtn" title="Member profile"><i data-lucide="info"></i></div>
           </div>
@@ -1228,7 +1354,7 @@
 
             <div class="settings-grid">
               <div class="dash-card">
-                <h3><i data-lucide="user"></i> Full Profile &amp; Privacy Controls</h3>
+                <h3><span class="h-left"><i data-lucide="user"></i> Full Profile &amp; Privacy Controls</span></h3>
 
                 <div class="profile-photo-row">
                   <div class="avatar avatar-lg" id="settingsAvatar">A</div>
@@ -1347,19 +1473,29 @@
               </div>
 
               <div class="dash-card">
-                <h3><i data-lucide="shield"></i> Account</h3>
-                <p style="color:#667799;font-size:13px;line-height:1.6;">
-                  You are signed in as <strong id="settingsEmail" style="color:#c0d0ff;"></strong>.
+                <h3><span class="h-left"><i data-lucide="shield"></i> Account &amp; Workspaces</span></h3>
+                <p style="color:#7a8bb0;font-size:13px;line-height:1.6;">
+                  You are signed in as <strong id="settingsEmail" style="color:#d6e4ff;"></strong>.
                 </p>
-                <p style="color:#667799;font-size:13px;line-height:1.6;margin-top:8px;">
+                <p style="color:#7a8bb0;font-size:13px;line-height:1.6;margin-top:8px;">
                   Data mode: <strong style="color:#3ddc97;">Firebase (Live)</strong>
                 </p>
 
+                <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;">
+                  <a href="index.html" class="quick-btn"><i data-lucide="home"></i> Public Home</a>
+                  <a href="discover.html" class="quick-btn"><i data-lucide="compass"></i> Discover</a>
+                  <a href="community.html" class="quick-btn"><i data-lucide="globe"></i> Comms</a>
+                  <a href="my-groups.html" class="quick-btn"><i data-lucide="users-2"></i> Groups</a>
+                  <a href="meetings.html" class="quick-btn"><i data-lucide="video"></i> Meetings</a>
+                  <a href="projects.html" class="quick-btn"><i data-lucide="folder-kanban"></i> Projects</a>
+                  <a href="admin.html" id="adminSettingsBtn" class="quick-btn hidden" style="border-color:rgba(255,180,50,0.45);color:#ffb432;"><i data-lucide="shield-alert"></i> Super Admin</a>
+                </div>
+
                 <button type="button" class="btn-secondary" id="signOutBtn" style="margin-top:18px;">Sign out</button>
 
-                <div style="margin-top:18px;font-size:11px;color:#445566;line-height:1.7;">
-                  Tip: double-click empty space on the Home dashboard to open the admin console.<br>
-                  Groups opens the full Groups workspace.
+                <div style="margin-top:18px;font-size:11px;color:#556688;line-height:1.7;">
+                  Tip: double-click empty space on the Home dashboard to open the Admin console.<br>
+                  <strong>Comms</strong> opens Communities · <strong>Groups</strong> opens My Groups.
                 </div>
               </div>
             </div>
@@ -1380,7 +1516,7 @@
   <!-- ================= SEARCH OVERLAY ================= -->
   <div class="search-overlay" id="searchOverlay">
     <div class="search-box">
-      <input type="text" id="searchInput" placeholder="Search members and messages…">
+      <input type="text" id="searchInput" placeholder="Search members, communities, meetings, and messages…">
       <div class="search-results" id="searchResults"></div>
     </div>
   </div>
@@ -1406,7 +1542,7 @@
 
   <script type="module">
     /* ==========================================================================
-       IKAZE TECH CONNECT — Firebase Engine
+       IKAZE TECH CONNECT — Firebase Engine & Ecosystem Hub
        ========================================================================== */
 
     const FIREBASE_CONFIG = {
@@ -1419,8 +1555,16 @@
       measurementId: "G-NECD5KHXWW"
     };
 
-    const ADMIN_PAGE_URL = 'admin.html';
-    const GROUP_PAGE_URL = 'group.html';
+    const ADMIN_EMAILS = ['ikazedigital@gmail.com', 'admin@ikazeconnect.com', 'imenahub@gmail.com'];
+    const PAGES = {
+      home: 'index.html',
+      discover: 'discover.html',
+      comms: 'community.html',
+      groups: 'my-groups.html',
+      meetings: 'meetings.html',
+      projects: 'projects.html',
+      admin: 'admin.html'
+    };
 
     const $ = (id) => document.getElementById(id);
     const memoryStore = new Map();
@@ -1454,6 +1598,15 @@
         try { window.localStorage.removeItem(k); } catch (e) {}
       }
     };
+
+    function getSafeRedirect() {
+      const raw = new URLSearchParams(window.location.search).get('redirect');
+      if (!raw) return '';
+      const trimmed = raw.trim();
+      if (!trimmed || trimmed.startsWith('//') || /^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(trimmed)) return '';
+      if (trimmed === 'sign-in.html' || trimmed.startsWith('sign-in.html?')) return '';
+      return trimmed;
+    }
 
     function esc(text) {
       const div = document.createElement('div');
@@ -1511,6 +1664,11 @@
       return new Date(ts).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
     }
 
+    function fmtMeetingTime(ts) {
+      if (!ts) return '';
+      return new Date(ts).toLocaleString(undefined, { weekday: 'short', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+    }
+
     function dayLabel(ts) {
       const d = new Date(ts);
       const today = new Date();
@@ -1543,20 +1701,29 @@
        ========================================================================== */
     const state = {
       user: null,
+      isAdmin: false,
       users: {},
       messages: [],
+      communities: [],
+      meetings: [],
       chatWith: null,
       editingId: null,
       notifications: [],
-      unread: LS.get('ikz_unread', {}),
-      files: LS.get('ikz_files', []),
-      meetings: LS.get('ikz_meetings', []),
       knownMsgIds: new Set(),
+      knownNotifIds: new Set(),
       unsubUsers: null,
-      unsubMsgs: null
+      unsubMsgs: null,
+      unsubComms: null,
+      unsubMeets: null,
+      unsubUserNotifs: null
     };
 
     let fb = null;
+    let pendingDeepLink = {
+      redirect: getSafeRedirect(),
+      view: new URLSearchParams(window.location.search).get('view') || '',
+      chat: new URLSearchParams(window.location.search).get('chat') || ''
+    };
 
     /* ==========================================================================
        FIREBASE INITIALIZATION
@@ -1591,6 +1758,25 @@
         console.error('[IKAZE] Firebase initialization failed:', err);
         return false;
       }
+    }
+
+    async function checkAdminStatus(fbUser) {
+      if (!fbUser) return false;
+      if (ADMIN_EMAILS.includes((fbUser.email || '').toLowerCase())) return true;
+      if (!fb) return false;
+      try {
+        const snap = await fb.fsMod.getDoc(fb.fsMod.doc(fb.db, 'admins', fbUser.uid));
+        return snap.exists();
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function updateAdminVisibility() {
+      const show = !!state.isAdmin;
+      $('adminNavItem')?.classList.toggle('hidden', !show);
+      $('adminEcoTile')?.classList.toggle('hidden', !show);
+      $('adminSettingsBtn')?.classList.toggle('hidden', !show);
     }
 
     async function ensureFirebaseProfile(fbUser) {
@@ -1684,68 +1870,116 @@
     function watchAuth(callback) {
       if (!fb) return;
       fb.authMod.onAuthStateChanged(fb.auth, async (fbUser) => {
-        if (!fbUser) { callback(null); return; }
+        if (!fbUser) { callback(null, false); return; }
         try {
-          const profile = await ensureFirebaseProfile(fbUser);
-          callback(profile);
+          const [profile, isAdm] = await Promise.all([
+            ensureFirebaseProfile(fbUser),
+            checkAdminStatus(fbUser)
+          ]);
+          callback(profile, isAdm);
         } catch (err) {
           console.error(err);
-          callback(null);
+          callback(null, false);
         }
       });
     }
 
-    function watchUsers(callback) {
-      if (!fb) return () => {};
-      try {
-        return fb.fsMod.onSnapshot(
-          fb.fsMod.collection(fb.db, 'users'),
-          (snap) => {
-            const list = snap.docs.map(d => ({ uid: d.id, ...d.data() }));
-            callback(list);
-          },
-          (err) => console.warn('[IKAZE] users listener error', err)
-        );
-      } catch (err) {
-        console.warn('[IKAZE] users listener error', err);
-        return () => {};
-      }
-    }
-
-    function watchMessages(uid, callback) {
-      if (!fb) return () => {};
-      try {
-        const q = fb.fsMod.query(
-          fb.fsMod.collection(fb.db, 'messages'),
-          fb.fsMod.where('members', 'array-contains', uid)
-        );
-        return fb.fsMod.onSnapshot(q, (snap) => {
-          const list = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-          callback(list);
-        }, (err) => console.warn('[IKAZE] messages listener error', err));
-      } catch (err) {
-        console.warn('[IKAZE] messages listener error', err);
-        return () => {};
-      }
+    function clearDataWatchers() {
+      ['unsubUsers', 'unsubMsgs', 'unsubComms', 'unsubMeets', 'unsubUserNotifs'].forEach(key => {
+        if (state[key]) {
+          try { state[key](); } catch (e) {}
+          state[key] = null;
+        }
+      });
     }
 
     function bindData() {
-      if (state.unsubUsers) { try { state.unsubUsers(); } catch (e) {} state.unsubUsers = null; }
-      if (state.unsubMsgs) { try { state.unsubMsgs(); } catch (e) {} state.unsubMsgs = null; }
+      clearDataWatchers();
+      if (!fb || !state.user) return;
 
-      state.unsubUsers = watchUsers((list) => {
-        const map = {};
-        list.forEach(u => { map[u.uid] = u; });
-        state.users = map;
-        renderAll();
-      });
+      // 1. Users
+      try {
+        state.unsubUsers = fb.fsMod.onSnapshot(
+          fb.fsMod.collection(fb.db, 'users'),
+          (snap) => {
+            const map = {};
+            snap.docs.forEach(d => { map[d.id] = { uid: d.id, ...d.data() }; });
+            state.users = map;
+            if (pendingDeepLink.chat && map[pendingDeepLink.chat]) {
+              const targetChat = pendingDeepLink.chat;
+              pendingDeepLink.chat = '';
+              openChat(targetChat);
+            } else {
+              renderAll();
+            }
+          },
+          (err) => console.warn('[IKAZE] users listener error', err)
+        );
+      } catch (err) { console.warn(err); }
 
-      state.unsubMsgs = watchMessages(state.user.uid, (list) => {
-        list.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
-        detectIncoming(list);
-        state.messages = list;
-        renderAll();
-      });
+      // 2. Direct Messages
+      try {
+        const mq = fb.fsMod.query(
+          fb.fsMod.collection(fb.db, 'messages'),
+          fb.fsMod.where('members', 'array-contains', state.user.uid)
+        );
+        state.unsubMsgs = fb.fsMod.onSnapshot(mq, (snap) => {
+          const list = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          list.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+          detectIncoming(list);
+          state.messages = list;
+          renderAll();
+        }, (err) => console.warn('[IKAZE] messages listener error', err));
+      } catch (err) { console.warn(err); }
+
+      // 3. Communities (connected to community.html & discover.html)
+      try {
+        const cq = fb.fsMod.query(fb.fsMod.collection(fb.db, 'communities'), fb.fsMod.limit(20));
+        state.unsubComms = fb.fsMod.onSnapshot(cq, (snap) => {
+          state.communities = snap.docs
+            .map(d => ({ id: d.id, ...d.data() }))
+            .filter(c => c.status !== 'archived')
+            .sort((a, b) => (b.memberCount || 0) - (a.memberCount || 0));
+          renderHome();
+        }, (err) => console.warn('[IKAZE] communities listener error', err));
+      } catch (err) { console.warn(err); }
+
+      // 4. Meetings (connected to meetings.html)
+      try {
+        const mtq = fb.fsMod.query(fb.fsMod.collection(fb.db, 'meetings'), fb.fsMod.limit(40));
+        state.unsubMeets = fb.fsMod.onSnapshot(mtq, (snap) => {
+          const now = Date.now();
+          state.meetings = snap.docs
+            .map(d => ({ id: d.id, ...d.data() }))
+            .filter(m => m.status !== 'cancelled' && ((m.startsAt || 0) + (m.duration || 60) * 60000) >= now)
+            .sort((a, b) => (a.startsAt || 0) - (b.startsAt || 0));
+          renderHome();
+        }, (err) => console.warn('[IKAZE] meetings listener error', err));
+      } catch (err) { console.warn(err); }
+
+      // 5. Community / System Notifications (users/{uid}/notifications)
+      try {
+        const nq = fb.fsMod.query(fb.fsMod.collection(fb.db, 'users', state.user.uid, 'notifications'), fb.fsMod.limit(25));
+        state.unsubUserNotifs = fb.fsMod.onSnapshot(nq, (snap) => {
+          const first = state.knownNotifIds.size === 0;
+          snap.docs.forEach(d => {
+            if (!state.knownNotifIds.has(d.id)) {
+              state.knownNotifIds.add(d.id);
+              const data = d.data();
+              if (!first && !data.read) {
+                pushNotification({
+                  id: 'fs_' + d.id,
+                  title: data.title || 'Community update',
+                  body: data.body || '',
+                  link: data.link || PAGES.comms,
+                  createdAt: data.createdAt?.toMillis ? data.createdAt.toMillis() : Date.now(),
+                  read: false
+                });
+              }
+            }
+          });
+        }, () => {});
+      } catch (err) {}
     }
 
     /* ==========================================================================
@@ -1923,9 +2157,12 @@
     /* ==========================================================================
        AUTH STATE HANDLING
        ========================================================================== */
-    async function handleAuthChange(profile) {
+    async function handleAuthChange(profile, isAdm) {
       if (!profile) {
         state.user = null;
+        state.isAdmin = false;
+        clearDataWatchers();
+        updateAdminVisibility();
         $('authOverlay').classList.remove('hidden');
         $('mainApp').classList.add('hidden');
         $('onboardingOverlay').classList.add('hidden');
@@ -1935,7 +2172,9 @@
       }
 
       state.user = profile;
+      state.isAdmin = !!isAdm;
       persistSession();
+      updateAdminVisibility();
       $('authOverlay').classList.add('hidden');
       updateHeaderUser();
 
@@ -1943,6 +2182,12 @@
         if (profile.onboarded === false) {
           openOnboarding();
         } else {
+          if (pendingDeepLink.redirect) {
+            const dest = pendingDeepLink.redirect;
+            pendingDeepLink.redirect = '';
+            window.location.replace(dest);
+            return;
+          }
           enterApp();
         }
       } catch (err) {
@@ -1974,8 +2219,13 @@
       $('onboardingOverlay').classList.add('hidden');
       $('mainApp').classList.remove('hidden');
       updateHeaderUser();
+      updateAdminVisibility();
       bindData();
-      showView('home');
+      const targetView = ['home', 'chats', 'contacts', 'settings'].includes(pendingDeepLink.view)
+        ? pendingDeepLink.view
+        : 'home';
+      pendingDeepLink.view = '';
+      showView(targetView);
       renderAll();
       refreshIcons();
     }
@@ -2105,6 +2355,12 @@
         $('obSubmitBtn').textContent = 'Saving profile…';
         try {
           await saveProfilePatch(patch);
+          if (pendingDeepLink.redirect) {
+            const dest = pendingDeepLink.redirect;
+            pendingDeepLink.redirect = '';
+            window.location.replace(dest);
+            return;
+          }
           enterApp();
           toast('Profile completed! Welcome to IKAZE TECH CONNECT.');
         } finally {
@@ -2115,6 +2371,12 @@
 
       $('obSkipBtn').addEventListener('click', async () => {
         await saveProfilePatch({ onboarded: true });
+        if (pendingDeepLink.redirect) {
+          const dest = pendingDeepLink.redirect;
+          pendingDeepLink.redirect = '';
+          window.location.replace(dest);
+          return;
+        }
         enterApp();
       });
     }
@@ -2158,16 +2420,40 @@
        NAVIGATION
        ========================================================================== */
     function setupNavigation() {
-      document.querySelectorAll('.nav-item').forEach(item => {
+      document.querySelectorAll('.sidebar .nav-item[data-section]').forEach(item => {
         item.addEventListener('click', () => {
           const section = item.dataset.section;
           if (section === 'groups') {
             persistSession();
-            window.location.href = GROUP_PAGE_URL;
+            window.location.href = PAGES.groups;
+            return;
+          }
+          if (section === 'comms') {
+            persistSession();
+            window.location.href = PAGES.comms;
+            return;
+          }
+          if (section === 'meet') {
+            persistSession();
+            window.location.href = PAGES.meetings;
+            return;
+          }
+          if (section === 'discover') {
+            persistSession();
+            window.location.href = PAGES.discover;
+            return;
+          }
+          if (section === 'projects') {
+            persistSession();
+            window.location.href = PAGES.projects;
             return;
           }
           showView(section);
         });
+      });
+
+      document.querySelectorAll('.sidebar a.nav-item, .quick-actions a, .ecosystem-grid a').forEach(link => {
+        link.addEventListener('click', () => persistSession());
       });
 
       $('backToChats').addEventListener('click', () => showView('chats'));
@@ -2191,9 +2477,6 @@
       });
 
       $('quickNewChat').addEventListener('click', () => showView('contacts'));
-      $('quickNewMeeting').addEventListener('click', () => { toast('Meeting feature available in Group workspace.'); });
-      $('quickShareFile').addEventListener('click', () => { toast('File sharing available in Group workspace.'); });
-
       $('headerAvatar').addEventListener('click', () => showView('settings'));
     }
 
@@ -2203,7 +2486,7 @@
       if (target) target.classList.add('active');
 
       const navKey = (name === 'chat') ? 'chats' : name;
-      document.querySelectorAll('.nav-item').forEach(n => {
+      document.querySelectorAll('.sidebar .nav-item[data-section]').forEach(n => {
         n.classList.toggle('active', n.dataset.section === navKey);
       });
 
@@ -2221,11 +2504,11 @@
 
       homePage.addEventListener('dblclick', (e) => {
         const interactive = e.target.closest(
-          'button, a, input, textarea, select, .quick-btn, .nav-item, .conversation-item, .member-card, .dash-card, .welcome-banner, .msg-bubble'
+          'button, a, input, textarea, select, .quick-btn, .nav-item, .conversation-item, .member-card, .dash-card, .welcome-banner, .msg-bubble, .eco-tile'
         );
         if (interactive) return;
         persistSession();
-        window.location.href = ADMIN_PAGE_URL;
+        window.location.href = PAGES.admin;
       });
     }
 
@@ -2264,20 +2547,57 @@
         .slice(0, 4);
 
       const rc = $('recentConversations');
-      if (recent.length === 0) {
-        rc.innerHTML = '<div class="empty-state">No conversations yet. Open <span class="link" onclick="document.querySelector(\'.nav-item[data-section=contacts]\').click()">Contacts</span> to start chatting.</div>';
-      } else {
-        rc.innerHTML = '';
-        recent.forEach(msg => {
-          const otherId = (msg.members || []).find(id => id !== state.user.uid);
-          const other = state.users[otherId];
-          if (!other) return;
-          rc.appendChild(conversationRow(other, msg));
-        });
+      if (rc) {
+        if (recent.length === 0) {
+          rc.innerHTML = '<div class="empty-state">No conversations yet. Open <span class="link" onclick="document.querySelector(\'.nav-item[data-section=contacts]\').click()">Contacts</span> or <a href="my-groups.html" class="link">My Groups</a> to start chatting.</div>';
+        } else {
+          rc.innerHTML = '';
+          recent.forEach(msg => {
+            const otherId = (msg.members || []).find(id => id !== state.user.uid);
+            const other = state.users[otherId];
+            if (!other) return;
+            rc.appendChild(conversationRow(other, msg));
+          });
+        }
       }
 
       const um = $('upcomingMeetings');
-      um.innerHTML = '<div class="empty-state">Meeting links are generated in the Groups workspace.</div>';
+      if (um) {
+        const up = state.meetings.slice(0, 4);
+        if (up.length === 0) {
+          um.innerHTML = '<div class="empty-state">No upcoming meetings yet. <a href="meetings.html" class="link">Schedule or join a meeting →</a></div>';
+        } else {
+          um.innerHTML = up.map(m => `
+            <a class="conversation-item" href="meetings.html">
+              <div class="conv-avatar" style="background:rgba(106,158,255,0.18);color:#6a9eff;">📅</div>
+              <div class="conv-info">
+                <div class="name">${esc(m.title || 'Meeting')}</div>
+                <div class="msg">${esc(fmtMeetingTime(m.startsAt))} · by ${esc(m.hostName || 'Host')}</div>
+              </div>
+              <div class="conv-time">${(m.attendees || []).length}/${m.capacity || 100}</div>
+            </a>
+          `).join('');
+        }
+      }
+
+      const ac = $('activeCommunities');
+      if (ac) {
+        const top = state.communities.slice(0, 4);
+        if (top.length === 0) {
+          ac.innerHTML = '<div class="empty-state">Explore tech domains in <a href="community.html" class="link">Communities</a> or <a href="discover.html" class="link">Discover</a>.</div>';
+        } else {
+          ac.innerHTML = top.map(c => `
+            <a class="conversation-item" href="community.html#/c/${encodeURIComponent(c.id)}">
+              <div class="conv-avatar" style="background:rgba(61,220,151,0.14);color:#3ddc97;">${esc(initial(c.name))}</div>
+              <div class="conv-info">
+                <div class="name">${esc(c.name)}</div>
+                <div class="msg">${esc(c.category || 'Community')} · ${c.visibility === 'private' ? 'Private' : 'Public'}</div>
+              </div>
+              <div class="conv-time">${c.memberCount || 0} members</div>
+            </a>
+          `).join('');
+        }
+      }
     }
 
     /* ---------- CHATS LIST ---------- */
@@ -2602,7 +2922,7 @@
         (u.country || '').toLowerCase().includes(term) ||
         (u.profession || '').toLowerCase().includes(term) ||
         (u.domain || '').toLowerCase().includes(term)
-      ).slice(0, 8);
+      ).slice(0, 6);
 
       if (members.length) {
         const label = document.createElement('div');
@@ -2629,8 +2949,63 @@
         });
       }
 
+      const comms = state.communities.filter(c =>
+        !term ||
+        (c.name || '').toLowerCase().includes(term) ||
+        (c.category || '').toLowerCase().includes(term) ||
+        (c.description || '').toLowerCase().includes(term)
+      ).slice(0, 5);
+
+      if (comms.length) {
+        const label = document.createElement('div');
+        label.className = 'search-section-label';
+        label.textContent = 'Communities';
+        results.appendChild(label);
+
+        comms.forEach(c => {
+          const a = document.createElement('a');
+          a.className = 'conversation-item';
+          a.href = `community.html#/c/${encodeURIComponent(c.id)}`;
+          a.innerHTML = `
+            <div class="conv-avatar" style="background:rgba(61,220,151,0.14);color:#3ddc97;">${esc(initial(c.name))}</div>
+            <div class="conv-info">
+              <div class="name">${esc(c.name)}</div>
+              <div class="msg">${esc(c.category || 'Community')} · ${c.memberCount || 0} members</div>
+            </div>
+          `;
+          results.appendChild(a);
+        });
+      }
+
+      const meets = state.meetings.filter(m =>
+        !term ||
+        (m.title || '').toLowerCase().includes(term) ||
+        (m.hostName || '').toLowerCase().includes(term)
+      ).slice(0, 4);
+
+      if (meets.length) {
+        const label = document.createElement('div');
+        label.className = 'search-section-label';
+        label.textContent = 'Meetings';
+        results.appendChild(label);
+
+        meets.forEach(m => {
+          const a = document.createElement('a');
+          a.className = 'conversation-item';
+          a.href = 'meetings.html';
+          a.innerHTML = `
+            <div class="conv-avatar" style="background:rgba(106,158,255,0.18);color:#6a9eff;">📅</div>
+            <div class="conv-info">
+              <div class="name">${esc(m.title)}</div>
+              <div class="msg">${esc(fmtMeetingTime(m.startsAt))} · by ${esc(m.hostName || 'Host')}</div>
+            </div>
+          `;
+          results.appendChild(a);
+        });
+      }
+
       if (term) {
-        const msgs = state.messages.filter(m => (m.text || '').toLowerCase().includes(term)).slice(0, 12);
+        const msgs = state.messages.filter(m => (m.text || '').toLowerCase().includes(term)).slice(0, 10);
         if (msgs.length) {
           const label = document.createElement('div');
           label.className = 'search-section-label';
@@ -2693,6 +3068,7 @@
       });
 
       state.notifications = LS.get('ikz_notifications', []);
+      renderNotifications();
     }
 
     function detectIncoming(list) {
@@ -2739,11 +3115,12 @@
         item.className = 'notif-item';
         item.innerHTML =
           '<div>' + esc(n.title) + '</div>' +
-          '<div style="color:#8899bb;font-size:12px;margin-top:2px;">' + esc(n.body) + '</div>' +
+          '<div style="color:#8fa2c8;font-size:12px;margin-top:2px;">' + esc(n.body) + '</div>' +
           '<div class="n-time">' + fmtRelative(n.createdAt) + '</div>';
         item.addEventListener('click', () => {
           $('notifPanel').classList.remove('open');
           if (n.otherUid) openChat(n.otherUid);
+          else if (n.link) window.location.href = n.link;
         });
         list.appendChild(item);
       });
@@ -2852,12 +3229,16 @@
           await fb.authMod.signOut(fb.auth);
         }
         state.user = null;
+        state.isAdmin = false;
         state.chatWith = null;
         state.messages = [];
+        state.communities = [];
+        state.meetings = [];
         state.users = {};
         state.knownMsgIds = new Set();
-        if (state.unsubUsers) { try { state.unsubUsers(); } catch (e) {} state.unsubUsers = null; }
-        if (state.unsubMsgs) { try { state.unsubMsgs(); } catch (e) {} state.unsubMsgs = null; }
+        state.knownNotifIds = new Set();
+        clearDataWatchers();
+        updateAdminVisibility();
         $('mainApp').classList.add('hidden');
         $('onboardingOverlay').classList.add('hidden');
         $('authOverlay').classList.remove('hidden');
@@ -2869,10 +3250,8 @@
     }
 
     /* ==========================================================================
-       THREE.JS BACKGROUND
+       THREE.JS 3D REAL WATER WINDING OCEAN
        ========================================================================== */
-    let three = null;
-
     async function loadThreeModule() {
       const urls = [
         'https://esm.sh/three@0.128.0',
@@ -2887,7 +3266,7 @@
       return null;
     }
 
-    async function initThreeBackground() {
+    async function initThreeOcean() {
       const canvas = $('three-bg');
       if (!canvas) return;
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -2897,64 +3276,210 @@
 
       try {
         const scene = new THREE.Scene();
-        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-        camera.position.z = 30;
+        scene.background = new THREE.Color(0x050a18);
+        scene.fog = new THREE.FogExp2(0x050a18, 0.0115);
 
-        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+        const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 400);
+        camera.position.set(0, 6.5, 24);
+        camera.lookAt(0, 0.2, -30);
+
+        const renderer = new THREE.WebGLRenderer({ canvas, alpha: false, antialias: true, powerPreference: 'high-performance' });
         renderer.setSize(window.innerWidth, window.innerHeight);
         renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
-        const count = window.innerWidth < 600 ? 380 : 760;
-        const geometry = new THREE.BufferGeometry();
-        const positions = new Float32Array(count * 3);
-        const colors = new Float32Array(count * 3);
-        const c1 = new THREE.Color(0x4a7aff), c2 = new THREE.Color(0xb07aff), c3 = new THREE.Color(0x00ccff);
+        // 3D Ocean Surface Geometry (horizontal plane in XZ)
+        const segs = window.innerWidth < 700 ? 110 : 170;
+        const oceanGeo = new THREE.PlaneGeometry(240, 220, segs, segs);
+        oceanGeo.rotateX(-Math.PI / 2);
 
-        for (let i = 0; i < count; i++) {
-          const radius = 12 + Math.random() * 8;
-          const theta = Math.random() * Math.PI * 2;
-          const phi = Math.acos((Math.random() * 2) - 1);
-          positions[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
-          positions[i * 3 + 1] = radius * Math.sin(phi) * Math.sin(theta);
-          positions[i * 3 + 2] = radius * Math.cos(phi);
+        const uniforms = {
+          uTime: { value: 0 },
+          uMoonDir: { value: new THREE.Vector3(0.28, 0.42, -0.86).normalize() },
+          uFogColor: { value: new THREE.Color(0x050a18) },
+          uFogDensity: { value: 0.0115 },
+          uMouse: { value: new THREE.Vector2(0, 0) }
+        };
 
-          const col = Math.random() < 0.5 ? c1 : (Math.random() < 0.5 ? c2 : c3);
-          colors[i * 3] = col.r; colors[i * 3 + 1] = col.g; colors[i * 3 + 2] = col.b;
+        const vertexShader = `
+          uniform float uTime;
+          uniform vec2 uMouse;
+          varying vec3 vWorldPos;
+          varying vec3 vNormal;
+          varying float vWaveHeight;
+          varying float vFoam;
+
+          vec3 gerstner(vec2 p, vec2 dir, float steepness, float wavelength, float speed, float t) {
+            float k = 6.2831853 / wavelength;
+            float c = sqrt(9.8 / k) * speed;
+            vec2 d = normalize(dir);
+            float f = k * (dot(d, p) - c * t);
+            float a = steepness / k;
+            return vec3(
+              d.x * (a * cos(f)),
+              a * sin(f),
+              d.y * (a * cos(f))
+            );
+          }
+
+          vec3 oceanDisplacement(vec2 xz, float t) {
+            // Winding ocean current: bends swells gently along an S-curve
+            float meander = sin(xz.y * 0.032 + t * 0.28) * 3.8 + cos(xz.x * 0.025 - t * 0.2) * 2.2;
+            vec2 p = xz + vec2(meander, sin(xz.x * 0.028 + t * 0.22) * 2.5);
+
+            vec3 d = vec3(0.0);
+            d += gerstner(p, vec2( 0.85,  0.52), 0.26, 26.0, 0.95, t);
+            d += gerstner(p, vec2(-0.55,  0.83), 0.22, 17.5, 1.05, t);
+            d += gerstner(p, vec2( 0.38, -0.92), 0.18, 11.2, 1.15, t);
+            d += gerstner(p, vec2(-0.91, -0.41), 0.14,  6.8, 1.25, t);
+            d += gerstner(p, vec2( 0.15,  0.98), 0.10,  4.1, 1.35, t);
+
+            // Broad winding sea swell
+            float swell = sin(xz.x * 0.045 + sin(xz.y * 0.04 + t * 0.35) * 2.2 - t * 0.7) * 0.65;
+            d.y += swell;
+            return d;
+          }
+
+          void main() {
+            vec3 pos = position;
+            vec3 disp = oceanDisplacement(pos.xz, uTime);
+            vec3 displaced = pos + disp;
+
+            float eps = 0.45;
+            vec3 px = vec3(pos.x + eps, pos.y, pos.z) + oceanDisplacement(pos.xz + vec2(eps, 0.0), uTime);
+            vec3 pz = vec3(pos.x, pos.y, pos.z + eps) + oceanDisplacement(pos.xz + vec2(0.0, eps), uTime);
+            vec3 n = normalize(cross(pz - displaced, px - displaced));
+
+            vNormal = n;
+            vWaveHeight = displaced.y;
+            vFoam = smoothstep(0.65, 1.55, displaced.y) * smoothstep(0.08, 0.55, 1.0 - n.y);
+
+            vec4 worldPosition = modelMatrix * vec4(displaced, 1.0);
+            vWorldPos = worldPosition.xyz;
+            gl_Position = projectionMatrix * viewMatrix * worldPosition;
+          }
+        `;
+
+        const fragmentShader = `
+          uniform vec3 uMoonDir;
+          uniform vec3 uFogColor;
+          uniform float uFogDensity;
+          varying vec3 vWorldPos;
+          varying vec3 vNormal;
+          varying float vWaveHeight;
+          varying float vFoam;
+
+          void main() {
+            vec3 N = normalize(vNormal);
+            vec3 V = normalize(cameraPosition - vWorldPos);
+            vec3 L = normalize(uMoonDir);
+
+            // Fresnel reflection factor
+            float cosTheta = clamp(dot(N, V), 0.0, 1.0);
+            float fresnel = 0.03 + 0.97 * pow(1.0 - cosTheta, 4.2);
+
+            // Deep ocean abyssal & winding current colors
+            vec3 deepWater = vec3(0.015, 0.055, 0.145);
+            vec3 shallowCrest = vec3(0.055, 0.24, 0.48);
+            vec3 scatterGlow = vec3(0.09, 0.48, 0.85);
+
+            float crestFactor = smoothstep(-1.1, 1.4, vWaveHeight);
+            vec3 waterCol = mix(deepWater, shallowCrest, crestFactor);
+
+            // Subsurface scattering when light passes through wave peaks
+            float sss = pow(clamp(dot(V, -L + N * 0.5), 0.0, 1.0), 3.0) * smoothstep(0.0, 1.2, vWaveHeight + 0.35);
+            waterCol += scatterGlow * sss * 0.45;
+
+            // Night sky / aurora reflection
+            vec3 skyLow = vec3(0.08, 0.22, 0.48);
+            vec3 skyHigh = vec3(0.26, 0.38, 0.72);
+            vec3 R = reflect(-V, N);
+            vec3 skyCol = mix(skyLow, skyHigh, clamp(R.y * 0.8 + 0.2, 0.0, 1.0));
+            vec3 col = mix(waterCol, skyCol, fresnel * 0.72);
+
+            // Moonlight specular shimmer on ripples
+            vec3 H = normalize(L + V);
+            float specTight = pow(max(dot(N, H), 0.0), 220.0);
+            float specWide = pow(max(dot(N, H), 0.0), 28.0);
+            col += vec3(0.75, 0.88, 1.0) * specTight * 1.45;
+            col += vec3(0.24, 0.52, 0.95) * specWide * 0.32;
+
+            // Subtle sea-crest foam
+            col = mix(col, vec3(0.68, 0.84, 1.0), clamp(vFoam * 0.42, 0.0, 0.55));
+
+            // Exponential atmospheric horizon fog
+            float dist = length(cameraPosition - vWorldPos);
+            float fogFactor = 1.0 - exp(-pow(dist * uFogDensity, 2.0));
+            col = mix(col, uFogColor, clamp(fogFactor, 0.0, 1.0));
+
+            gl_FragColor = vec4(col, 1.0);
+          }
+        `;
+
+        const oceanMat = new THREE.ShaderMaterial({
+          uniforms,
+          vertexShader,
+          fragmentShader
+        });
+
+        const oceanMesh = new THREE.Mesh(oceanGeo, oceanMat);
+        oceanMesh.position.set(0, -1.5, -35);
+        scene.add(oceanMesh);
+
+        // Starry night sky + ocean mist particles above the horizon
+        const starCount = window.innerWidth < 700 ? 260 : 520;
+        const starGeo = new THREE.BufferGeometry();
+        const starPos = new Float32Array(starCount * 3);
+        const starCol = new Float32Array(starCount * 3);
+        const cA = new THREE.Color(0x6a9eff);
+        const cB = new THREE.Color(0xb07aff);
+        const cC = new THREE.Color(0xdbeafe);
+
+        for (let i = 0; i < starCount; i++) {
+          starPos[i * 3] = (Math.random() - 0.5) * 220;
+          starPos[i * 3 + 1] = 3.5 + Math.random() * 55;
+          starPos[i * 3 + 2] = -20 - Math.random() * 140;
+          const pick = Math.random() < 0.5 ? cC : (Math.random() < 0.5 ? cA : cB);
+          starCol[i * 3] = pick.r;
+          starCol[i * 3 + 1] = pick.g;
+          starCol[i * 3 + 2] = pick.b;
         }
-
-        geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-        geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-
-        const particles = new THREE.Points(geometry, new THREE.PointsMaterial({
-          size: 0.25, vertexColors: true, transparent: true, opacity: 0.9,
-          blending: THREE.AdditiveBlending, depthWrite: false
+        starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+        starGeo.setAttribute('color', new THREE.BufferAttribute(starCol, 3));
+        const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({
+          size: 0.42,
+          vertexColors: true,
+          transparent: true,
+          opacity: 0.78,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false
         }));
-        scene.add(particles);
+        scene.add(stars);
 
-        const linePositions = [];
-        for (let i = 0; i < count; i += 3) {
-          const a = i, b = (i + 1) % count;
-          linePositions.push(
-            positions[a * 3], positions[a * 3 + 1], positions[a * 3 + 2],
-            positions[b * 3], positions[b * 3 + 1], positions[b * 3 + 2]
-          );
-        }
-        const lineGeo = new THREE.BufferGeometry();
-        lineGeo.setAttribute('position', new THREE.Float32BufferAttribute(linePositions, 3));
-        const lines = new THREE.LineSegments(lineGeo, new THREE.LineBasicMaterial({
-          color: 0x2a4a7a, transparent: true, opacity: 0.14
-        }));
-        scene.add(lines);
-
-        const sphere = new THREE.Mesh(
-          new THREE.IcosahedronGeometry(6, 3),
-          new THREE.MeshPhongMaterial({ color: 0x1a2a5a, emissive: 0x0a1a3a, wireframe: true, transparent: true, opacity: 0.15 })
+        // Subtle horizon moon halo
+        const moonHalo = new THREE.Mesh(
+          new THREE.CircleGeometry(9, 32),
+          new THREE.MeshBasicMaterial({
+            color: 0x3b7bff,
+            transparent: true,
+            opacity: 0.14,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false
+          })
         );
-        scene.add(sphere);
+        moonHalo.position.set(32, 26, -120);
+        scene.add(moonHalo);
 
-        scene.add(new THREE.AmbientLight(0x404060));
-        const l1 = new THREE.PointLight(0x4a7aff, 1, 50); l1.position.set(10, 10, 10); scene.add(l1);
-        const l2 = new THREE.PointLight(0xb07aff, 0.8, 50); l2.position.set(-10, -5, 10); scene.add(l2);
+        const moonCore = new THREE.Mesh(
+          new THREE.CircleGeometry(2.6, 32),
+          new THREE.MeshBasicMaterial({
+            color: 0xdbeafe,
+            transparent: true,
+            opacity: 0.68,
+            depthWrite: false
+          })
+        );
+        moonCore.position.set(32, 26, -119);
+        scene.add(moonCore);
 
         let mouseX = 0, mouseY = 0;
         window.addEventListener('mousemove', (e) => {
@@ -2962,17 +3487,20 @@
           mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
         });
 
+        const clock = new THREE.Clock();
         let frameId;
         function animate() {
           frameId = requestAnimationFrame(animate);
-          particles.rotation.y += 0.0008; particles.rotation.x += 0.0003;
-          lines.rotation.y += 0.0008; lines.rotation.x += 0.0003;
-          sphere.rotation.y += 0.001; sphere.rotation.x += 0.0005;
+          const t = clock.getElapsedTime();
+          uniforms.uTime.value = t;
+          uniforms.uMouse.value.set(mouseX, mouseY);
 
-          camera.position.x += (mouseX * 2 - camera.position.x) * 0.02;
-          camera.position.y += (mouseY * 2 - camera.position.y) * 0.02;
-          camera.lookAt(0, 0, 0);
+          // Gentle boat/camera swell & mouse parallax
+          camera.position.x += (mouseX * 2.4 - camera.position.x) * 0.025;
+          camera.position.y += (6.5 + Math.sin(t * 0.6) * 0.25 + mouseY * 1.1 - camera.position.y) * 0.03;
+          camera.lookAt(mouseX * 1.2, 0.2, -35);
 
+          stars.rotation.y = Math.sin(t * 0.02) * 0.03;
           renderer.render(scene, camera);
         }
         animate();
@@ -2983,21 +3511,29 @@
           renderer.setSize(window.innerWidth, window.innerHeight);
         });
 
-        window.addEventListener('beforeunload', () => { cancelAnimationFrame(frameId); renderer.dispose(); });
-        three = { scene, camera, renderer };
-      } catch (err) { console.warn(err); }
+        window.addEventListener('beforeunload', () => {
+          cancelAnimationFrame(frameId);
+          oceanGeo.dispose();
+          oceanMat.dispose();
+          starGeo.dispose();
+          renderer.dispose();
+        });
+      } catch (err) {
+        console.warn('[IKAZE] 3D Ocean init error:', err);
+      }
     }
 
     /* ==========================================================================
        BOOTSTRAP
        ========================================================================== */
     async function init() {
-      initThreeBackground();
+      initThreeOcean();
 
       const safe = (fn) => {
         try { fn(); } catch (e) { console.error('[IKAZE] setup failed:', fn.name, e); }
       };
       [setupAuthUI, setupNavigation, setupSearch, setupNotifications, setupContextMenu, setupSettings, setupOnboarding, setupAdminShortcut].forEach(safe);
+
       safe(() => {
         $('sendMsgBtn').addEventListener('click', handleSend);
         $('msgInput').addEventListener('keydown', (e) => {
@@ -3039,4 +3575,4 @@
     init();
   </script>
 </body>
-</html>s
+</html>
