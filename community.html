@@ -7,20 +7,21 @@
 <meta name="theme-color" content="#020617">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23020617'/%3E%3Cpath d='M22 18v28M44 18 27 32l17 14' stroke='%230a6cff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;700&display=swap" rel="stylesheet">
+<script>
+  if (location.search.includes('embed=1') || window.self !== window.top) {
+    document.documentElement.classList.add('embed');
+  }
+</script>
 <style>
 :root{--bg:#020617;--card:rgba(255,255,255,.04);--line:rgba(255,255,255,.1);--brand:#0a6cff;--mut:#9ca3af;--ok:#22c55e;--warn:#f59e0b;--bad:#ef4444}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:#fff;font:15px/1.55 Inter,sans-serif;overflow-x:hidden}
 body{background:radial-gradient(900px 500px at 80% -10%,rgba(10,108,255,.18),transparent),linear-gradient(160deg,#020617,#0a1128 60%,#020617);min-height:100vh}
 a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
 h1,h2,h3{font-family:'Plus Jakarta Sans',sans-serif;margin:0}
-.side{position:fixed;inset:0 auto 0 0;width:236px;padding:20px 14px;border-right:1px solid var(--line);background:rgba(2,6,23,.7);backdrop-filter:blur(14px);display:none;flex-direction:column;gap:6px;z-index:20}
-.brand{font-weight:800;letter-spacing:.14em;font-size:14px;padding:6px 10px 18px}.brand b{color:var(--brand)}
-.nv{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;color:#cbd5e1;font-weight:600;font-size:14px}
-.nv:hover{background:rgba(255,255,255,.06)}.nv.on{background:rgba(10,108,255,.18);color:#fff;border:1px solid rgba(10,108,255,.5)}
-.bar{position:fixed;inset:auto 0 0 0;display:flex;justify-content:space-around;background:rgba(2,6,23,.92);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:20}
-.bar a{display:flex;flex-direction:column;align-items:center;font-size:11px;color:var(--mut);padding:4px 10px;border-radius:10px}.bar a.on{color:#fff}
-main{padding:18px 16px calc(90px + env(safe-area-inset-bottom));max-width:1180px;margin:0 auto}
-@media(min-width:1024px){.side{display:flex}.bar{display:none}main{margin-left:236px;max-width:none;padding:28px 36px 60px}}
+main{padding:20px 16px calc(60px + env(safe-area-inset-bottom));max-width:1180px;margin:0 auto}
+@media(min-width:1024px){main{padding:28px 36px 60px}}
+html.embed,html.embed body{background:transparent!important}
+html.embed main{max-width:none!important;padding:18px 16px 48px!important}
 .demo{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.5);color:#fcd34d;padding:10px 14px;border-radius:12px;margin-bottom:16px;font-size:13px}
 .hero{padding:6px 0 18px}.hero h1{font-size:clamp(1.8rem,5vw,2.8rem);letter-spacing:-.02em}.hero p{color:var(--mut);max-width:640px;margin:8px 0 0}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
@@ -50,22 +51,32 @@ h2.sec{font-size:1.15rem;margin:26px 0 12px}
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:50;display:flex;align-items:flex-end;justify-content:center}
 .md{background:#0a1128;border:1px solid var(--line);width:100%;max-height:94vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px}
 @media(min-width:700px){.ov{align-items:center}.md{max-width:600px;border-radius:22px}}
-#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:99;display:flex;flex-direction:column;gap:8px;width:max-content;max-width:92vw}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(24px + env(safe-area-inset-bottom));z-index:99;display:flex;flex-direction:column;gap:8px;width:max-content;max-width:92vw}
 .t{background:#0f1a3a;border:1px solid var(--line);padding:11px 16px;border-radius:14px;font-size:13px}.t.err{border-color:var(--bad)}.t.ok{border-color:var(--ok)}
 .g2{display:grid;gap:0 12px}@media(min-width:600px){.g2{grid-template-columns:1fr 1fr}}.err{color:#fca5a5;font-size:12px;margin-top:4px}
 </style>
 </head>
 <body>
-<aside class="side"><div class="brand">IKAZE <b>CONNECT</b></div><div id="navS" style="display:flex;flex-direction:column;gap:6px"></div></aside>
-<nav class="bar" id="navB"></nav>
 <main id="app"><div class="spin"></div></main>
 <div id="toast"></div>
 
 <script type="module">
+/* ---------- Embed bridge (keeps sign-in.html parent shell & 3D ocean in sync) ---------- */
+const isEmbed = document.documentElement.classList.contains('embed');
+if (isEmbed) {
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href]');
+    if (!a) return;
+    const h = a.getAttribute('href') || '';
+    if (/^(index|my-groups|discover|meetings|projects|sign-in)\.html/.test(h)) {
+      e.preventDefault();
+      window.parent.postMessage({ type: 'ikaze-nav', href: h }, window.location.origin);
+    }
+  }, true);
+}
+
 /* ---------- Config (same Firebase project as index.html) ---------- */
 const CFG={apiKey:"AIzaSyC8Jufh5-E714z6pEhAVfXU-IVKYJBAljE",authDomain:"ikaze-tech-connect.firebaseapp.com",projectId:"ikaze-tech-connect",storageBucket:"ikaze-tech-connect.firebasestorage.app",messagingSenderId:"22476064598",appId:"1:22476064598:web:44edeef1688e7d64a1b8f7",measurementId:"G-NECD5KHXWW"};
-// Only pages that exist in the project. Add more here when they are built (People, Messages...).
-const NAV=[['🏠','Home','index.html'],['🔎','Discover','discover.html'],['👥','Communities',null],['🧩','My Groups','my-groups.html'],['📅','Meetings','meetings.html']];
 const GROUP_PAGE='my-groups.html'; // my-groups.html?community=<id>[&create=1] | ?group=<id>
 const CATS=['Artificial Intelligence','Robotics & Automation','Web Development','Software Engineering','ICT & Digital Education','Cybersecurity','Data Science','Graphic Design & Digital Creativity','Electronics & Engineering','Entrepreneurship & Innovation'];
 const ICO=['🤖','⚙️','🌐','💻','🎓','🛡️','📊','🎨','🔌','🚀'];
@@ -81,9 +92,13 @@ const ini=n=>esc((n||'?').trim()[0]?.toUpperCase());
 const avatar=(n,p)=>`<div class="av">${p?`<img src="${esc(p)}" alt="" onerror="this.remove()">`:ini(n)}</div>`;
 const spinner='<div class="spin" role="status" aria-label="Loading"></div>';
 
-/* ---------- Firebase boot (single init, demo fallback) ---------- */
+/* ---------- Firebase boot ---------- */
 let F={},db,stg,ME=null;
-const signin=h=>{location.href='sign-in.html?redirect='+encodeURIComponent('community.html'+(h||''))};
+const signin=h=>{
+  const target='sign-in.html?redirect='+encodeURIComponent('community.html'+(h||''));
+  if(isEmbed) window.top.location.href=target;
+  else location.href=target;
+};
 async function boot(){
   try{
     const B='https://www.gstatic.com/firebasejs/10.12.2/';
@@ -95,14 +110,13 @@ async function boot(){
     if(u){ME={uid:u.uid,name:u.displayName||u.email?.split('@')[0]||'Member',photo:u.photoURL||''};
       try{const p=await F.getDoc(F.doc(db,'users',u.uid));if(p.exists()){const d=p.data();ME.name=d.name||d.displayName||ME.name;ME.photo=/^https:\/\//.test(d.photo||'')?d.photo:ME.photo}}catch{}}
   }catch(e){console.error(e);document.querySelector('#app').innerHTML='<div class="empty">Could not connect to Firebase. Check your connection.<br><br><button class="btn p" onclick="location.reload()">Retry</button></div>';return}
-  nav();route();addEventListener('hashchange',route);
+  route();addEventListener('hashchange',route);
 }
 
-/* ---------- Data layer: Firestore when live, memory when demo ---------- */
+/* ---------- Data layer ---------- */
 const D=(...p)=>F.doc(db,...p),C=(...p)=>F.collection(db,...p),mine=c=>D('users',ME.uid,'communityMemberships',c);
 const API={
   async list(cat,tok){
-    
     const k=[F.limit(80)];cat?k.unshift(F.where('category','==',cat)):tok&&k.unshift(F.where('keywords','array-contains',tok));
     return(await F.getDocs(F.query(C('communities'),...k))).docs.map(d=>({id:d.id,...d.data()}));
   },
@@ -114,10 +128,9 @@ const API={
   },
   async join(c){
     const auto=c.visibility==='public'&&c.approval==='auto';
-    
     await F.runTransaction(db,async t=>{
       const m=D('communities',c.id,'members',ME.uid),r=D('communities',c.id,'requests',ME.uid);
-      if((await t.get(m)).exists()||(await t.get(r)).exists())return; // no duplicate records
+      if((await t.get(m)).exists()||(await t.get(r)).exists())return;
       const meta={name:c.name,category:c.category,at:F.serverTimestamp()};
       if(auto){t.set(m,{uid:ME.uid,name:ME.name,photo:ME.photo,role:'member',joinedAt:F.serverTimestamp()});t.update(D('communities',c.id),{memberCount:F.increment(1)});t.set(mine(c.id),{...meta,status:'member',role:'member'})}
       else{t.set(r,{uid:ME.uid,name:ME.name,photo:ME.photo,createdAt:F.serverTimestamp()});t.set(mine(c.id),{...meta,status:'pending',role:'member'})}
@@ -126,19 +139,15 @@ const API={
   async cancel(c){
     const b=F.writeBatch(db);b.delete(D('communities',c.id,'requests',ME.uid));b.delete(mine(c.id));await b.commit()},
   async leave(c){
-    
     await F.runTransaction(db,async t=>{const m=D('communities',c.id,'members',ME.uid);if(!(await t.get(m)).exists())return;t.delete(m);t.delete(mine(c.id));t.update(D('communities',c.id),{memberCount:F.increment(-1)})});
   },
   async invite(c,ok){
     if(!ok){await F.deleteDoc(D('users',ME.uid,'communityInvites',c.id));return}
-    
     await F.runTransaction(db,async t=>{const m=D('communities',c.id,'members',ME.uid);if((await t.get(m)).exists())return;
       t.set(m,{uid:ME.uid,name:ME.name,photo:ME.photo,role:'member',joinedAt:F.serverTimestamp()});t.update(D('communities',c.id),{memberCount:F.increment(1)});
       t.set(mine(c.id),{name:c.name,category:c.category,status:'member',role:'member',at:F.serverTimestamp()});t.delete(D('users',ME.uid,'communityInvites',c.id))});
   },
   async create(d,file){
-    
-    // the community id IS the unique identifier: the transaction aborts if it already exists
     await F.runTransaction(db,async t=>{const r=D('communities',d.id);if((await t.get(r)).exists())throw Error('dup');
       t.set(r,{...d,ownerId:ME.uid,ownerName:ME.name,memberCount:1,status:'active',createdAt:F.serverTimestamp()});
       t.set(D('communities',d.id,'members',ME.uid),{uid:ME.uid,name:ME.name,photo:ME.photo,role:'owner',joinedAt:F.serverTimestamp()});
@@ -149,12 +158,11 @@ const API={
   async members(id){return(await F.getDocs(F.query(C('communities',id,'members'),F.limit(100)))).docs.map(d=>d.data())},
   async requests(id){return(await F.getDocs(C('communities',id,'requests'))).docs.map(d=>d.data())},
   async decide(c,u,ok){
-    
     await F.runTransaction(db,async t=>{const m=D('communities',c.id,'members',u.uid);if(ok&&(await t.get(m)).exists())return;
       t.delete(D('communities',c.id,'requests',u.uid));
       if(ok){t.set(m,{uid:u.uid,name:u.name,photo:u.photo||'',role:'member',joinedAt:F.serverTimestamp()});t.update(D('communities',c.id),{memberCount:F.increment(1)});t.set(D('users',u.uid,'communityMemberships',c.id),{name:c.name,category:c.category,status:'member',role:'member',at:F.serverTimestamp()})}
       else t.delete(D('users',u.uid,'communityMemberships',c.id))});
-    try{await F.setDoc(D('users',u.uid,'notifications',`community_${ok?'approved':'rejected'}_${c.id}`),{type:'community',title:ok?'Membership approved':'Membership declined',body:c.name,link:'community.html#/c/'+c.id,fromUid:ME.uid,read:false,createdAt:F.serverTimestamp()})}catch(e){console.warn('notify skipped',e)} // deterministic id = no duplicates
+    try{await F.setDoc(D('users',u.uid,'notifications',`community_${ok?'approved':'rejected'}_${c.id}`),{type:'community',title:ok?'Membership approved':'Membership declined',body:c.name,link:'community.html#/c/'+c.id,fromUid:ME.uid,read:false,createdAt:F.serverTimestamp()})}catch(e){console.warn('notify skipped',e)}
   },
   async remove(c,u){
     const b=F.writeBatch(db);b.delete(D('communities',c.id,'members',u.uid));b.delete(D('users',u.uid,'communityMemberships',c.id));b.update(D('communities',c.id),{memberCount:F.increment(-1)});await b.commit()},
@@ -167,13 +175,11 @@ const API={
     await F.addDoc(C('communities',id,'posts'),{...p,createdAt:F.serverTimestamp()})},
   async delPost(id,pid){await F.deleteDoc(D('communities',id,'posts',pid))},
   async like(id,p){
-    
     await F.runTransaction(db,async t=>{const l=D('communities',id,'posts',p.id,'likes',ME.uid),s=await t.get(l);
       if(s.exists()){t.delete(l);t.update(D('communities',id,'posts',p.id),{likeCount:F.increment(-1)})}else{t.set(l,{at:F.serverTimestamp()});t.update(D('communities',id,'posts',p.id),{likeCount:F.increment(1)})}});
   },
   async comments(id,pid){return(await F.getDocs(F.query(C('communities',id,'posts',pid,'comments'),F.orderBy('createdAt','asc'),F.limit(50)))).docs.map(d=>d.data())},
   async comment(id,pid,text){const c={authorId:ME.uid,authorName:ME.name,text};
-    
     const b=F.writeBatch(db);b.set(F.doc(C('communities',id,'posts',pid,'comments')),{...c,createdAt:F.serverTimestamp()});b.update(D('communities',id,'posts',pid),{commentCount:F.increment(1)});await b.commit()},
   async report(id,pid){await F.setDoc(D('communities',id,'reports',pid+'_'+ME.uid),{postId:pid,by:ME.uid,at:F.serverTimestamp()})},
   async items(id,kind){
@@ -187,10 +193,7 @@ const S={q:'',cat:'',flt:'all',list:[],my:{},cur:null,tab:'overview',lim:15,open
 const stOf=c=>{const m=S.my[c.id];return!m?'none':m.status==='member'?(['owner','moderator'].includes(m.role)?'admin':'member'):m.status};
 const isAdm=c=>stOf(c)==='admin',isOwner=c=>S.my[c.id]?.role==='owner';
 const app=()=>$('#app');
-function nav(){
-  const h=NAV.map(([i,l,u])=>{const on=!u;return u?`<a class="nv" href="${u}">${i} ${l}</a>`:`<a class="nv on" href="#/" aria-current="page">${i} ${l}</a>`});
-  $('#navS').innerHTML=h.join('')+(ME?'':'<a class="nv" href="sign-in.html?redirect=community.html">🔐 Sign in</a>');$('#navB').innerHTML=NAV.map(([i,l,u])=>`<a href="${u||'#/'}" class="${u?'':'on'}"><span style="font-size:20px">${i}</span>${l}</a>`).join('');
-}
+
 async function route(){
   const h=location.hash.replace(/^#\/?/,'').split('/');if(!ME&&(h[0]==='c'||h[0]==='my'))return signin(location.hash);app().innerHTML=spinner;
   try{S.my=ME?await API.mine():{};
@@ -287,6 +290,7 @@ PANELS.groups=async(c,P,mem)=>{
   const gs=(await API.groups(c.id)).sort((a,b)=>(b.members||[]).length-(a.members||[]).length),q=encodeURIComponent(c.id);
   P.innerHTML=`<div class="row" style="justify-content:space-between;margin-bottom:12px"><span class="mut">Groups are smaller teams inside this community.</span><div class="row"><a class="btn" href="${GROUP_PAGE}?community=${q}">Open in Groups</a>${mem?`<a class="btn p" href="${GROUP_PAGE}?community=${q}&create=1">Create group</a>`:''}</div></div>
 ${gs.length?`<div class="grid">${gs.map(g=>`<article class="card pad"><h3 style="margin:0 0 4px">${esc(g.name)}</h3><div class="mut">${esc(g.category)} · ${(g.members||[]).length} members</div><div class="desc">${esc(g.description)}</div>${mem?`<a class="btn p" href="${GROUP_PAGE}?group=${encodeURIComponent(g.id)}">${(g.members||[]).includes(ME.uid)?'Open group chat':'Join & open'}</a>`:''}</article>`).join('')}</div>`:'<div class="empty">No groups in this community yet.</div>'}`};
+
 /* ---------- Create community modal ---------- */
 function modal(html){const o=document.createElement('div');o.className='ov';o.innerHTML=`<div class="md" role="dialog" aria-modal="true">${html}</div>`;o.onclick=e=>{if(e.target===o)o.remove()};document.body.append(o);return o}
 function createModal(){
@@ -347,6 +351,5 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#/c/"],
 addEventListener('offline',()=>toast('You are offline','err'));addEventListener('online',()=>toast('Back online','ok'));
 boot();
 </script>
-<!-- Security rules: publish firestore.rules and storage.rules (delivered with this file) in the Firebase console. -->
 </body>
 </html>
