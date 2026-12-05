@@ -2,181 +2,1119 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>IKAZE CONNECT — Super Admin</title>
-<script src="https://unpkg.com/lucide@latest"></script>
+<meta name="theme-color" content="#050a18">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23020617'/%3E%3Cpath d='M22 18v28M44 18 27 32l17 14' stroke='%230a6cff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+<script>
+  if (location.search.includes('embed=1') || window.self !== window.top) {
+    document.documentElement.classList.add('embed');
+  }
+</script>
 <style>
-:root{--bg:#0a0c14;--pn:rgba(20,25,40,.78);--ln:rgba(255,255,255,.08);--mu:#8899bb;--bl:#6a9eff;--pu:#b07aff;--rd:#ff6b6b;--gr:#3ddc97;--am:#ffb432}
+:root{
+  --bg:#050a18;
+  --pn:rgba(12,18,38,.78);
+  --ln:rgba(255,255,255,.1);
+  --mu:#8fa2c8;
+  --bl:#6a9eff;
+  --pu:#b07aff;
+  --rd:#ff6b6b;
+  --gr:#3ddc97;
+  --am:#ffb432;
+}
 *{margin:0;padding:0;box-sizing:border-box;font-family:Inter,-apple-system,Segoe UI,Roboto,sans-serif}
-body{background:radial-gradient(ellipse at 15% 0,#1a1f3a,#0a0c14 60%);color:#fff;height:100vh;display:flex;overflow:hidden;font-size:15px}
+html,body{height:100%;width:100%;background:var(--bg);color:#fff;font-size:14px;overflow:hidden}
+body{background:radial-gradient(ellipse at 15% 0,#152042,#050a18 65%);display:flex;flex-direction:column}
 .h{display:none!important}
-::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:rgba(100,150,255,.4);border-radius:8px}
-nav{width:220px;background:rgba(12,16,28,.9);border-right:1px solid var(--ln);padding:16px 10px;display:flex;flex-direction:column;gap:4px;flex-shrink:0}
-.logo{font-size:19px;font-weight:700;padding:6px 10px 2px;background:linear-gradient(135deg,var(--bl),var(--pu));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.tag{margin:0 10px 14px;font-size:11px;color:var(--am);font-weight:600;letter-spacing:.6px;text-transform:uppercase}
-nav button{display:flex;align-items:center;gap:10px;background:none;border:0;color:var(--mu);padding:11px 12px;border-radius:12px;cursor:pointer;font-size:14px;text-align:left}
-nav button:hover{background:rgba(255,255,255,.05);color:#c0d0ff}nav button.on{background:rgba(70,130,255,.15);color:var(--bl)}
-nav i,nav svg{width:18px;height:18px}.sp{flex:1}
-main{flex:1;overflow-y:auto;padding:24px 28px 60px}
-h1{font-size:24px;font-weight:600}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
-.card{background:var(--pn);border:1px solid var(--ln);border-radius:18px;padding:18px;backdrop-filter:blur(14px)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:16px}
-.st b{display:block;font-size:28px;margin-top:6px}.st span,.mu{color:var(--mu);font-size:13px}
-table{width:100%;border-collapse:collapse}th{font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:.5px;text-align:left;padding:8px 10px}
-td{padding:10px;border-top:1px solid var(--ln);font-size:14px;vertical-align:middle}.wrap{overflow-x:auto}
-.b{background:rgba(70,130,255,.15);border:1px solid rgba(70,130,255,.3);color:#c0d0ff;padding:7px 12px;border-radius:10px;cursor:pointer;font-size:13px;margin:2px}
-.b:hover{background:rgba(70,130,255,.3)}.b.d{background:rgba(255,80,80,.12);border-color:rgba(255,80,80,.3);color:var(--rd)}.b.p{background:linear-gradient(135deg,#4a7aff,#8a5aff);border:0;color:#fff}
-.pill{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:600;background:rgba(255,255,255,.08)}
-.g{color:var(--gr);background:rgba(61,220,151,.12)}.r{color:var(--rd);background:rgba(255,80,80,.12)}.a{color:var(--am);background:rgba(255,180,50,.12)}
-.in,input,select,textarea{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--ln);color:#fff;border-radius:10px;padding:10px 12px;font-size:14px;outline:none;margin:4px 0 10px}
-select option{background:#141928}input:focus,select:focus,textarea:focus{border-color:var(--bl)}label{font-size:12px;color:var(--mu)}
-.seg{display:inline-flex;background:rgba(255,255,255,.05);border-radius:12px;padding:3px;margin-bottom:12px}.seg button{background:none;border:0;color:var(--mu);padding:7px 16px;border-radius:9px;cursor:pointer}.seg .on{background:rgba(70,130,255,.25);color:#fff}
-.av{width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;margin-right:8px;vertical-align:middle;background:rgba(106,158,255,.2);color:var(--bl)}
-.row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--ln)}
-.two{display:grid;grid-template-columns:300px 1fr;gap:14px;height:calc(100vh - 170px)}.two>div{overflow-y:auto}
-.ci{padding:10px;border-radius:12px;cursor:pointer}.ci:hover,.ci.on{background:rgba(70,130,255,.15)}
-.msg{padding:9px 12px;margin:6px 0;border-radius:12px;background:rgba(255,255,255,.05);max-width:80%}.msg.ad{margin-left:auto;background:rgba(106,158,255,.18)}
-.bars{display:flex;align-items:flex-end;gap:10px;height:110px}.bars div{flex:1;text-align:center;font-size:11px;color:var(--mu)}.bars i{display:block;background:linear-gradient(var(--bl),var(--pu));border-radius:6px 6px 0 0;margin-bottom:4px;min-height:3px}
-.ov{position:fixed;inset:0;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
-.md{background:#141928;border:1px solid var(--ln);border-radius:20px;padding:22px;width:100%;max-width:460px;max-height:90vh;overflow-y:auto}.md h2{margin-bottom:12px;font-size:19px}
-#toast{position:fixed;bottom:20px;right:20px;background:#1d2540;border:1px solid var(--bl);padding:12px 18px;border-radius:12px;z-index:99}
-#gate{position:fixed;inset:0;background:var(--bg);z-index:80;display:flex;align-items:center;justify-content:center;padding:16px}
-@media(max-width:800px){nav{width:62px}nav span,.logo,.tag{display:none}.two{grid-template-columns:1fr;height:auto}main{padding:16px}}
+.ic{width:17px;height:17px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
+::-webkit-scrollbar{width:7px;height:7px}::-webkit-scrollbar-thumb{background:rgba(106,158,255,.35);border-radius:8px}
+
+/* Mobile-first Navigation (horizontal scrollable bar on mobile, left sidebar on >=900px) */
+nav#nav{
+  display:flex;align-items:center;gap:4px;overflow-x:auto;overflow-y:hidden;
+  background:rgba(8,13,28,.9);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--ln);padding:8px 10px;flex-shrink:0;scrollbar-width:none;
+}
+nav#nav::-webkit-scrollbar{display:none}
+.logo{font-size:15px;font-weight:800;padding:4px 8px;background:linear-gradient(135deg,var(--bl),var(--pu));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;white-space:nowrap}
+.tag{font-size:10px;color:var(--am);font-weight:700;letter-spacing:.6px;text-transform:uppercase;padding:0 8px 0 2px;white-space:nowrap}
+nav button{
+  display:inline-flex;align-items:center;gap:7px;background:none;border:1px solid transparent;
+  color:var(--mu);padding:8px 11px;border-radius:11px;cursor:pointer;font-size:12.5px;
+  font-weight:600;white-space:nowrap;transition:all .18s;flex-shrink:0;
+}
+nav button:hover{background:rgba(255,255,255,.06);color:#d6e4ff}
+nav button.on{background:rgba(70,130,255,.18);border-color:rgba(106,158,255,.4);color:#fff}
+.sp{flex:1}
+
+main{flex:1;overflow-y:auto;padding:16px 12px calc(48px + env(safe-area-inset-bottom));min-width:0}
+h1{font-size:clamp(1.35rem,4vw,1.75rem);font-weight:700}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+
+.card{background:var(--pn);border:1px solid var(--ln);border-radius:18px;padding:15px;backdrop-filter:blur(14px);margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+.st b{display:block;font-size:24px;margin-top:4px}.st span,.mu{color:var(--mu);font-size:12px}
+
+.wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th{font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:.5px;text-align:left;padding:8px 10px}
+td{padding:10px;border-top:1px solid var(--ln);font-size:13px;vertical-align:middle}
+
+.b{display:inline-flex;align-items:center;justify-content:center;gap:5px;background:rgba(70,130,255,.16);border:1px solid rgba(70,130,255,.32);color:#c0d0ff;padding:6px 11px;border-radius:10px;cursor:pointer;font-size:12px;font-weight:600;margin:2px;transition:all .18s;white-space:nowrap}
+.b:hover{background:rgba(70,130,255,.3);color:#fff}
+.b.d{background:rgba(255,80,80,.12);border-color:rgba(255,80,80,.32);color:var(--rd)}
+.b.p{background:linear-gradient(135deg,#3a6aee,#7c4dff);border:0;color:#fff}
+.b.s{padding:4px 9px;font-size:11px}
+
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:600;background:rgba(255,255,255,.08)}
+.g{color:var(--gr);background:rgba(61,220,151,.14)}.r{color:var(--rd);background:rgba(255,80,80,.14)}.a{color:var(--am);background:rgba(255,180,50,.14)}
+
+.in,input,select,textarea{width:100%;background:rgba(255,255,255,.06);border:1px solid var(--ln);color:#fff;border-radius:10px;padding:9px 12px;font-size:13.5px;outline:none;margin:4px 0 10px}
+select option{background:#0f172a;color:#fff}
+input:focus,select:focus,textarea:focus{border-color:var(--bl)}
+label{display:block;font-size:12px;color:var(--mu);margin-top:6px;font-weight:600}
+
+.av{width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;margin-right:8px;vertical-align:middle;background:rgba(106,158,255,.22);color:var(--bl)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--ln);flex-wrap:wrap}
+.row:last-child{border-bottom:0}
+
+.two{display:grid;grid-template-columns:1fr;gap:14px}
+.chat-pane{max-height:58vh;overflow-y:auto}
+.ci{padding:10px;border-radius:12px;cursor:pointer;border:1px solid transparent}.ci:hover,.ci.on{background:rgba(70,130,255,.16);border-color:rgba(106,158,255,.3)}
+.msg{padding:9px 12px;margin:6px 0;border-radius:12px;background:rgba(255,255,255,.06);max-width:86%;word-break:break-word}
+.msg.ad{margin-left:auto;background:rgba(106,158,255,.2);border:1px solid rgba(106,158,255,.35)}
+
+.bars{display:flex;align-items:flex-end;gap:8px;height:110px}
+.bars div{flex:1;text-align:center;font-size:11px;color:var(--mu)}
+.bars i{display:block;background:linear-gradient(var(--bl),var(--pu));border-radius:6px 6px 0 0;margin-bottom:4px;min-height:3px}
+
+.notice{background:rgba(255,180,50,.12);border:1px solid rgba(255,180,50,.4);color:#fde68a;padding:10px 14px;border-radius:12px;margin-bottom:14px;font-size:12.5px;line-height:1.5}
+.notice code{background:rgba(0,0,0,.35);padding:2px 6px;border-radius:6px;color:#fff}
+
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center;z-index:50;padding:0}
+.md{background:#0d1428;border:1px solid var(--ln);border-radius:20px 20px 0 0;padding:20px;width:100%;max-height:90vh;overflow-y:auto}
+.md h2{margin-bottom:12px;font-size:18px}
+
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#131d3b;border:1px solid var(--bl);padding:10px 18px;border-radius:999px;z-index:99;font-size:13px;max-width:calc(100vw - 24px);text-align:center}
+#gate{position:fixed;inset:0;background:rgba(5,10,24,.88);backdrop-filter:blur(12px);z-index:80;display:flex;align-items:center;justify-content:center;padding:16px}
+.spin{width:30px;height:30px;border:3px solid var(--ln);border-top-color:var(--bl);border-radius:50%;animation:sp .8s linear infinite;margin:0 auto}@keyframes sp{to{transform:rotate(360deg)}}
+
+/* Tablet & Desktop breakpoints */
+@media(min-width:640px){
+  body{font-size:15px}
+  .grid{grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+  .ov{align-items:center;padding:16px}
+  .md{max-width:500px;border-radius:20px}
+}
+@media(min-width:860px){
+  .two{grid-template-columns:300px 1fr}
+  .two>div{max-height:calc(100vh - 180px);overflow-y:auto}
+}
+@media(min-width:900px){
+  body{flex-direction:row}
+  nav#nav{
+    width:224px;flex-direction:column;align-items:stretch;overflow-y:auto;overflow-x:hidden;
+    border-bottom:0;border-right:1px solid var(--ln);padding:16px 10px;gap:4px;
+  }
+  .tag{margin:0 8px 12px;padding:0}
+  nav button{justify-content:flex-start;padding:10px 12px;font-size:13.5px}
+  main{padding:24px 28px 60px}
+}
+
+/* Embed overrides inside sign-in.html */
+html.embed,html.embed body{background:transparent!important;flex-direction:column!important}
+html.embed nav#nav{
+  width:100%!important;flex-direction:row!important;align-items:center!important;
+  overflow-x:auto!important;border-right:0!important;border-bottom:1px solid var(--ln)!important;
+  padding:8px 12px!important;background:rgba(6,12,26,.65)!important;
+}
+html.embed nav#nav .logo,html.embed nav#nav .tag,html.embed nav#nav .sp{display:none!important}
+html.embed main{padding:16px 14px 48px!important}
 </style>
 </head>
 <body>
-<div id="gate"><div class="md"><h2 id="gt">Super Admin</h2><p class="mu" id="gd"></p><br><label>Passcode</label><input type="password" id="gp"><div id="gc" class="h"><label>Confirm passcode</label><input type="password" id="gp2"></div><button class="b p" id="gb" style="width:100%;padding:11px">Continue</button></div></div>
+
+<!-- AUTH GATE (starts in loading state until authStateReady resolves) -->
+<div id="gate">
+  <div class="md" style="text-align:center;border-radius:20px;max-width:420px;">
+    <div id="gateSpin" class="spin" style="margin-bottom:12px;"></div>
+    <h2 id="gateTitle">Verifying Super Admin…</h2>
+    <p class="mu" id="gateDesc" style="margin-bottom:18px;">Checking your active Firebase session.</p>
+    <button id="googleSignIn" class="b p h" style="width:100%;padding:12px;font-size:14px;">
+      Sign in with Admin Google Account
+    </button>
+    <p id="gateError" style="color:var(--rd);font-size:13px;margin-top:14px;font-weight:600;"></p>
+  </div>
+</div>
+
 <nav id="nav"></nav>
 <main id="main"></main>
-<div class="ov h" id="md"><div class="md"><h2 id="mt"></h2><div id="mb"></div><div style="display:flex;gap:8px;margin-top:8px"><button class="b p" id="mok">OK</button><button class="b" data-a="close">Close</button></div></div></div>
-<input type="file" id="fi" class="h"><input type="file" id="imp" class="h" accept=".json">
-<script>
-const DBN='IkazeConnectDemo',LS='nexushub_community_state_v1',PW='ikaze_admin_pass';
-let db,S={nx:{}},view='dash',src='ik',chat=null;
-const $=s=>document.querySelector(s);
-const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const dt=t=>new Date(t).toLocaleString([],{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
-const ini=n=>String(n||'?').split(' ').map(p=>p[0]).join('').toUpperCase().slice(0,2);
-const toast=m=>{const t=document.createElement('div');t.id='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2200)};
-// ---------- IndexedDB (same schema as index.html) ----------
-const openDb=()=>new Promise((res,rej)=>{const r=indexedDB.open(DBN,1);r.onupgradeneeded=e=>{const d=e.target.result,mk=(n,k,i)=>{if(!d.objectStoreNames.contains(n)){const s=d.createObjectStore(n,{keyPath:k});if(i)s.createIndex('chatId','chatId',{unique:false})}};mk('users','uid');mk('messages','id',1);mk('preferences','key');mk('groups','id');mk('meetings','id');mk('files','id')};r.onsuccess=e=>{db=e.target.result;res()};r.onerror=()=>rej(r.error)});
-const rq=r=>new Promise((res,rej)=>{r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
-const os=(s,m='readonly')=>db.transaction(s,m).objectStore(s);
-const has=s=>db.objectStoreNames.contains(s),all=s=>has(s)?rq(os(s).getAll()):Promise.resolve([]),put=(s,v)=>rq(os(s,'readwrite').put(v)),del=(s,k)=>rq(os(s,'readwrite').delete(k)),clr=s=>rq(os(s,'readwrite').clear());
-const saveNx=()=>localStorage.setItem(LS,JSON.stringify(S.nx));
-async function load(){
- const us=await all('users'),l=(us.find(u=>u.uid==='__demo_users__')||{}).list||[];
- S.users=us.filter(u=>!u.uid.startsWith('__'));l.forEach(x=>{if(!S.users.find(u=>u.uid===x.uid))S.users.push({...x})});
- S.groups=await all('groups');S.meets=await all('meetings');S.files=await all('files');S.msgs=await all('messages');
- try{S.nx=JSON.parse(localStorage.getItem(LS))}catch{}
- S.nx=S.nx||{currentUserId:'admin1',users:[{id:'admin1',name:'Admin User',role:'admin',title:'Community Moderator',avatarBg:'bg-slate-900'}],groups:[],feedbacks:[]};
- const pf=k=>has('preferences')?rq(os('preferences').get(k)):Promise.resolve(null);S.audit=(await pf('admin_audit'))?.list||[];S.sus=(await pf('admin_mod'))?.list||[];
+<div class="ov h" id="md"><div class="md"><h2 id="mt"></h2><div id="mb"></div><div style="display:flex;gap:8px;margin-top:12px;justify-content:flex-end"><button class="b" data-a="close">Close</button><button class="b p" id="mok">OK</button></div></div></div>
+
+<script type="module">
+/* ==========================================================================
+   IKAZE CONNECT — Platform Super Admin (Real Firebase Live Management)
+   ========================================================================== */
+const isEmbed = document.documentElement.classList.contains('embed');
+const safeOrigin = () => (window.location.origin && window.location.origin !== 'null') ? window.location.origin : '*';
+
+const B = "https://www.gstatic.com/firebasejs/10.12.2/";
+const [appMod, authMod, fsMod] = await Promise.all([
+  import(B + "firebase-app.js"),
+  import(B + "firebase-auth.js"),
+  import(B + "firebase-firestore.js")
+]);
+const { initializeApp, getApps, getApp } = appMod;
+const { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged, signOut, setPersistence, browserLocalPersistence } = authMod;
+const {
+  initializeFirestore, getFirestore, collection, collectionGroup, onSnapshot,
+  doc, updateDoc, deleteDoc, addDoc, setDoc, getDoc, getDocs, writeBatch,
+  query, orderBy, limit, serverTimestamp
+} = fsMod;
+
+const firebaseConfig = {
+  apiKey: "AIzaSyC8Jufh5-E714z6pEhAVfXU-IVKYJBAljE",
+  authDomain: "ikaze-tech-connect.firebaseapp.com",
+  projectId: "ikaze-tech-connect",
+  storageBucket: "ikaze-tech-connect.firebasestorage.app",
+  messagingSenderId: "22476064598",
+  appId: "1:22476064598:web:44edeef1688e7d64a1b8f7",
+  measurementId: "G-NECD5KHXWW"
+};
+
+const ADMIN_EMAILS = ['ikazedigital@gmail.com', 'theonesteniyibigira4@gmail.com', 'tuyisengejeanchrisostom@gmail.com'];
+
+const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+const auth = getAuth(app);
+let db;
+try { db = initializeFirestore(app, { experimentalAutoDetectLongPolling: true }); }
+catch { db = getFirestore(app); }
+await setPersistence(auth, browserLocalPersistence).catch(() => {});
+
+const $ = s => document.querySelector(s);
+const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+const toMs = t => !t ? 0 : (typeof t.toMillis === 'function' ? t.toMillis() : (t.seconds ? t.seconds * 1000 : +new Date(t) || 0));
+const dt = t => { const ms = toMs(t); return ms ? new Date(ms).toLocaleString([], { month:'short', day:'numeric', hour:'2-digit', minute:'2-digit' }) : '—'; };
+const ini = n => String(n || '?').split(' ').map(p => p[0] || '').join('').toUpperCase().slice(0, 2) || '?';
+const toast = m => { const old = $('#toast'); if (old) old.remove(); const t = document.createElement('div'); t.id = 'toast'; t.textContent = m; document.body.append(t); setTimeout(() => t.remove(), 3200); };
+
+// Inline SVG icon helper (zero external CDN dependencies)
+const ICONS = {
+  dash: '<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>',
+  users: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  comms: '<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+  groups: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><circle cx="19" cy="8" r="3"/><path d="M22 21v-2a4 4 0 0 0-2-3.46"/>',
+  projects: '<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>',
+  meets: '<polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/>',
+  chats: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+  mod: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+  ann: '<path d="M3 11l18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
+  sys: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
+  out: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>'
+};
+const ic = k => `<svg class="ic" viewBox="0 0 24 24">${ICONS[k] || ''}</svg>`;
+
+/* ---------- State ---------- */
+const state = {
+  view: 'dash',
+  search: '',
+  hasAdminDoc: false,
+  users: [],
+  communities: [],
+  groups: [],
+  groupMsgs: {}, // groupId -> []
+  activeGroupId: null,
+  dmChatId: null,
+  messages: [],
+  meetings: [],
+  items: [],     // projects/resources/events across communities
+  reports: [],
+  requests: [],
+  feedbacks: []
+};
+
+let unsubs = [];
+let unsubActiveGroupMsgs = null;
+
+/* ---------- Auth ---------- */
+const provider = new GoogleAuthProvider();
+provider.setCustomParameters({ prompt: 'select_account' });
+
+async function isAuthorizedAdmin(user) {
+  if (!user) return { ok: false, hasDoc: false };
+  let hasDoc = false;
+  try {
+    hasDoc = (await getDoc(doc(db, 'admins', user.uid))).exists();
+  } catch {}
+  const byEmail = ADMIN_EMAILS.includes((user.email || '').toLowerCase());
+  return { ok: hasDoc || byEmail, hasDoc };
 }
-const log=async a=>{S.audit.unshift({t:Date.now(),a});S.audit=S.audit.slice(0,200);try{await put('preferences',{key:'admin_audit',list:S.audit})}catch{}};
-const saveUser=async u=>{await put('users',u);const i=S.users.findIndex(x=>x.uid===u.uid);i<0?S.users.push(u):S.users[i]=u;
- await put('users',{uid:'__demo_users__',list:S.users.map(x=>({uid:x.uid,name:x.name,email:x.email,profession:x.profession,avatar:x.avatar,color:x.color,online:x.online}))})};
-const saveSus=()=>put('preferences',{key:'admin_mod',list:S.sus});
-const un=id=>id==='__superadmin__'?'Super Admin':(S.users.find(u=>u.uid===id)||S.nx.users.find(u=>u.id===id)||{}).name||id;
-const chatTitle=c=>{if(c.startsWith('group_'))return '👥 '+((S.groups.find(g=>'group_'+g.id===c)||{}).name||c);return (c.match(/demo_[^_]+/g)||[c]).map(un).join(' ↔ ')};
-// ---------- Modal helpers ----------
-const closeM=()=>$('#md').classList.add('h');
-function modal(t,h,ok,lb='Save'){$('#mt').textContent=t;$('#mb').innerHTML=h;const b=$('#mok');b.textContent=lb;b.classList.toggle('h',!ok);b.onclick=async()=>{if(await ok()!==false)closeM()};$('#md').classList.remove('h');lucide.createIcons()}
-function form(t,fs,ok,lb){modal(t,fs.map(f=>`<label>${f.l}</label>`+(f.t==='select'?`<select id="f_${f.k}">${f.o.map(o=>`<option value="${esc(o[0])}" ${o[0]==f.v?'selected':''}>${esc(o[1])}</option>`).join('')}</select>`:f.t==='area'?`<textarea id="f_${f.k}" rows="3">${esc(f.v)}</textarea>`:`<input id="f_${f.k}" type="${f.t||'text'}" value="${esc(f.v)}">`)).join(''),async()=>{const d={};fs.forEach(f=>d[f.k]=$('#f_'+f.k).value.trim());return ok(d)},lb)}
-const ask=(m,fn)=>modal('Confirm',`<p>${m}</p>`,fn,'Confirm');
-const tbl=(h,r)=>`<div class="card wrap"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(x=>`<tr>${x.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${h.length}" class="mu">Nothing here yet.</td></tr>`}</table></div>`;
-const hd=(t,a='')=>`<div class="top"><h1>${t}</h1><div>${a}</div></div>`;
-const btn=(a,id,l,c='')=>`<button class="b ${c}" data-a="${a}" data-id="${esc(id)}">${l}</button>`;
-const seg=()=>`<div class="seg"><button class="${src==='ik'?'on':''}" data-a="src" data-id="ik">IKAZE Connect</button><button class="${src==='nx'?'on':''}" data-a="src" data-id="nx">NexusHub</button></div> <input placeholder="Search…" oninput="flt(this.value)" style="max-width:240px;margin-left:10px">`;
-const flt=v=>document.querySelectorAll('tbody tr,table tr+tr').forEach(r=>r.style.display=r.textContent.toLowerCase().includes(v.toLowerCase())?'':'none');
-// ---------- Views ----------
-const NAV=[['dash','layout-dashboard','Dashboard'],['users','users','Users'],['groups','users-round','Groups'],['chats','messages-square','Chats'],['meets','video','Meetings'],['files','paperclip','Files'],['ann','megaphone','Announcements'],['sys','settings','System & Audit']];
-const V={
-dash(){const days=[...Array(7)].map((_,i)=>{const d=new Date(Date.now()-(6-i)*864e5);return{l:d.toLocaleDateString([],{weekday:'short'}),n:S.msgs.filter(m=>new Date(m.timestamp).toDateString()===d.toDateString()).length}}),mx=Math.max(1,...days.map(d=>d.n));
- const chats=new Set(S.msgs.map(m=>m.chatId)).size,sz=(S.files.reduce((a,f)=>a+(f.size||0),0)/1024).toFixed(1),st=(l,v)=>`<div class="card st"><span>${l}</span><b>${v}</b></div>`;
- return hd('Dashboard',btn('reload','','↻ Refresh'))+`<div class="grid">${st('IKAZE users',S.users.length)}${st('NexusHub users',S.nx.users.length)}${st('Online now',S.users.filter(u=>u.online).length)}${st('Suspended',S.sus.length)}${st('Groups',S.groups.length+S.nx.groups.length)}${st('Conversations',chats)}${st('Messages',S.msgs.length)}${st('Meetings',S.meets.length)}${st('Files',S.files.length+' · '+sz+' KB')}${st('Announcements',S.nx.feedbacks.length)}</div>
- <div class="card" style="margin-bottom:16px"><span class="mu">Messages · last 7 days</span><div class="bars" style="margin-top:12px">${days.map(d=>`<div><i style="height:${d.n/mx*90}px"></i>${d.n}<br>${d.l}</div>`).join('')}</div></div>
- <div class="card"><span class="mu">Recent admin activity</span>${S.audit.slice(0,6).map(a=>`<div class="row"><span>${esc(a.a)}</span><span class="mu">${dt(a.t)}</span></div>`).join('')||'<p class="mu" style="margin-top:8px">No activity yet.</p>'}</div>`},
-users(){const n=src==='nx';
- return hd('Users',btn('uNew','','+ Add user','p'))+seg()+(n?tbl(['Name','Title','Role',''],S.nx.users.map(u=>[`<span class="av">${ini(u.name)}</span>${esc(u.name)}`,esc(u.title),u.role==='admin'?'<span class="pill a">★ Admin</span>':'<span class="pill">Member</span>',btn('uEdit',u.id,'Edit')+btn('uRole',u.id,u.role==='admin'?'Demote':'Make admin')+btn('uDel',u.id,'Delete','d')])):
- tbl(['Name','Email','Profession','Status',''],S.users.map(u=>[`<span class="av" style="color:${u.color||'#6a9eff'}">${esc(u.avatar||ini(u.name))}</span>${esc(u.name)}`,esc(u.email),esc(u.profession),S.sus.includes(u.uid)?'<span class="pill r">Suspended</span>':u.online?'<span class="pill g">Online</span>':'<span class="pill">Offline</span>',btn('uEdit',u.uid,'Edit')+btn('uSus',u.uid,S.sus.includes(u.uid)?'Reinstate':'Suspend')+btn('uLogin',u.uid,'Login as')+btn('uDel',u.uid,'Delete','d')])))},
-groups(){const n=src==='nx',L=n?S.nx.groups:S.groups;
- return hd('Groups',btn('gNew','','+ New group','p'))+seg()+tbl(['Group','Description','Members','Created',''],L.map(g=>[`<b>${esc(g.name)}</b>${g.category?`<br><span class="mu">${esc(g.category)}</span>`:''}`,`<span class="mu">${esc((g.description||'').slice(0,70))}</span>`,g.members.length,esc((g.createdAt||'').slice(0,10)),btn('gMem',g.id,'Members')+(n?'':btn('gChat',g.id,'Chat'))+btn('gEdit',g.id,'Edit')+btn('gDel',g.id,'Delete','d')]))},
-chats(){const by={};S.msgs.forEach(m=>(by[m.chatId]=by[m.chatId]||[]).push(m));Object.values(by).forEach(a=>a.sort((x,y)=>new Date(x.timestamp)-new Date(y.timestamp)));
- const ids=Object.keys(by).sort((a,b)=>new Date(by[b].at(-1).timestamp)-new Date(by[a].at(-1).timestamp)),ms=chat&&by[chat]||[];
- return hd('Chats',btn('cBc','','📣 Broadcast to all groups','p'))+`<div class="two"><div class="card"><input placeholder="Search conversations…" oninput="document.querySelectorAll('.ci').forEach(e=>e.style.display=e.textContent.toLowerCase().includes(this.value.toLowerCase())?'':'none')">${ids.map(c=>`<div class="ci ${c===chat?'on':''}" data-a="cOpen" data-id="${esc(c)}"><b>${esc(chatTitle(c))}</b><br><span class="mu">${esc(by[c].at(-1).text.slice(0,40))} · ${by[c].length} msgs</span></div>`).join('')||'<p class="mu">No conversations.</p>'}</div>
- <div class="card">${chat?`<div class="top"><b>${esc(chatTitle(chat))}</b>${btn('cClr',chat,'Clear chat','d')}</div>${ms.map(m=>`<div class="msg ${m.senderId==='__superadmin__'?'ad':''}"><span class="mu">${esc(m.senderName||un(m.senderId))} · ${dt(m.timestamp)}${m.edited?' · edited':''}</span><br>${esc(m.text)}<br>${btn('mEdit',m.id,'Edit')}${btn('mDel',m.id,'Delete','d')}</div>`).join('')}<div style="display:flex;gap:8px;margin-top:12px"><input id="adm" placeholder="Send as Super Admin…" style="margin:0"><button class="b p" data-a="cSend">Send</button></div>`:'<p class="mu">Select a conversation to read, moderate or reply.</p>'}</div></div>`},
-meets(){return hd('Meetings',btn('meNew','','+ Schedule','p'))+tbl(['Title','Host','When','Description',''],S.meets.map(m=>[`<b>${esc(m.title)}</b>`,esc(un(m.host)),dt(m.dateTime),`<span class="mu">${esc(m.description)}</span>`,btn('meEdit',m.id,'Edit')+btn('meDel',m.id,'Delete','d')]))},
-files(){return hd('Files',btn('fUp','','+ Upload','p'))+tbl(['Name','Size','Uploaded by','Date',''],S.files.map(f=>[esc(f.name),(f.size/1024).toFixed(1)+' KB',esc(un(f.uploadedBy)),dt(f.uploadedAt),btn('fDl',f.id,'Download')+btn('fDel',f.id,'Delete','d')]))},
-ann(){return hd('Announcements (NexusHub)',btn('aNew','','+ New announcement','p'))+tbl(['Subject','To','Message','Sent',''],S.nx.feedbacks.map(f=>[`<b>${esc(f.subject)}</b>`,f.recipientId==='ALL'?'<span class="pill a">Everyone</span>':esc(un(f.recipientId)),`<span class="mu">${esc(f.body.slice(0,80))}</span>`,esc(f.timestamp),btn('aDel',f.id,'Delete','d')]))},
-sys(){return hd('System & Audit')+`<div class="card" style="margin-bottom:16px"><div class="row" style="border:0"><span>Backup / restore every store (IKAZE + NexusHub)</span><span>${btn('exp','','Export JSON')}${btn('imp','','Import JSON')}</span></div>
- <div class="row" style="border:0"><span>Change super admin passcode</span>${btn('pw','','Change')}</div>
- <div class="row" style="border:0"><span>Delete all messages</span>${btn('wipe','msgs','Wipe chats','d')}</div>
- <div class="row" style="border:0"><span>Reset IKAZE data (users, groups, chats, meetings, files)</span>${btn('wipe','ik','Reset','d')}</div>
- <div class="row" style="border:0"><span>Reset NexusHub data</span>${btn('wipe','nx','Reset','d')}</div></div>`+tbl(['When','Action'],S.audit.map(a=>[dt(a.t),esc(a.a)]))}
+
+$('#googleSignIn').onclick = async () => {
+  try {
+    const result = await signInWithPopup(auth, provider);
+    const check = await isAuthorizedAdmin(result.user);
+    if (!check.ok) {
+      await signOut(auth);
+      $('#gateError').textContent = 'Access Denied: ' + (result.user.email || result.user.uid) + ' is not a Super Admin.';
+      return;
+    }
+    $('#gateError').textContent = '';
+  } catch (err) {
+    $('#gateError').textContent = err.message || 'Sign-in failed.';
+  }
 };
-function render(){$('#nav').innerHTML=`<div class="logo">IKAZE CONNECT</div><div class="tag">★ Super Admin</div>`+NAV.map(n=>`<button class="${view===n[0]?'on':''}" data-a="go" data-id="${n[0]}"><i data-lucide="${n[1]}"></i><span>${n[2]}</span></button>`).join('')+`<div class="sp"></div><button data-a="out"><i data-lucide="log-out"></i><span>Sign out</span></button>`;
- $('#main').innerHTML=V[view]();lucide.createIcons()}
-const refresh=async()=>{await load();render()};
-// ---------- Actions ----------
-const A={
-close:closeM,go:id=>{view=id;chat=null;render()},src:id=>{src=id;render()},reload:()=>refresh().then(()=>toast('Refreshed')),
-out:()=>{sessionStorage.removeItem('adm_ok');location.reload()},
-uNew(){src==='nx'?form('Add NexusHub user',[{k:'name',l:'Name'},{k:'title',l:'Title'},{k:'role',l:'Role',t:'select',o:[['member','Member'],['admin','Admin']],v:'member'}],async d=>{if(!d.name)return false;S.nx.users.push({id:'u'+Date.now(),name:d.name,title:d.title,role:d.role,avatarBg:'bg-indigo-600'});saveNx();await log('Added NexusHub user '+d.name);render()}):
- form('Add IKAZE user',[{k:'name',l:'Name'},{k:'email',l:'Email',t:'email'},{k:'profession',l:'Profession'}],async d=>{if(!d.name||!d.email)return false;if(S.users.find(u=>u.email===d.email)){toast('Email already used');return false}
- await saveUser({uid:'demo_'+Date.now(),name:d.name,email:d.email,profession:d.profession||'Member',avatar:ini(d.name),color:'#4a7aff',online:false,onboardingCompleted:true,bio:'',joined:new Date().toISOString()});await log('Added user '+d.name);render()})},
-uEdit(id){if(src==='nx'){const u=S.nx.users.find(x=>x.id===id);form('Edit user',[{k:'name',l:'Name',v:u.name},{k:'title',l:'Title',v:u.title}],async d=>{if(!d.name)return false;Object.assign(u,d);saveNx();await log('Edited user '+u.name);render()})}
- else{const u=S.users.find(x=>x.uid===id);form('Edit user',[{k:'name',l:'Name',v:u.name},{k:'email',l:'Email',v:u.email},{k:'profession',l:'Profession',v:u.profession},{k:'bio',l:'Bio',t:'area',v:u.bio||''}],async d=>{if(!d.name)return false;Object.assign(u,d,{avatar:ini(d.name)});await saveUser(u);await log('Edited user '+u.name);render()})}},
-async uRole(id){const u=S.nx.users.find(x=>x.id===id);u.role=u.role==='admin'?'member':'admin';saveNx();await log(u.name+' is now '+u.role);render()},
-async uSus(id){const i=S.sus.indexOf(id);i<0?S.sus.push(id):S.sus.splice(i,1);await saveSus();await log((i<0?'Suspended ':'Reinstated ')+un(id));render()},
-uLogin(id){localStorage.setItem('ikaze_session_uid',id);log('Impersonated '+un(id));window.open('index.html','_blank')},
-uDel(id){ask('Delete <b>'+esc(un(id))+'</b>? They will also be removed from all groups.',async()=>{if(src==='nx'){S.nx.users=S.nx.users.filter(u=>u.id!==id);S.nx.groups.forEach(g=>g.members=g.members.filter(m=>m!==id));saveNx()}
- else{await del('users',id);S.users=S.users.filter(u=>u.uid!==id);await put('users',{uid:'__demo_users__',list:S.users.map(x=>({uid:x.uid,name:x.name,email:x.email,profession:x.profession,avatar:x.avatar,color:x.color,online:x.online}))});for(const g of S.groups){g.members=g.members.filter(m=>m!==id);await put('groups',g)}}
- await log('Deleted user '+id);render()})},
-gNew(){const n=src==='nx';form('New group',[{k:'name',l:'Name'},...(n?[{k:'category',l:'Category'}]:[]),{k:'description',l:'Description',t:'area'}],async d=>{if(!d.name)return false;const g={id:(n?'g':'grp_')+Date.now(),name:d.name,description:d.description,members:[],createdAt:new Date().toISOString().slice(0,10),...(n?{category:d.category||'General',creatorId:'admin1',theme:'from-indigo-500 to-purple-600'}:{})};n?(S.nx.groups.push(g),saveNx()):(await put('groups',g),S.groups.push(g));await log('Created group '+d.name);render()})},
-gEdit(id){const n=src==='nx',g=(n?S.nx.groups:S.groups).find(x=>x.id===id);form('Edit group',[{k:'name',l:'Name',v:g.name},...(n?[{k:'category',l:'Category',v:g.category}]:[]),{k:'description',l:'Description',t:'area',v:g.description}],async d=>{if(!d.name)return false;Object.assign(g,d);n?saveNx():await put('groups',g);await log('Edited group '+g.name);render()})},
-gDel(id){const n=src==='nx',g=(n?S.nx.groups:S.groups).find(x=>x.id===id);ask('Delete group <b>'+esc(g.name)+'</b>'+(n?'':' and all of its messages')+'?',async()=>{if(n){S.nx.groups=S.nx.groups.filter(x=>x.id!==id);saveNx()}else{await del('groups',id);S.groups=S.groups.filter(x=>x.id!==id);for(const m of S.msgs.filter(m=>m.chatId==='group_'+id))await del('messages',m.id);S.msgs=S.msgs.filter(m=>m.chatId!=='group_'+id)}await log('Deleted group '+g.name);render()})},
-gChat(id){view='chats';chat='group_'+id;render()},
-gMem(id){const n=src==='nx',g=(n?S.nx.groups:S.groups).find(x=>x.id===id),pool=(n?S.nx.users.map(u=>[u.id,u.name]):S.users.map(u=>[u.uid,u.name])).filter(p=>!g.members.includes(p[0]));
- modal('Members · '+g.name,g.members.map(m=>`<div class="row"><span>${esc(un(m))}</span>${btn('mRm',id+'|'+m,'Remove','d')}</div>`).join('')||'<p class="mu">No members yet.</p>',null);
- $('#mb').insertAdjacentHTML('beforeend',`<label style="display:block;margin-top:12px">Add member</label><div style="display:flex;gap:6px"><select id="addm">${pool.map(p=>`<option value="${esc(p[0])}">${esc(p[1])}</option>`).join('')}</select>${btn('mAdd',id,'Add','p')}</div>`)},
-async mAdd(id){const n=src==='nx',g=(n?S.nx.groups:S.groups).find(x=>x.id===id),v=$('#addm')?.value;if(!v)return;g.members.push(v);n?saveNx():await put('groups',g);await log(un(v)+' added to '+g.name);A.gMem(id);render()},
-async mRm(x){const[id,m]=x.split('|'),n=src==='nx',g=(n?S.nx.groups:S.groups).find(y=>y.id===id);g.members=g.members.filter(y=>y!==m);n?saveNx():await put('groups',g);await log(un(m)+' removed from '+g.name);A.gMem(id);render()},
-cOpen(id){chat=id;render()},
-async cSend(){const t=$('#adm').value.trim();if(!t)return;const m={id:chat+'_'+Date.now()+'_adm',chatId:chat,senderId:'__superadmin__',senderName:'Super Admin',text:t,timestamp:new Date().toISOString(),edited:null,reactions:[]};await put('messages',m);S.msgs.push(m);await log('Sent message in '+chatTitle(chat));render()},
-cBc(){form('Broadcast to every group',[{k:'t',l:'Message',t:'area'}],async d=>{if(!d.t)return false;for(const g of S.groups){const m={id:'group_'+g.id+'_'+Date.now()+'_bc',chatId:'group_'+g.id,senderId:'__superadmin__',senderName:'Super Admin',text:d.t,timestamp:new Date().toISOString(),edited:null,reactions:[]};await put('messages',m);S.msgs.push(m)}await log('Broadcast to '+S.groups.length+' groups');render()},'Send')},
-cClr(id){ask('Delete every message in this conversation?',async()=>{for(const m of S.msgs.filter(m=>m.chatId===id))await del('messages',m.id);S.msgs=S.msgs.filter(m=>m.chatId!==id);await log('Cleared '+chatTitle(id));chat=null;render()})},
-mEdit(id){const m=S.msgs.find(x=>x.id===id);form('Edit message',[{k:'t',l:'Text',t:'area',v:m.text}],async d=>{if(!d.t)return false;m.text=d.t;m.edited=new Date().toISOString();await put('messages',m);await log('Edited a message');render()})},
-mDel(id){ask('Delete this message?',async()=>{await del('messages',id);S.msgs=S.msgs.filter(m=>m.id!==id);await log('Deleted a message');render()})},
-meNew(){A.meEdit()},
-meEdit(id){const m=S.meets.find(x=>x.id===id)||{};form(id?'Edit meeting':'Schedule meeting',[{k:'title',l:'Title',v:m.title||''},{k:'description',l:'Description',v:m.description||''},{k:'time',l:'Date & time',t:'datetime-local',v:m.dateTime?new Date(new Date(m.dateTime)-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,16):''}],async d=>{if(!d.title||!d.time)return false;const n={...m,id:m.id||'meet_'+Date.now(),title:d.title,description:d.description,dateTime:new Date(d.time).toISOString(),host:m.host||'__superadmin__',createdAt:m.createdAt||new Date().toISOString()};await put('meetings',n);S.meets=S.meets.filter(x=>x.id!==n.id).concat(n);await log('Saved meeting '+d.title);render()})},
-meDel(id){ask('Delete this meeting?',async()=>{await del('meetings',id);S.meets=S.meets.filter(m=>m.id!==id);await log('Deleted a meeting');render()})},
-fUp(){$('#fi').click()},
-fDl(id){const f=S.files.find(x=>x.id===id);if(!f.data)return toast('No file data stored');const a=document.createElement('a');a.href=f.data;a.download=f.name;a.click()},
-fDel(id){ask('Delete this file?',async()=>{await del('files',id);S.files=S.files.filter(f=>f.id!==id);await log('Deleted a file');render()})},
-aNew(){form('New announcement',[{k:'to',l:'Send to',t:'select',o:[['ALL','Everyone'],...S.nx.users.filter(u=>u.role!=='admin').map(u=>[u.id,u.name])]},{k:'subject',l:'Subject'},{k:'body',l:'Message',t:'area'}],async d=>{if(!d.subject||!d.body)return false;const n=new Date();S.nx.feedbacks.unshift({id:'f_'+Date.now(),recipientId:d.to,senderName:'Super Admin',subject:d.subject,body:d.body,timestamp:n.toLocaleDateString('en-US',{month:'short',day:'numeric'})+', '+n.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'}),readBy:[]});saveNx();await log('Announcement: '+d.subject);render()},'Send')},
-aDel(id){ask('Delete this announcement?',async()=>{S.nx.feedbacks=S.nx.feedbacks.filter(f=>f.id!==id);saveNx();await log('Deleted an announcement');render()})},
-async exp(){const j={exportedAt:new Date().toISOString(),ikaze:{users:await all('users'),groups:S.groups,meetings:S.meets,files:S.files,messages:S.msgs},nexus:S.nx},a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(j)],{type:'application/json'}));a.download='ikaze-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();await log('Exported backup')},
-imp(){$('#imp').click()},
-pw(){form('Change passcode',[{k:'p',l:'New passcode (min 6 chars)',t:'password'}],async d=>{if(d.p.length<6){toast('Too short');return false}localStorage.setItem(PW,await hash(d.p));await log('Passcode changed');toast('Passcode updated')})},
-wipe(w){ask(w==='msgs'?'Delete ALL messages?':w==='ik'?'Reset ALL IKAZE data? Cannot be undone.':'Reset ALL NexusHub data?',async()=>{if(w==='nx')localStorage.removeItem(LS);else for(const s of w==='msgs'?['messages']:['users','messages','groups','meetings','files'])await clr(s);await log('Wiped: '+w);await refresh()})}
+
+await auth.authStateReady().catch(() => {});
+
+onAuthStateChanged(auth, async (user) => {
+  if (!user) {
+    stopListeners();
+    $('#nav').innerHTML = '';
+    $('#main').innerHTML = '';
+    $('#gateSpin').classList.add('h');
+    $('#googleSignIn').classList.remove('h');
+    $('#gateTitle').textContent = 'Super Admin Access';
+    $('#gateDesc').textContent = 'Sign in with your Super Admin Google account to manage IKAZE CONNECT.';
+    $('#gate').classList.remove('h');
+    return;
+  }
+
+  const check = await isAuthorizedAdmin(user);
+  if (!check.ok) {
+    stopListeners();
+    $('#nav').innerHTML = '';
+    $('#main').innerHTML = '';
+    $('#gateSpin').classList.add('h');
+    $('#googleSignIn').classList.remove('h');
+    $('#gateTitle').textContent = 'Access Denied';
+    $('#gateDesc').textContent = `${user.email || user.uid} is not authorized as Super Admin.`;
+    $('#gate').classList.remove('h');
+    return;
+  }
+
+  state.hasAdminDoc = check.hasDoc;
+  $('#gate').classList.add('h');
+  startListeners();
+  render();
+});
+
+/* ---------- Live Firestore Listeners ---------- */
+function stopListeners() {
+  unsubs.forEach(u => { try { u(); } catch {} });
+  unsubs = [];
+  if (unsubActiveGroupMsgs) { try { unsubActiveGroupMsgs(); } catch {} unsubActiveGroupMsgs = null; }
+}
+
+function startListeners() {
+  stopListeners();
+
+  const listen = (q, cb) => {
+    try {
+      unsubs.push(onSnapshot(q, cb, err => console.warn('Listener warning:', err?.code || err?.message)));
+    } catch {}
+  };
+
+  listen(collection(db, 'users'), snap => {
+    state.users = snap.docs.map(d => ({ uid: d.id, ...d.data() }));
+    if (['dash','users','chats'].includes(state.view)) render();
+  });
+
+  listen(collection(db, 'communities'), async snap => {
+    state.communities = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    await refreshCommunitySubcollections();
+    if (['dash','comms','projects','mod'].includes(state.view)) render();
+  });
+
+  listen(collection(db, 'groups'), snap => {
+    state.groups = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    if (['dash','groups'].includes(state.view)) render();
+  });
+
+  listen(query(collection(db, 'messages'), orderBy('createdAt', 'desc'), limit(250)), snap => {
+    state.messages = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    if (['dash','chats'].includes(state.view)) render();
+  });
+
+  listen(collection(db, 'meetings'), snap => {
+    state.meetings = snap.docs.map(d => {
+      const data = d.data();
+      return { id: d.id, ...data, startsAt: data.startsAt || (data.date ? new Date(data.date).getTime() : 0) };
+    }).sort((a, b) => (b.startsAt || 0) - (a.startsAt || 0));
+    if (['dash','meets'].includes(state.view)) render();
+  });
+
+  listen(collection(db, 'feedbacks'), snap => {
+    state.feedbacks = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+      .sort((a, b) => toMs(b.createdAt) - toMs(a.createdAt));
+    if (['dash','ann'].includes(state.view)) render();
+  });
+}
+
+async function refreshCommunitySubcollections() {
+  const items = [];
+  const reports = [];
+  const requests = [];
+
+  await Promise.all(state.communities.map(async c => {
+    try {
+      const itSnap = await getDocs(query(collection(db, 'communities', c.id, 'items'), limit(50)));
+      itSnap.forEach(d => items.push({ id: d.id, communityId: c.id, communityName: c.name, ...d.data() }));
+    } catch {}
+    try {
+      const rpSnap = await getDocs(query(collection(db, 'communities', c.id, 'reports'), limit(30)));
+      rpSnap.forEach(d => reports.push({ id: d.id, communityId: c.id, communityName: c.name, ...d.data() }));
+    } catch {}
+    try {
+      const rqSnap = await getDocs(query(collection(db, 'communities', c.id, 'requests'), limit(30)));
+      rqSnap.forEach(d => requests.push({ id: d.id, communityId: c.id, communityName: c.name, communityCategory: c.category || '', ...d.data() }));
+    } catch {}
+  }));
+
+  state.items = items.sort((a, b) => toMs(b.createdAt) - toMs(a.createdAt));
+  state.reports = reports;
+  state.requests = requests;
+}
+
+function openGroupMessagesListener(groupId) {
+  if (unsubActiveGroupMsgs) { try { unsubActiveGroupMsgs(); } catch {} unsubActiveGroupMsgs = null; }
+  if (!groupId) return;
+  try {
+    const q = query(collection(db, 'groups', groupId, 'messages'), orderBy('createdAt', 'desc'), limit(80));
+    unsubActiveGroupMsgs = onSnapshot(q, snap => {
+      state.groupMsgs[groupId] = snap.docs.map(d => ({ id: d.id, ...d.data() })).reverse();
+      if (state.view === 'groups') render();
+    }, () => {});
+  } catch {}
+}
+
+/* ---------- UI Helpers ---------- */
+const closeM = () => $('#md').classList.add('h');
+function modal(t, h, ok, lb = 'Save') {
+  $('#mt').textContent = t;
+  $('#mb').innerHTML = h;
+  const b = $('#mok');
+  b.textContent = lb;
+  b.classList.toggle('h', !ok);
+  b.onclick = async () => {
+    if (ok && (await ok()) !== false) closeM();
+  };
+  $('#md').classList.remove('h');
+}
+
+function form(t, fs, ok, lb = 'Save') {
+  const html = fs.map(f => {
+    const val = f.v !== undefined ? f.v : '';
+    if (f.t === 'select') {
+      return `<label>${f.l}</label><select id="f_${f.k}">${f.o.map(o => `<option value="${esc(o[0])}" ${o[0] == val ? 'selected' : ''}>${esc(o[1])}</option>`).join('')}</select>`;
+    } else if (f.t === 'area') {
+      return `<label>${f.l}</label><textarea id="f_${f.k}" rows="3">${esc(val)}</textarea>`;
+    }
+    return `<label>${f.l}</label><input id="f_${f.k}" type="${f.t || 'text'}" value="${esc(val)}">`;
+  }).join('');
+
+  modal(t, html, async () => {
+    const d = {};
+    fs.forEach(f => d[f.k] = ($('#f_' + f.k)?.value || '').trim());
+    return ok(d);
+  }, lb);
+}
+
+const ask = (m, fn) => modal('Confirm', `<p style="line-height:1.6">${m}</p>`, fn, 'Confirm');
+const tbl = (h, r) => `<div class="card wrap"><table><tr>${h.map(x => `<th>${x}</th>`).join('')}</tr>${r.map(x => `<tr>${x.map(c => `<td>${c}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="${h.length}" class="mu">Nothing here yet.</td></tr>`}</table></div>`;
+const hd = (t, a = '') => `<div class="top"><h1>${t}</h1><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">${a}</div></div>`;
+const btn = (a, id, l, c = '') => `<button type="button" class="b s ${c}" data-a="${a}" data-id="${esc(id)}">${l}</button>`;
+const searchBox = (ph) => `<input id="admSearch" placeholder="${ph}" value="${esc(state.search)}" style="max-width:340px">`;
+
+/* ---------- Navigation ---------- */
+const NAV = [
+  ['dash', 'dash', 'Dashboard'],
+  ['users', 'users', 'Users'],
+  ['comms', 'comms', 'Communities'],
+  ['groups', 'groups', 'Groups'],
+  ['projects', 'projects', 'Projects & Items'],
+  ['meets', 'meets', 'Meetings'],
+  ['chats', 'chats', 'DM Chats'],
+  ['mod', 'mod', 'Moderation'],
+  ['ann', 'ann', 'Announce'],
+  ['sys', 'sys', 'System']
+];
+
+function render() {
+  const nav = $('#nav');
+  if (nav) {
+    nav.innerHTML = `<div class="logo">IKAZE CONNECT</div><div class="tag">★ Super Admin</div>` +
+      NAV.map(n => `<button type="button" class="${state.view === n[0] ? 'on' : ''}" data-a="go" data-id="${n[0]}">${ic(n[1])}<span>${n[2]}</span></button>`).join('') +
+      `<div class="sp"></div>` +
+      (!isEmbed ? `<button type="button" data-a="out">${ic('out')}<span>Sign out</span></button>` : '');
+  }
+
+  const main = $('#main');
+  if (!main || !V[state.view]) return;
+  const focused = document.activeElement?.id === 'admSearch';
+  const pos = focused ? document.activeElement.selectionStart : 0;
+
+  main.innerHTML = V[state.view]();
+
+  const s = $('#admSearch');
+  if (s) {
+    s.oninput = () => { state.search = s.value; render(); };
+    if (focused) { s.focus(); try { s.setSelectionRange(pos, pos); } catch {} }
+  }
+}
+
+/* ---------- Views ---------- */
+const V = {
+  dash() {
+    const users = state.users, msgs = state.messages, comms = state.communities;
+    const groups = state.groups, meetings = state.meetings, items = state.items;
+    const days = [...Array(7)].map((_, i) => {
+      const d = new Date(Date.now() - (6 - i) * 864e5);
+      const n = msgs.filter(m => new Date(toMs(m.createdAt)).toDateString() === d.toDateString()).length;
+      return { l: d.toLocaleDateString([], { weekday: 'short' }), n };
+    });
+    const mx = Math.max(1, ...days.map(d => d.n));
+    const st = (l, v, go) => `<div class="card st" style="cursor:pointer" data-a="go" data-id="${go}"><span>${l}</span><b>${v}</b></div>`;
+
+    const ruleBanner = !state.hasAdminDoc && auth.currentUser ? `
+      <div class="notice">
+        <b>Setup Tip for Full Super Admin Firestore Rules:</b> Your account (<code>${esc(auth.currentUser.email)}</code>) is authorized in UI,
+        but <code>firestore.rules</code> checks <code>admins/${esc(auth.currentUser.uid)}</code> for cross-user writes/deletes.
+        Create an empty document at <code>admins/${esc(auth.currentUser.uid)}</code> in Firebase Console → Firestore to unlock full Super Admin permissions.
+      </div>
+    ` : '';
+
+    const recentMsgs = msgs.slice(0, 6).map(m => {
+      const u = users.find(x => x.uid === m.senderId) || { name: m.senderName || 'Member' };
+      return `<div class="row"><span><b>${esc(u.name)}:</b> ${esc((m.text || '').slice(0, 48))}${(m.text || '').length > 48 ? '…' : ''}</span><span class="mu">${dt(m.createdAt)}</span></div>`;
+    }).join('') || '<p class="mu">No DM messages yet.</p>';
+
+    const recentUsers = users.slice().sort((a, b) => toMs(b.createdAt) - toMs(a.createdAt)).slice(0, 6).map(u => `
+      <div class="row">
+        <span><span class="av">${esc(ini(u.name))}</span>${esc(u.name)} <span class="mu">(${esc(u.profession || 'Member')})</span></span>
+        <span class="mu">${dt(u.createdAt)}</span>
+      </div>
+    `).join('') || '<p class="mu">No users yet.</p>';
+
+    return hd('Platform Daily Activity', btn('reload', '', '↻ Sync')) +
+      ruleBanner +
+      `<div class="grid">
+        ${st('Total Users', users.length, 'users')}
+        ${st('Online Now', users.filter(u => u.online && Date.now() - (u.lastSeen || 0) < 180000).length, 'users')}
+        ${st('Communities', comms.length, 'comms')}
+        ${st('Groups', groups.length, 'groups')}
+        ${st('Projects & Items', items.length, 'projects')}
+        ${st('Meetings', meetings.length, 'meets')}
+        ${st('Direct Messages', msgs.length, 'chats')}
+        ${st('Pending Moderation', state.reports.length + state.requests.length, 'mod')}
+      </div>
+      <div class="card">
+        <span class="mu">Direct Message Activity (Last 7 Days)</span>
+        <div class="bars" style="margin-top:12px">
+          ${days.map(d => `<div><i style="height:${Math.round(d.n / mx * 88)}px"></i>${d.n}<br>${d.l}</div>`).join('')}
+        </div>
+      </div>
+      <div class="two" style="height:auto">
+        <div class="card"><h3 style="margin-bottom:10px;font-size:15px;">💬 Latest Direct Messages</h3>${recentMsgs}</div>
+        <div class="card"><h3 style="margin-bottom:10px;font-size:15px;">🆕 Latest Members</h3>${recentUsers}</div>
+      </div>`;
+  },
+
+  users() {
+    const q = state.search.toLowerCase();
+    const list = state.users.filter(u => !q || `${u.name} ${u.email} ${u.profession} ${u.country}`.toLowerCase().includes(q));
+    return hd('Users (' + list.length + ')', searchBox('Search users by name, email, role…')) + tbl(
+      ['Member', 'Email', 'Role / Domain', 'Status', 'Actions'],
+      list.map(u => [
+        `<span class="av">${esc(ini(u.name))}</span><b>${esc(u.name)}</b>${u.country ? `<br><span class="mu">${esc(u.country)}</span>` : ''}`,
+        esc(u.email || '—'),
+        `${esc(u.profession || 'Member')}${u.domain ? `<br><span class="mu">${esc(u.domain)}</span>` : ''}`,
+        u.status === 'suspended' ? '<span class="pill r">Suspended</span>' : (u.online ? '<span class="pill g">Online</span>' : '<span class="pill">Offline</span>'),
+        btn('uEdit', u.uid, 'Edit') +
+        btn('uMsg', u.uid, 'DM') +
+        btn('uSus', u.uid, u.status === 'suspended' ? 'Reinstate' : 'Suspend') +
+        btn('uDel', u.uid, 'Delete', 'd')
+      ])
+    );
+  },
+
+  comms() {
+    const q = state.search.toLowerCase();
+    const list = state.communities.filter(c => !q || `${c.name} ${c.category} ${c.ownerName}`.toLowerCase().includes(q));
+    return hd('Communities (' + list.length + ')', searchBox('Search communities…') + btn('cNew', '', '+ Community', 'p')) + tbl(
+      ['Community', 'Category', 'Visibility', 'Members', 'Status', 'Actions'],
+      list.map(c => [
+        `<b>${esc(c.name)}</b><br><span class="mu">by ${esc(c.ownerName || 'Owner')}</span>`,
+        esc(c.category || '—'),
+        `<span class="pill">${esc(c.visibility || 'public')}</span>`,
+        c.memberCount || 0,
+        c.status === 'archived' ? '<span class="pill a">Archived</span>' : '<span class="pill g">Active</span>',
+        btn('cmPost', c.id, 'Announce') +
+        btn('cmEdit', c.id, 'Edit') +
+        btn('cmArc', c.id, c.status === 'archived' ? 'Restore' : 'Archive') +
+        btn('cmDel', c.id, 'Delete', 'd')
+      ])
+    );
+  },
+
+  groups() {
+    const q = state.search.toLowerCase();
+    const list = state.groups.filter(g => !q || `${g.name} ${g.category} ${g.description}`.toLowerCase().includes(q));
+    const activeGroup = state.groups.find(g => g.id === state.activeGroupId);
+    const activeMsgs = activeGroup ? (state.groupMsgs[activeGroup.id] || []) : [];
+
+    return hd('Groups (' + list.length + ')', searchBox('Search groups…') + btn('gBc', '', '📣 Broadcast to All Groups', 'p')) +
+      tbl(
+        ['Group', 'Category', 'Members', 'Actions'],
+        list.map(g => [
+          `<b>${esc(g.name)}</b><br><span class="mu">${esc((g.description || '').slice(0, 65))}</span>`,
+          esc(g.category || '—'),
+          (g.members || []).length,
+          btn('gChat', g.id, 'Chat') + btn('gMem', g.id, 'Members') + btn('gEdit', g.id, 'Edit') + btn('gDel', g.id, 'Delete', 'd')
+        ])
+      ) +
+      (activeGroup ? `
+        <div class="card">
+          <div class="top">
+            <h3>💬 Group Chat: ${esc(activeGroup.name)}</h3>
+            ${btn('gCloseChat', '', 'Close')}
+          </div>
+          <div class="chat-pane">
+            ${activeMsgs.map(m => `
+              <div class="msg ${m.senderId === auth.currentUser?.uid ? 'ad' : ''}">
+                <span class="mu">${esc(m.senderName || 'Member')} · ${dt(m.createdAt)}</span><br>
+                ${esc(m.text)}<br>
+                ${btn('gmDel', `${activeGroup.id}::${m.id}`, 'Delete', 'd')}
+              </div>
+            `).join('') || '<p class="mu">No messages in this group yet.</p>'}
+          </div>
+          <div style="display:flex;gap:8px;margin-top:10px">
+            <input id="gAdmMsg" placeholder="Send message to ${esc(activeGroup.name)} as Super Admin…" style="margin:0">
+            <button type="button" class="b p" data-a="gSend">Send</button>
+          </div>
+        </div>
+      ` : '');
+  },
+
+  projects() {
+    const q = state.search.toLowerCase();
+    const list = state.items.filter(i => !q || `${i.title} ${i.kind} ${i.communityName} ${i.byName}`.toLowerCase().includes(q));
+    return hd('Projects, Resources & Events (' + list.length + ')', searchBox('Search projects, resources, events…') + btn('itNew', '', '+ Add Item', 'p')) + tbl(
+      ['Title', 'Type', 'Community', 'Creator', 'Actions'],
+      list.map(i => [
+        `<b>${esc(i.title)}</b>${i.url ? `<br><span class="mu">${esc(i.url.slice(0, 50))}</span>` : ''}`,
+        `<span class="pill">${esc(i.kind || 'project')}</span>`,
+        esc(i.communityName || i.communityId),
+        esc(i.byName || 'Member'),
+        btn('itDel', `${i.communityId}::${i.id}`, 'Delete', 'd')
+      ])
+    );
+  },
+
+  meets() {
+    const q = state.search.toLowerCase();
+    const list = state.meetings.filter(m => !q || `${m.title} ${m.hostName} ${m.type}`.toLowerCase().includes(q));
+    return hd('Meetings (' + list.length + ')', searchBox('Search meetings…') + btn('meNew', '', '+ Schedule Meeting', 'p')) + tbl(
+      ['Title', 'Host', 'Starts At', 'Type / Attendees', 'Status', 'Actions'],
+      list.map(m => [
+        `<b>${esc(m.title)}</b>`,
+        esc(m.hostName || m.hostId || 'Admin'),
+        dt(m.startsAt),
+        `${esc(m.type || 'online')} · ${(m.attendees || []).length}/${m.capacity || 100}`,
+        m.status === 'cancelled' ? '<span class="pill r">Cancelled</span>' : '<span class="pill g">Scheduled</span>',
+        btn('meCancel', m.id, m.status === 'cancelled' ? 'Restore' : 'Cancel') + btn('meDel', m.id, 'Delete', 'd')
+      ])
+    );
+  },
+
+  chats() {
+    const byChat = {};
+    state.messages.forEach(m => {
+      if (!byChat[m.chatId]) byChat[m.chatId] = [];
+      byChat[m.chatId].push(m);
+    });
+    if (state.dmChatId && !byChat[state.dmChatId]) byChat[state.dmChatId] = [];
+
+    Object.values(byChat).forEach(a => a.sort((x, y) => toMs(x.createdAt) - toMs(y.createdAt)));
+    const ids = Object.keys(byChat).sort((a, b) => {
+      const la = byChat[a].at(-1)?.createdAt || 0;
+      const lb = byChat[b].at(-1)?.createdAt || 0;
+      return toMs(lb) - toMs(la);
+    });
+
+    const chatTitle = cid => {
+      const parts = cid.split('__');
+      if (parts.length === 2) {
+        const u1 = state.users.find(u => u.uid === parts[0])?.name || parts[0].slice(0, 6);
+        const u2 = state.users.find(u => u.uid === parts[1])?.name || parts[1].slice(0, 6);
+        return `${u1} ↔ ${u2}`;
+      }
+      return cid;
+    };
+
+    const activeMsgs = state.dmChatId ? (byChat[state.dmChatId] || []) : [];
+    return hd('Direct Message Monitor') + `
+      <div class="two">
+        <div class="card">
+          <input placeholder="Filter conversations…" oninput="document.querySelectorAll('.ci').forEach(e=>e.style.display=e.textContent.toLowerCase().includes(this.value.toLowerCase())?'':'none')">
+          ${ids.map(c => `<div class="ci ${c === state.dmChatId ? 'on' : ''}" data-a="cOpen" data-id="${esc(c)}">
+            <b>${esc(chatTitle(c))}</b><br>
+            <span class="mu">${byChat[c].length ? esc((byChat[c].at(-1).text || '').slice(0, 36)) : 'No messages'} · ${byChat[c].length} msgs</span>
+          </div>`).join('') || '<p class="mu">No direct conversations yet.</p>'}
+        </div>
+        <div class="card">
+          ${state.dmChatId ? `
+            <div class="top"><b>${esc(chatTitle(state.dmChatId))}</b>${btn('cClr', state.dmChatId, 'Clear Chat', 'd')}</div>
+            <div class="chat-pane">
+              ${activeMsgs.map(m => `
+                <div class="msg ${m.senderId === auth.currentUser?.uid ? 'ad' : ''}">
+                  <span class="mu">${esc(m.senderName || 'User')} · ${dt(m.createdAt)}</span><br>
+                  ${esc(m.text)}<br>
+                  ${btn('mDel', m.id, 'Delete', 'd')}
+                </div>
+              `).join('') || '<p class="mu">Empty conversation.</p>'}
+            </div>
+            <div style="display:flex;gap:8px;margin-top:10px">
+              <input id="adm" placeholder="Reply as Super Admin…" style="margin:0">
+              <button type="button" class="b p" data-a="cSend">Send</button>
+            </div>
+          ` : '<p class="mu">Select a conversation to read or moderate.</p>'}
+        </div>
+      </div>`;
+  },
+
+  mod() {
+    return hd('Moderation & Requests') + `
+      <h3 style="margin:8px 0;font-size:15px;">🚩 Reported Community Posts (${state.reports.length})</h3>
+      ${tbl(
+        ['Community', 'Post ID', 'Reported By', 'Date', 'Actions'],
+        state.reports.map(r => [
+          esc(r.communityName || r.communityId),
+          esc(r.postId || r.id),
+          esc(state.users.find(u => u.uid === r.by)?.name || r.by || 'Member'),
+          dt(r.at),
+          btn('rpDelPost', `${r.communityId}::${r.postId}::${r.id}`, 'Delete Post', 'd') +
+          btn('rpDismiss', `${r.communityId}::${r.id}`, 'Dismiss')
+        ])
+      )}
+      <h3 style="margin:14px 0 8px;font-size:15px;">⏳ Pending Community Join Requests (${state.requests.length})</h3>
+      ${tbl(
+        ['User', 'Community', 'Requested', 'Actions'],
+        state.requests.map(rq => [
+          esc(rq.name || rq.uid),
+          esc(rq.communityName || rq.communityId),
+          dt(rq.createdAt),
+          btn('rqOk', `${rq.communityId}::${rq.uid}::${rq.name || 'Member'}`, 'Approve', 'p') +
+          btn('rqNo', `${rq.communityId}::${rq.uid}`, 'Reject', 'd')
+        ])
+      )}
+    `;
+  },
+
+  ann() {
+    return hd('Platform Announcements', btn('aNew', '', '+ Publish Announcement', 'p')) + tbl(
+      ['Subject', 'Message', 'Target', 'Published', 'Actions'],
+      state.feedbacks.map(f => [
+        `<b>${esc(f.subject || 'Notice')}</b>`,
+        `<span class="mu">${esc((f.body || '').slice(0, 90))}</span>`,
+        `<span class="pill">${esc(f.target || 'Platform')}</span>`,
+        dt(f.createdAt),
+        btn('aDel', f.id, 'Delete', 'd')
+      ])
+    );
+  },
+
+  sys() {
+    return hd('System & Database Tools') + `
+      <div class="card">
+        <div class="row"><span>Export full live database JSON backup</span><span>${btn('exp', '', 'Export JSON', 'p')}</span></div>
+        <div class="row"><span>Force refresh all community subcollections</span><span>${btn('reload', '', '↻ Sync Now')}</span></div>
+        <div class="row"><span>Wipe all direct messages (Danger)</span><span>${btn('wipe', 'msgs', 'Wipe DM Chats', 'd')}</span></div>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:8px;font-size:15px;">Signed-In Admin Session</h3>
+        <p class="mu">Email: <b style="color:#fff">${esc(auth.currentUser?.email || '')}</b></p>
+        <p class="mu">UID: <code>${esc(auth.currentUser?.uid || '')}</code></p>
+        <p class="mu" style="margin-top:6px;">Firestore <code>admins/{uid}</code> doc: <b style="color:${state.hasAdminDoc ? 'var(--gr)' : 'var(--am)'}">${state.hasAdminDoc ? 'Present ✓' : 'Not detected'}</b></p>
+      </div>
+    `;
+  }
 };
-document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&A[b.dataset.a])A[b.dataset.a](b.dataset.id,b)});
-$('#fi').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=async()=>{const o={id:'file_'+Date.now(),name:f.name,size:f.size,type:f.type,data:r.result,uploadedAt:new Date().toISOString(),uploadedBy:'__superadmin__'};await put('files',o);S.files.push(o);await log('Uploaded '+f.name);render()};r.readAsDataURL(f);e.target.value=''};
-$('#imp').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=async()=>{try{const j=JSON.parse(r.result),k=j.ikaze||{};for(const[s,a]of[['users',k.users],['groups',k.groups],['meetings',k.meetings],['files',k.files],['messages',k.messages]])for(const x of a||[])await put(s,x);if(j.nexus){S.nx=j.nexus;saveNx()}await log('Imported backup');await refresh();toast('Backup imported')}catch{toast('Invalid backup file')}};r.readAsText(f);e.target.value=''};
-// ---------- Auth gate ----------
-async function hash(s){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch{let h=5381;for(const c of s)h=(h*33^c.charCodeAt(0))>>>0;return'x'+h}}
-const STORES=['users','messages','preferences','groups','meetings','files'];
-async function boot(){await openDb();$('#gate').classList.add('h');const miss=STORES.filter(x=>!has(x));
- try{await load()}catch(e){console.error(e)}render();
- if(miss.length)modal('Database needs repair',`<p>The IKAZE database in this browser was created by an older version and is missing: <b>${miss.join(', ')}</b>. The panel is read-only until it is repaired.</p><p class="mu" style="margin-top:8px">Repair deletes the old demo database and recreates it with every table (demo data is re-seeded when you reopen index.html). Close other tabs of the app first.</p>`,async()=>{db.close();await new Promise(r=>{const q=indexedDB.deleteDatabase(DBN);q.onsuccess=q.onerror=q.onblocked=()=>r()});await openDb();await load();render();toast('Database repaired')},'Repair now')}
-const first=!localStorage.getItem(PW);
-if(first){$('#gt').textContent='Create Super Admin passcode';$('#gd').textContent='First launch: choose a passcode to protect this panel.';$('#gc').classList.remove('h')}
-else{$('#gt').textContent='Super Admin sign in';$('#gd').textContent='Enter your passcode to manage the whole platform.'}
-$('#gb').onclick=async()=>{const p=$('#gp').value;if(first){if(p.length<6)return toast('Min 6 characters');if(p!==$('#gp2').value)return toast('Passcodes do not match');localStorage.setItem(PW,await hash(p))}
- else if(await hash(p)!==localStorage.getItem(PW))return toast('Wrong passcode');sessionStorage.setItem('adm_ok','1');boot()};
-$('#gt').textContent+=' · build 4';
-$('#gp').onkeydown=e=>{if(e.key==='Enter')$('#gb').click()};
-if(sessionStorage.getItem('adm_ok'))boot();
+
+/* ---------- Actions ---------- */
+const safeRun = async (fn, msg) => {
+  try { await fn(); if (msg) toast(msg); }
+  catch (err) {
+    console.error(err);
+    toast(err?.code === 'permission-denied'
+      ? 'Permission denied — make sure admins/' + (auth.currentUser?.uid || '') + ' exists in Firestore.'
+      : (err?.message || 'Action failed.'));
+  }
+};
+
+const A = {
+  close: closeM,
+  go: id => { state.view = id; state.search = ''; render(); },
+  reload: async () => { await refreshCommunitySubcollections(); toast('Synced live data.'); render(); },
+  out: async () => { await signOut(auth); window.location.href = 'index.html'; },
+
+  // Users
+  uEdit(id) {
+    const u = state.users.find(x => x.uid === id); if (!u) return;
+    form('Edit Member', [
+      { k: 'name', l: 'Full Name', v: u.name || '' },
+      { k: 'profession', l: 'Profession', v: u.profession || '' },
+      { k: 'domain', l: 'Domain', v: u.domain || '' },
+      { k: 'role', l: 'Role', t: 'select', o: [['member', 'Member'], ['admin', 'Admin']], v: u.role || 'member' }
+    ], async d => {
+      if (!d.name) return false;
+      await safeRun(() => updateDoc(doc(db, 'users', id), { name: d.name, profession: d.profession, domain: d.domain, role: d.role }), 'User updated.');
+    });
+  },
+  uMsg(id) {
+    const adminId = auth.currentUser.uid;
+    state.dmChatId = [adminId, id].sort().join('__');
+    state.view = 'chats';
+    render();
+  },
+  uSus(id) {
+    const u = state.users.find(x => x.uid === id); if (!u) return;
+    const next = u.status === 'suspended' ? 'active' : 'suspended';
+    ask(`${next === 'suspended' ? 'Suspend' : 'Reinstate'} <b>${esc(u.name)}</b>?`, () =>
+      safeRun(() => updateDoc(doc(db, 'users', id), { status: next }), `User ${next}.`)
+    );
+  },
+  uDel(id) {
+    const u = state.users.find(x => x.uid === id); if (!u) return;
+    ask(`Delete user document for <b>${esc(u.name)}</b>?`, () =>
+      safeRun(() => deleteDoc(doc(db, 'users', id)), 'User deleted.')
+    );
+  },
+
+  // Communities
+  cNew() {
+    form('Create Community', [
+      { k: 'name', l: 'Name *' },
+      { k: 'id', l: 'Slug ID (a-z, 0-9, -) *' },
+      { k: 'category', l: 'Category', v: 'Robotics & Automation' },
+      { k: 'visibility', l: 'Visibility', t: 'select', o: [['public', 'Public'], ['private', 'Private']], v: 'public' },
+      { k: 'description', l: 'Description *', t: 'area' }
+    ], async d => {
+      if (!d.name || !/^[a-z0-9-]{3,30}$/.test(d.id) || !d.description) { toast('Fill name, valid slug ID, and description.'); return false; }
+      await safeRun(async () => {
+        await setDoc(doc(db, 'communities', d.id), {
+          id: d.id, name: d.name, category: d.category || 'Technology',
+          visibility: d.visibility, approval: d.visibility === 'private' ? 'manual' : 'auto',
+          description: d.description, tags: [], rules: [],
+          ownerId: auth.currentUser.uid, ownerName: 'Super Admin',
+          memberCount: 1, status: 'active', createdAt: serverTimestamp()
+        });
+        await setDoc(doc(db, 'communities', d.id, 'members', auth.currentUser.uid), {
+          uid: auth.currentUser.uid, name: 'Super Admin', role: 'owner', joinedAt: serverTimestamp()
+        });
+      }, 'Community created.');
+    });
+  },
+  cmEdit(id) {
+    const c = state.communities.find(x => x.id === id); if (!c) return;
+    form('Edit Community', [
+      { k: 'name', l: 'Name', v: c.name || '' },
+      { k: 'category', l: 'Category', v: c.category || '' },
+      { k: 'visibility', l: 'Visibility', t: 'select', o: [['public', 'Public'], ['private', 'Private']], v: c.visibility || 'public' },
+      { k: 'description', l: 'Description', t: 'area', v: c.description || '' }
+    ], async d => {
+      if (!d.name) return false;
+      await safeRun(() => updateDoc(doc(db, 'communities', id), { name: d.name, category: d.category, visibility: d.visibility, description: d.description }), 'Community updated.');
+    });
+  },
+  cmPost(id) {
+    const c = state.communities.find(x => x.id === id); if (!c) return;
+    form(`Post Announcement to ${c.name}`, [{ k: 'text', l: 'Announcement', t: 'area' }], async d => {
+      if (!d.text) return false;
+      await safeRun(() => addDoc(collection(db, 'communities', id, 'posts'), {
+        authorId: auth.currentUser.uid, authorName: 'Super Admin', authorRole: 'owner',
+        text: d.text, announcement: true, likeCount: 0, commentCount: 0, createdAt: serverTimestamp()
+      }), 'Announcement posted to community.');
+    }, 'Post');
+  },
+  cmArc(id) {
+    const c = state.communities.find(x => x.id === id); if (!c) return;
+    const next = c.status === 'archived' ? 'active' : 'archived';
+    ask(`${next === 'archived' ? 'Archive' : 'Restore'} <b>${esc(c.name)}</b>?`, () =>
+      safeRun(() => updateDoc(doc(db, 'communities', id), { status: next }), `Community ${next}.`)
+    );
+  },
+  cmDel(id) {
+    const c = state.communities.find(x => x.id === id); if (!c) return;
+    ask(`Delete community <b>${esc(c.name)}</b> permanently?`, () =>
+      safeRun(() => deleteDoc(doc(db, 'communities', id)), 'Community deleted.')
+    );
+  },
+
+  // Groups (fixed to use `members` & `groups/{id}/messages`)
+  gChat(id) { state.activeGroupId = id; openGroupMessagesListener(id); render(); },
+  gCloseChat() { state.activeGroupId = null; if (unsubActiveGroupMsgs) unsubActiveGroupMsgs(); render(); },
+  async gSend() {
+    const inp = $('#gAdmMsg'); const text = inp?.value.trim();
+    if (!text || !state.activeGroupId) return;
+    inp.value = '';
+    await safeRun(() => addDoc(collection(db, 'groups', state.activeGroupId, 'messages'), {
+      senderId: auth.currentUser.uid, senderName: 'Super Admin', text, createdAt: Date.now()
+    }), 'Sent to group.');
+  },
+  gmDel(compound) {
+    const [gid, mid] = compound.split('::');
+    ask('Delete this group message?', () => safeRun(() => deleteDoc(doc(db, 'groups', gid, 'messages', mid)), 'Message deleted.'));
+  },
+  gMem(id) {
+    const g = state.groups.find(x => x.id === id); if (!g) return;
+    const curMembers = Array.isArray(g.members) ? g.members : [];
+    const html = state.users.map(u => `
+      <div class="row" style="border:0;padding:4px 0;">
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;margin:0;">
+          <input type="checkbox" class="group-member-cb" value="${esc(u.uid)}" ${curMembers.includes(u.uid) ? 'checked' : ''} style="width:16px;height:16px;margin:0;">
+          ${esc(u.name)} <span class="mu">(${esc(u.email || u.uid.slice(0, 6))})</span>
+        </label>
+      </div>
+    `).join('');
+    modal(`Members: ${esc(g.name)}`, `<div style="max-height:300px;overflow-y:auto;">${html}</div>`, async () => {
+      const members = Array.from(document.querySelectorAll('.group-member-cb:checked')).map(cb => cb.value);
+      await safeRun(() => updateDoc(doc(db, 'groups', id), { members }), 'Group members updated.');
+    });
+  },
+  gEdit(id) {
+    const g = state.groups.find(x => x.id === id); if (!g) return;
+    form('Edit Group', [
+      { k: 'name', l: 'Group Name', v: g.name || '' },
+      { k: 'category', l: 'Category', v: g.category || 'Technology' },
+      { k: 'description', l: 'Description', t: 'area', v: g.description || '' }
+    ], async d => {
+      if (!d.name) return false;
+      await safeRun(() => updateDoc(doc(db, 'groups', id), { name: d.name, category: d.category, description: d.description }), 'Group updated.');
+    });
+  },
+  gDel(id) {
+    const g = state.groups.find(x => x.id === id); if (!g) return;
+    ask(`Delete group <b>${esc(g.name)}</b>?`, () =>
+      safeRun(() => deleteDoc(doc(db, 'groups', id)), 'Group deleted.')
+    );
+  },
+  gBc() {
+    form('Broadcast to All Groups', [{ k: 't', l: 'Message', t: 'area' }], async d => {
+      if (!d.t) return false;
+      await safeRun(async () => {
+        for (const g of state.groups) {
+          await addDoc(collection(db, 'groups', g.id, 'messages'), {
+            senderId: auth.currentUser.uid, senderName: 'Super Admin', text: d.t, createdAt: Date.now()
+          });
+        }
+      }, `Broadcast sent to ${state.groups.length} group(s).`);
+    }, 'Send Broadcast');
+  },
+
+  // Projects / Items
+  itNew() {
+    if (!state.communities.length) return toast('Create a community first.');
+    form('Add Project / Resource / Event', [
+      { k: 'cid', l: 'Community', t: 'select', o: state.communities.map(c => [c.id, c.name]) },
+      { k: 'kind', l: 'Type', t: 'select', o: [['project', 'Project'], ['resource', 'Resource'], ['event', 'Event']], v: 'project' },
+      { k: 'title', l: 'Title *' },
+      { k: 'url', l: 'Link (https://…) or Event Date' },
+      { k: 'description', l: 'Description', t: 'area' }
+    ], async d => {
+      if (!d.title) return false;
+      await safeRun(async () => {
+        await addDoc(collection(db, 'communities', d.cid, 'items'), {
+          kind: d.kind, title: d.title, url: d.url, description: d.description,
+          by: auth.currentUser.uid, byName: 'Super Admin', createdAt: serverTimestamp()
+        });
+        await refreshCommunitySubcollections();
+      }, 'Item added.');
+    });
+  },
+  itDel(compound) {
+    const [cid, iid] = compound.split('::');
+    ask('Delete this item?', () => safeRun(async () => {
+      await deleteDoc(doc(db, 'communities', cid, 'items', iid));
+      await refreshCommunitySubcollections();
+    }, 'Item deleted.'));
+  },
+
+  // Meetings (compatible with meetings.html)
+  meNew() {
+    const pad = n => String(n).padStart(2, '0'), d0 = new Date(Date.now() + 36e5);
+    const dv = `${d0.getFullYear()}-${pad(d0.getMonth() + 1)}-${pad(d0.getDate())}T${pad(d0.getHours())}:00`;
+    form('Schedule Platform Meeting', [
+      { k: 'title', l: 'Title *' },
+      { k: 'startsAt', l: 'Start Date & Time *', t: 'datetime-local', v: dv },
+      { k: 'duration', l: 'Duration (minutes)', t: 'number', v: '60' },
+      { k: 'type', l: 'Type', t: 'select', o: [['online', 'Online'], ['in-person', 'In person']], v: 'online' },
+      { k: 'loc', l: 'Meeting Link (https://…) or Location *' },
+      { k: 'description', l: 'Description', t: 'area' }
+    ], async d => {
+      const ts = new Date(d.startsAt).getTime();
+      if (!d.title || !ts || !d.loc) { toast('Title, date, and link/location are required.'); return false; }
+      await safeRun(async () => {
+        const ref = doc(collection(db, 'meetings'));
+        const batch = writeBatch(db);
+        batch.set(ref, {
+          title: d.title, description: d.description, startsAt: ts,
+          duration: +d.duration || 60, type: d.type, capacity: 200,
+          communityId: null, hostId: auth.currentUser.uid, hostName: 'Super Admin',
+          attendees: [auth.currentUser.uid], status: 'scheduled', createdAt: serverTimestamp()
+        });
+        batch.set(doc(ref, 'private', 'link'), { value: d.loc });
+        await batch.commit();
+      }, 'Meeting scheduled.');
+    });
+  },
+  meCancel(id) {
+    const m = state.meetings.find(x => x.id === id); if (!m) return;
+    const next = m.status === 'cancelled' ? 'scheduled' : 'cancelled';
+    ask(`${next === 'cancelled' ? 'Cancel' : 'Restore'} meeting <b>${esc(m.title)}</b>?`, () =>
+      safeRun(() => updateDoc(doc(db, 'meetings', id), { status: next }), `Meeting ${next}.`)
+    );
+  },
+  meDel(id) {
+    ask('Delete this meeting permanently?', () => safeRun(async () => {
+      await deleteDoc(doc(db, 'meetings', id, 'private', 'link')).catch(() => {});
+      await deleteDoc(doc(db, 'meetings', id));
+    }, 'Meeting deleted.'));
+  },
+
+  // DM Chats
+  cOpen(id) { state.dmChatId = id; render(); },
+  async cSend() {
+    const inp = $('#adm'); const text = inp?.value.trim();
+    if (!text || !state.dmChatId) return;
+    inp.value = '';
+    const members = Array.from(new Set([...state.dmChatId.split('__'), auth.currentUser.uid]));
+    await safeRun(() => addDoc(collection(db, 'messages'), {
+      chatId: state.dmChatId, members, senderId: auth.currentUser.uid, senderName: 'Super Admin',
+      text, createdAt: Date.now(), edited: false
+    }), 'Message sent.');
+  },
+  cClr(id) {
+    ask('Delete every message in this conversation?', () => safeRun(async () => {
+      for (const m of state.messages.filter(x => x.chatId === id)) {
+        await deleteDoc(doc(db, 'messages', m.id));
+      }
+      state.dmChatId = null;
+    }, 'Chat cleared.'));
+  },
+  mDel(id) {
+    ask('Delete this message?', () => safeRun(() => deleteDoc(doc(db, 'messages', id)), 'Message deleted.'));
+  },
+
+  // Moderation
+  rpDelPost(compound) {
+    const [cid, pid, rid] = compound.split('::');
+    ask('Delete reported post and close report?', () => safeRun(async () => {
+      await deleteDoc(doc(db, 'communities', cid, 'posts', pid)).catch(() => {});
+      await deleteDoc(doc(db, 'communities', cid, 'reports', rid));
+      await refreshCommunitySubcollections();
+    }, 'Post removed & report resolved.'));
+  },
+  rpDismiss(compound) {
+    const [cid, rid] = compound.split('::');
+    safeRun(async () => {
+      await deleteDoc(doc(db, 'communities', cid, 'reports', rid));
+      await refreshCommunitySubcollections();
+    }, 'Report dismissed.');
+  },
+  rqOk(compound) {
+    const [cid, uid, name] = compound.split('::');
+    const c = state.communities.find(x => x.id === cid) || { name: cid, category: '' };
+    safeRun(async () => {
+      const batch = writeBatch(db);
+      batch.delete(doc(db, 'communities', cid, 'requests', uid));
+      batch.set(doc(db, 'communities', cid, 'members', uid), { uid, name, role: 'member', joinedAt: serverTimestamp() });
+      batch.set(doc(db, 'users', uid, 'communityMemberships', cid), { name: c.name, category: c.category || '', status: 'member', role: 'member', at: serverTimestamp() });
+      await batch.commit();
+      await refreshCommunitySubcollections();
+    }, 'Request approved.');
+  },
+  rqNo(compound) {
+    const [cid, uid] = compound.split('::');
+    safeRun(async () => {
+      const batch = writeBatch(db);
+      batch.delete(doc(db, 'communities', cid, 'requests', uid));
+      batch.delete(doc(db, 'users', uid, 'communityMemberships', cid));
+      await batch.commit();
+      await refreshCommunitySubcollections();
+    }, 'Request rejected.');
+  },
+
+  // Platform Announcements
+  aNew() {
+    form('Publish Platform Announcement', [
+      { k: 'subject', l: 'Subject *' },
+      { k: 'target', l: 'Deliver To', t: 'select', o: [['all', 'Users Notifications + All Communities'], ['notifs', 'Users Notifications Only'], ['log', 'Admin Log Only']], v: 'all' },
+      { k: 'body', l: 'Message *', t: 'area' }
+    ], async d => {
+      if (!d.subject || !d.body) return false;
+      await safeRun(async () => {
+        await addDoc(collection(db, 'feedbacks'), {
+          subject: d.subject, body: d.body, target: d.target,
+          senderName: 'Super Admin', createdAt: new Date().toISOString()
+        });
+        if (d.target === 'all' || d.target === 'notifs') {
+          await Promise.all(state.users.map(u =>
+            addDoc(collection(db, 'users', u.uid, 'notifications'), {
+              type: 'announcement', title: d.subject, body: d.body,
+              link: 'community.html', fromUid: auth.currentUser.uid, read: false, createdAt: serverTimestamp()
+            }).catch(() => {})
+          ));
+        }
+        if (d.target === 'all') {
+          await Promise.all(state.communities.map(c =>
+            addDoc(collection(db, 'communities', c.id, 'posts'), {
+              authorId: auth.currentUser.uid, authorName: 'Super Admin', authorRole: 'owner',
+              text: `📢 ${d.subject}\n\n${d.body}`, announcement: true,
+              likeCount: 0, commentCount: 0, createdAt: serverTimestamp()
+            }).catch(() => {})
+          ));
+        }
+      }, 'Announcement published!');
+    }, 'Publish');
+  },
+  aDel(id) {
+    ask('Delete this announcement record?', () => safeRun(() => deleteDoc(doc(db, 'feedbacks', id)), 'Deleted.'));
+  },
+
+  // System
+  exp() {
+    const json = JSON.stringify({
+      exportedAt: new Date().toISOString(),
+      data: {
+        users: state.users, communities: state.communities, groups: state.groups,
+        items: state.items, meetings: state.meetings, messages: state.messages, feedbacks: state.feedbacks
+      }
+    }, null, 2);
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
+    a.download = 'ikaze-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+    a.click();
+    toast('Backup exported.');
+  },
+  wipe(w) {
+    if (w !== 'msgs') return;
+    ask('Permanently delete ALL direct messages?', () => safeRun(async () => {
+      for (const m of state.messages) await deleteDoc(doc(db, 'messages', m.id));
+    }, 'All direct messages wiped.'));
+  }
+};
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-a]');
+  if (b && A[b.dataset.a]) A[b.dataset.a](b.dataset.id, b);
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeM();
+  if (e.key === 'Enter' && e.target.id === 'adm') { e.preventDefault(); A.cSend(); }
+  if (e.key === 'Enter' && e.target.id === 'gAdmMsg') { e.preventDefault(); A.gSend(); }
+});
 </script>
 </body>
 </html>
