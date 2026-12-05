@@ -9,6 +9,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script>
+  if (location.search.includes('embed=1') || window.self !== window.top) {
+    document.documentElement.classList.add('embed');
+  }
+</script>
 <style>
 :root{
   --bg:#020617;
@@ -23,7 +28,6 @@
   --warn:#f59e0b;
   --bad:#ef4444;
   --violet:#8b5cf6;
-  --cyan:#06b6d4;
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;background:var(--bg);color:#fff;font:15px/1.55 Inter,sans-serif;min-height:100vh;overflow-x:hidden}
@@ -38,27 +42,13 @@ button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none}
 h1,h2,h3{font-family:'Plus Jakarta Sans',sans-serif;margin:0}
 
-/* Navigation */
-.side{position:fixed;inset:0 auto 0 0;width:236px;padding:20px 14px;border-right:1px solid var(--line);background:rgba(2,6,23,.76);backdrop-filter:blur(16px);display:none;flex-direction:column;gap:6px;z-index:30;overflow-y:auto}
-.brand{font-weight:800;letter-spacing:.14em;font-size:14px;padding:6px 10px 18px;display:flex;align-items:center;gap:8px}
-.brand b{color:var(--brand)}
-.nv{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;color:#cbd5e1;font-weight:600;font-size:14px;transition:.2s}
-.nv:hover{background:rgba(255,255,255,.06);color:#fff}
-.nv.on{background:rgba(10,108,255,.18);color:#fff;border:1px solid rgba(10,108,255,.45)}
-.nv-pill{margin-left:auto;font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;background:rgba(34,197,94,.18);color:#86efac;border:1px solid rgba(34,197,94,.4)}
-.nv-sep{height:1px;background:var(--line);margin:6px 4px}
-
-.bar{position:fixed;inset:auto 0 0 0;display:flex;justify-content:space-around;background:rgba(2,6,23,.94);backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:30}
-.bar a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--mut);padding:4px 8px;border-radius:10px;position:relative}
-.bar a.on{color:#fff}
-.bar .dot-badge{position:absolute;top:2px;right:4px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:var(--ok);color:#020617;font-size:10px;font-weight:800;display:grid;place-items:center}
-
-main{padding:18px 16px calc(92px + env(safe-area-inset-bottom));max-width:1240px;margin:0 auto}
+/* Mobile-first surface layout (no sidebar) */
+main{padding:18px 14px calc(56px + env(safe-area-inset-bottom));max-width:1240px;margin:0 auto}
 @media(min-width:1024px){
-  .side{display:flex}
-  .bar{display:none}
-  main{margin-left:236px;max-width:none;padding:28px 36px 64px}
+  main{padding:28px 36px 64px}
 }
+html.embed,html.embed body{background:transparent!important}
+html.embed main{max-width:none!important;padding:18px 14px 48px!important}
 
 .notice{background:rgba(10,108,255,.1);border:1px solid rgba(10,108,255,.35);color:#bfdbfe;padding:10px 14px;border-radius:12px;margin-bottom:18px;font-size:13px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .notice.err{background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.45);color:#fecaca}
@@ -66,11 +56,11 @@ main{padding:18px 16px calc(92px + env(safe-area-inset-bottom));max-width:1240px
 /* Hero & Controls */
 .hero{display:flex;flex-direction:column;gap:14px;margin-bottom:18px}
 @media(min-width:768px){.hero{flex-direction:row;align-items:flex-end;justify-content:space-between}}
-.hero h1{font-size:clamp(1.85rem,4.5vw,2.75rem);font-weight:800;letter-spacing:-.025em;line-height:1.12}
-.hero p{color:var(--mut);max-width:650px;margin:8px 0 0}
+.hero h1{font-size:clamp(1.75rem,4.5vw,2.75rem);font-weight:800;letter-spacing:-.025em;line-height:1.12}
+.hero p{color:var(--mut);max-width:640px;margin:8px 0 0}
 
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 15px;border-radius:999px;font-weight:700;font-size:12px;letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--line);background:rgba(10,17,40,.65);min-height:38px;transition:.2s}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 16px;border-radius:999px;font-weight:700;font-size:12px;letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--line);background:rgba(10,17,40,.65);min-height:38px;transition:.2s}
 .btn:hover{border-color:var(--brand);background:rgba(10,108,255,.14)}
 .btn.p{background:var(--brand);border-color:var(--brand);box-shadow:0 0 20px rgba(10,108,255,.32)}
 .btn.p:hover{background:var(--brand-hover)}
@@ -109,13 +99,14 @@ main{padding:18px 16px calc(92px + env(safe-area-inset-bottom));max-width:1240px
 .upd-pill:hover{border-color:var(--brand)}
 
 /* Sections & Grid */
-h2.sec{font-size:1.15rem;margin:20px 0 12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:16px}
+h2.sec{font-size:1.15rem;margin:24px 0 12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(auto-fill,minmax(285px,1fr))}}
 
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;backdrop-filter:blur(10px);overflow:hidden;transition:.25s;display:flex;flex-direction:column;position:relative}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;backdrop-filter:blur(10px);overflow:hidden;transition:.25s;display:flex;flex-direction:column;position:relative;min-width:0}
 .card:hover{border-color:rgba(10,108,255,.55);background:var(--card-hover);transform:translateY(-3px)}
 .card.is-new{border-color:rgba(34,197,94,.42)}
-.pad{padding:16px;flex:1;display:flex;flex-direction:column}
+.pad{padding:16px;flex:1;display:flex;flex-direction:column;min-width:0}
 
 .cov{height:88px;background-size:cover;background-position:center;position:relative}
 .ico{position:absolute;left:14px;bottom:-18px;width:44px;height:44px;border-radius:14px;background:#0a1128;border:1px solid var(--line);display:grid;place-items:center;font-size:21px}
@@ -126,16 +117,14 @@ h2.sec{font-size:1.15rem;margin:20px 0 12px;display:flex;align-items:center;gap:
 .upd-badge.updated{background:rgba(10,108,255,.28);color:#93c5fd;border:1px solid rgba(10,108,255,.6)}
 .upd-badge.seen{background:rgba(2,6,23,.72);color:var(--mut);border:1px solid var(--line)}
 
-.card h3{font-size:1.04rem;margin:14px 0 6px;line-height:1.3}
+.card h3{font-size:1.04rem;margin:14px 0 6px;line-height:1.3;overflow-wrap:anywhere}
 .tag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700;border:1px solid var(--line);color:#cbd5e1;margin:0 5px 5px 0}
 .tag.kind-comm{color:#93c5fd;border-color:rgba(10,108,255,.45);background:rgba(10,108,255,.1)}
 .tag.kind-grp{color:#c4b5fd;border-color:rgba(139,92,246,.45);background:rgba(139,92,246,.1)}
-.tag.kind-proj{color:#67e8f9;border-color:rgba(6,182,212,.45);background:rgba(6,182,212,.1)}
-.tag.kind-meet{color:#fcd34d;border-color:rgba(245,158,11,.45);background:rgba(245,158,11,.1)}
 .tag.pub{color:#86efac;border-color:rgba(34,197,94,.38)}
 .tag.prv{color:#fcd34d;border-color:rgba(245,158,11,.38)}
 
-.desc{color:#cbd5e1;font-size:13px;margin:6px 0 12px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.desc{color:#cbd5e1;font-size:13px;margin:6px 0 12px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .update-note{font-size:12px;color:#a7f3d0;background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.22);border-radius:10px;padding:7px 10px;margin-bottom:12px}
 .meta{color:var(--mut);font-size:12px;margin-top:auto;padding-bottom:12px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 
@@ -143,22 +132,32 @@ h2.sec{font-size:1.15rem;margin:20px 0 12px;display:flex;align-items:center;gap:
 .spin{width:32px;height:32px;border:3px solid var(--line);border-top-color:var(--brand);border-radius:50%;animation:sp .8s linear infinite;margin:48px auto}
 @keyframes sp{to{transform:rotate(360deg)}}
 
-#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:99;display:flex;flex-direction:column;gap:8px;width:max-content;max-width:92vw}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(24px + env(safe-area-inset-bottom));z-index:99;display:flex;flex-direction:column;gap:8px;width:max-content;max-width:92vw}
 .t{background:#0f1a3a;border:1px solid var(--line);padding:11px 16px;border-radius:14px;font-size:13px;box-shadow:0 12px 30px rgba(0,0,0,.45)}
 .t.ok{border-color:var(--ok)}
 .t.err{border-color:var(--bad)}
 </style>
 </head>
 <body>
-<aside class="side">
-  <a href="index.html" class="brand">IKAZE <b>CONNECT</b></a>
-  <div id="navS" style="display:flex;flex-direction:column;gap:6px"></div>
-</aside>
-<nav class="bar" id="navB"></nav>
 <main id="app"><div class="spin" role="status" aria-label="Loading"></div></main>
 <div id="toast"></div>
 
 <script type="module">
+/* ---------- Embed bridge (keeps sign-in.html parent shell & 3D ocean in sync) ---------- */
+const isEmbed = document.documentElement.classList.contains('embed');
+const safeOrigin = () => (window.location.origin && window.location.origin !== 'null') ? window.location.origin : '*';
+if (isEmbed) {
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href]');
+    if (!a) return;
+    const h = a.getAttribute('href') || '';
+    if (/^(index|community|my-groups|meetings|projects|sign-in)\.html/.test(h)) {
+      e.preventDefault();
+      window.parent.postMessage({ type: 'ikaze-nav', href: h }, safeOrigin());
+    }
+  }, true);
+}
+
 /* ---------- Firebase Configuration ---------- */
 const firebaseConfig = {
   apiKey: "AIzaSyC8Jufh5-E714z6pEhAVfXU-IVKYJBAljE",
@@ -170,27 +169,7 @@ const firebaseConfig = {
   measurementId: "G-NECD5KHXWW"
 };
 
-const ADMIN_EMAILS = ['ikazedigital@gmail.com', 'admin@ikazeconnect.com', 'imenahub@gmail.com'];
-
-const NAV_SIDE = [
-  ['🏠', 'Home', 'index.html'],
-  ['🔎', 'Discover', null],
-  ['👥', 'Communities', 'community.html'],
-  ['🧩', 'My Groups', 'my-groups.html'],
-  ['📅', 'Meetings', 'meetings.html'],
-  ['📁', 'Projects', 'projects.html'],
-  ['💬', 'Member Hub', 'sign-in.html']
-];
-
-const NAV_BAR = [
-  ['🏠', 'Home', 'index.html'],
-  ['🔎', 'Discover', null],
-  ['👥', 'Comms', 'community.html'],
-  ['🧩', 'Groups', 'my-groups.html'],
-  ['📅', 'Meetings', 'meetings.html']
-];
-
-const DEFAULT_CATS = [
+const CATS = [
   'Artificial Intelligence',
   'Robotics & Automation',
   'Web Development',
@@ -202,25 +181,7 @@ const DEFAULT_CATS = [
   'Electronics & Engineering',
   'Entrepreneurship & Innovation'
 ];
-const ICO_MAP = {
-  'Artificial Intelligence': '🤖',
-  'Robotics & Automation': '⚙️',
-  'Web Development': '🌐',
-  'Software Engineering': '💻',
-  'ICT & Digital Education': '🎓',
-  'Cybersecurity': '🛡️',
-  'Data Science': '📊',
-  'Graphic Design & Digital Creativity': '🎨',
-  'Electronics & Engineering': '🔌',
-  'Entrepreneurship & Innovation': '🚀',
-  'Technology': '💻',
-  'Design & Creative': '🎨',
-  'Business & Startups': '🚀',
-  'Community & Events': '👥',
-  'Education & Study': '🎓',
-  'Meetings & Events': '📅',
-  'Projects': '📁'
-};
+const ICO = ['🤖','⚙️','🌐','💻','🎓','🛡️','📊','🎨','🔌','🚀'];
 const GRAD = [
   '#0a6cff,#7c3aed','#0891b2,#0a6cff','#2563eb,#0ea5e9','#4f46e5,#0a6cff','#059669,#0a6cff',
   '#b91c1c,#4f46e5','#7c3aed,#db2777','#db2777,#f59e0b','#d97706,#0a6cff','#0a6cff,#22c55e'
@@ -241,11 +202,6 @@ const ago = t => {
   if (m < 1440) return Math.floor(m / 60) + 'h ago';
   return new Date(ms).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
 };
-const fmtFuture = t => {
-  const ms = toMs(t);
-  if (!ms) return '';
-  return new Date(ms).toLocaleString([], { weekday: 'short', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
-};
 const toast = (m, k = '') => {
   const e = document.createElement('div');
   e.className = 't ' + k;
@@ -253,352 +209,168 @@ const toast = (m, k = '') => {
   $('#toast').append(e);
   setTimeout(() => e.remove(), 3500);
 };
-const catIco = cat => ICO_MAP[cat] || '⚡';
-const cover = item => /^https:\/\//.test(item.coverUrl || '')
+const ci = cat => {
+  const idx = CATS.indexOf(cat);
+  return idx >= 0 ? idx : 0;
+};
+const cover = item => item.coverUrl
   ? `url(${esc(item.coverUrl)})`
-  : `linear-gradient(135deg,${GRAD[Math.abs(String(item.category || '').length + String(item.name || '').length) % GRAD.length]})`;
+  : `linear-gradient(135deg,${GRAD[ci(item.category)]})`;
 
-let F = {}, app, auth, db, ME = null, isAdmin = false, loadError = '';
-let shellRendered = false;
-let unsubs = [];
-
+let F = {}, app, auth, db, ME = null, hasFbAuth = false, loadError = '';
 const state = {
   q: '',
-  kind: 'all',      // all | updates | community | group | project | meeting
+  kind: 'all',      // all | community | group | updates
   cat: '',
   sort: 'newest',   // newest | popular | az
-  communities: [],
-  groups: [],
-  projects: [],
-  meetings: [],
   items: [],
   memberships: {},
   seenMap: {}
 };
+
+function askParentUser() {
+  return new Promise(resolve => {
+    if (!isEmbed) return resolve(null);
+    const timer = setTimeout(() => { window.removeEventListener('message', onMsg); resolve(null); }, 700);
+    function onMsg(e) {
+      if (e.data?.type === 'ikaze-user') {
+        clearTimeout(timer);
+        window.removeEventListener('message', onMsg);
+        resolve(e.data.user || null);
+      }
+    }
+    window.addEventListener('message', onMsg);
+    try { window.parent.postMessage({ type: 'ikaze-who' }, safeOrigin()); } catch { clearTimeout(timer); resolve(null); }
+  });
+}
 
 async function boot() {
   try {
     const B = 'https://www.gstatic.com/firebasejs/10.12.2/';
     const mods = await Promise.all(['app', 'auth', 'firestore'].map(m => import(`${B}firebase-${m}.js`)));
     mods.forEach(m => Object.assign(F, m));
-
     app = F.getApps().length ? F.getApp() : F.initializeApp(firebaseConfig);
     auth = F.getAuth(app);
     try { db = F.initializeFirestore(app, { experimentalAutoDetectLongPolling: true }); }
     catch { db = F.getFirestore(app); }
-
     await F.setPersistence(auth, F.browserLocalPersistence).catch(() => {});
+    await auth.authStateReady().catch(() => {});
 
-    F.onAuthStateChanged(auth, async (user) => {
-      if (user) {
-        ME = {
-          uid: user.uid,
-          email: user.email || '',
-          name: user.displayName || user.email?.split('@')[0] || 'Member',
-          photo: user.photoURL || ''
-        };
-        try {
-          const p = await F.getDoc(F.doc(db, 'users', user.uid));
-          if (p.exists()) {
-            const d = p.data();
-            ME.name = d.name || d.displayName || ME.name;
-            ME.photo = /^https:\/\//.test(d.photo || '') ? d.photo : ME.photo;
-          }
-        } catch {}
-        isAdmin = ADMIN_EMAILS.includes(ME.email.toLowerCase());
-        if (!isAdmin) {
-          try {
-            const adm = await F.getDoc(F.doc(db, 'admins', user.uid));
-            isAdmin = adm.exists();
-          } catch {}
+    const user = auth.currentUser;
+    if (user) {
+      hasFbAuth = true;
+      ME = {
+        uid: user.uid,
+        name: user.displayName || user.email?.split('@')[0] || 'Member',
+        photo: user.photoURL || ''
+      };
+      try {
+        const p = await F.getDoc(F.doc(db, 'users', user.uid));
+        if (p.exists()) {
+          const d = p.data();
+          ME.name = d.name || d.displayName || ME.name;
+          ME.photo = /^https:\/\//.test(d.photo || '') ? d.photo : ME.photo;
         }
-      } else {
-        ME = null;
-        isAdmin = false;
-      }
+      } catch {}
+    } else if (isEmbed) {
+      hasFbAuth = false;
+      const pu = await askParentUser();
+      ME = pu?.uid ? { uid: pu.uid, name: pu.name || 'Member', photo: pu.photo || '' } : null;
+    } else {
+      hasFbAuth = false;
+      ME = null;
+    }
 
-      loadSeenState();
-      startRealtimeListeners();
+    loadSeenState();
+    await loadLiveData();
+  } catch (err) {
+    console.error('Firebase load error:', err);
+    loadError = err?.code === 'permission-denied'
+      ? 'Sign in or update Firestore security rules to read live communities and groups.'
+      : 'Could not load live data from Firebase. Check your connection and retry.';
+  }
+
+  renderPage();
+  bindGlobalEvents();
+}
+
+async function loadLiveData() {
+  loadError = '';
+  state.memberships = {};
+
+  const commPromise = F.getDocs(F.query(F.collection(db, 'communities'), F.limit(100)));
+  const grpPromise = hasFbAuth
+    ? F.getDocs(F.query(F.collection(db, 'groups'), F.limit(100))).catch(() => null)
+    : Promise.resolve(null);
+  const minePromise = hasFbAuth
+    ? F.getDocs(F.collection(db, 'users', ME.uid, 'communityMemberships')).catch(() => null)
+    : Promise.resolve(null);
+
+  const [commSnap, grpSnap, mineSnap] = await Promise.all([commPromise, grpPromise, minePromise]);
+
+  if (mineSnap) {
+    mineSnap.forEach(d => {
+      state.memberships[d.id] = d.data()?.status || 'member';
+    });
+  }
+
+  const comms = commSnap.docs
+    .map(d => ({ id: d.id, ...d.data() }))
+    .filter(c => c.status !== 'archived')
+    .map(c => {
+      const createdMs = toMs(c.createdAt) || Date.now();
+      const updatedMs = toMs(c.updatedAt) || createdMs;
+      return {
+        id: c.id,
+        kind: 'community',
+        name: c.name || 'Untitled Community',
+        category: c.category || 'Entrepreneurship & Innovation',
+        visibility: c.visibility || 'public',
+        approval: c.approval || 'auto',
+        memberCount: c.memberCount || 0,
+        ownerName: c.ownerName || 'Member',
+        description: c.description || '',
+        tags: Array.isArray(c.tags) ? c.tags : [],
+        coverUrl: c.coverUrl || '',
+        createdAt: createdMs,
+        updatedAt: updatedMs,
+        updateNote: c.latestUpdate || ((Date.now() - createdMs) <= NEW_WINDOW_MS ? 'Newly created community' : 'Active community'),
+        href: `community.html#/c/${encodeURIComponent(c.id)}`
+      };
     });
 
-    bindGlobalEvents();
-  } catch (err) {
-    console.error('Firebase boot error:', err);
-    loadError = 'Could not connect to Firebase. Check your connection and retry.';
-    renderNav();
-    renderShell();
-  }
-}
-
-function stopListeners() {
-  unsubs.forEach(u => { try { u(); } catch {} });
-  unsubs = [];
-}
-
-function startRealtimeListeners() {
-  stopListeners();
-  loadError = '';
-
-  // 1. Live Communities (publicly readable)
-  try {
-    const uComms = F.onSnapshot(
-      F.query(F.collection(db, 'communities'), F.limit(100)),
-      async (snap) => {
-        state.communities = snap.docs
-          .map(d => ({ id: d.id, ...d.data() }))
-          .filter(c => c.status !== 'archived');
-        rebuildItems();
-        if (ME) await loadCommunityProjects();
-      },
-      (err) => {
-        console.warn('Communities listener:', err);
-        loadError = err?.code === 'permission-denied'
-          ? 'Unable to read communities due to Firestore rules.'
-          : 'Could not load communities from Firebase.';
-        renderDynamic();
-      }
-    );
-    unsubs.push(uComms);
-  } catch (e) { console.warn(e); }
-
-  if (!ME) {
-    state.groups = [];
-    state.meetings = [];
-    state.projects = [];
-    state.memberships = {};
-    rebuildItems();
-    return;
-  }
-
-  // 2. Live User Community Memberships
-  try {
-    const uMine = F.onSnapshot(
-      F.collection(db, 'users', ME.uid, 'communityMemberships'),
-      async (snap) => {
-        const mem = {};
-        snap.forEach(d => { mem[d.id] = d.data()?.status || 'member'; });
-        state.memberships = mem;
-        rebuildItems();
-        await loadCommunityProjects();
-      },
-      (err) => console.warn('Memberships listener:', err)
-    );
-    unsubs.push(uMine);
-  } catch (e) {}
-
-  // 3. Live Groups
-  try {
-    const uGroups = F.onSnapshot(
-      F.query(F.collection(db, 'groups'), F.limit(100)),
-      (snap) => {
-        state.groups = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-        rebuildItems();
-      },
-      (err) => console.warn('Groups listener:', err)
-    );
-    unsubs.push(uGroups);
-  } catch (e) {}
-
-  // 4. Live Upcoming Meetings
-  try {
-    const uMeets = F.onSnapshot(
-      F.query(F.collection(db, 'meetings'), F.limit(100)),
-      (snap) => {
-        const now = Date.now();
-        state.meetings = snap.docs
-          .map(d => ({ id: d.id, ...d.data() }))
-          .filter(m => m.status !== 'cancelled' && ((m.startsAt || 0) + (m.duration || 60) * 60000) >= now);
-        rebuildItems();
-      },
-      (err) => console.warn('Meetings listener:', err)
-    );
-    unsubs.push(uMeets);
-  } catch (e) {}
-
-  // 5. Top-level Projects collection (optional, if present in Firestore)
-  try {
-    const uTopProj = F.onSnapshot(
-      F.query(F.collection(db, 'projects'), F.limit(60)),
-      (snap) => {
-        const top = snap.docs.map(d => ({ id: d.id, _source: 'top', ...d.data() }));
-        mergeProjects(top, 'top');
-      },
-      () => {} // silently ignore if top-level /projects is absent or restricted
-    );
-    unsubs.push(uTopProj);
-  } catch (e) {}
-}
-
-let topProjectsCache = [];
-let commProjectsCache = [];
-
-function mergeProjects(list, source) {
-  if (source === 'top') topProjectsCache = list;
-  if (source === 'comm') commProjectsCache = list;
-  state.projects = [...topProjectsCache, ...commProjectsCache];
-  rebuildItems();
-}
-
-async function loadCommunityProjects() {
-  if (!ME || !state.communities.length) return;
-  const accessible = state.communities.filter(c =>
-    c.visibility === 'public' || state.memberships[c.id] === 'member' || state.memberships[c.id] === 'admin'
-  );
-
-  const results = await Promise.all(accessible.map(async (c) => {
-    try {
-      const snap = await F.getDocs(F.query(
-        F.collection(db, 'communities', c.id, 'items'),
-        F.where('kind', '==', 'project'),
-        F.limit(30)
-      ));
-      return snap.docs.map(d => ({
-        id: d.id,
-        _source: 'comm',
-        communityId: c.id,
-        communityName: c.name,
-        category: c.category || 'Projects',
-        ...d.data()
-      }));
-    } catch {
-      return [];
-    }
-  }));
-
-  mergeProjects(results.flat(), 'comm');
-}
-
-function rebuildItems() {
-  const commMap = {};
-  state.communities.forEach(c => { commMap[c.id] = c; });
-
-  const commItems = state.communities.map(c => {
-    const createdMs = toMs(c.createdAt) || Date.now();
-    const updatedMs = toMs(c.updatedAt) || createdMs;
-    return {
-      id: c.id,
-      kind: 'community',
-      name: c.name || 'Untitled Community',
-      category: c.category || 'Entrepreneurship & Innovation',
-      visibility: c.visibility || 'public',
-      approval: c.approval || 'auto',
-      memberCount: c.memberCount || 0,
-      ownerName: c.ownerName || 'Member',
-      description: c.description || '',
-      tags: Array.isArray(c.tags) ? c.tags : [],
-      coverUrl: c.coverUrl || '',
-      createdAt: createdMs,
-      updatedAt: updatedMs,
-      updateNote: c.latestUpdate || ((Date.now() - createdMs) <= NEW_WINDOW_MS ? 'New community' : ''),
-      href: `community.html#/c/${encodeURIComponent(c.id)}`
-    };
-  });
-
-  const grpItems = state.groups.map(g => {
+  const grps = grpSnap ? grpSnap.docs.map(d => {
+    const g = d.data();
     const members = Array.isArray(g.members) ? g.members : [];
     const createdMs = toMs(g.createdAt) || Date.now();
     const updatedMs = toMs(g.updatedAt) || createdMs;
-    const parentComm = g.communityId ? commMap[g.communityId] : null;
     return {
-      id: g.id,
+      id: d.id,
       kind: 'group',
       name: g.name || 'Untitled Group',
       category: g.category || 'Software Engineering',
-      visibility: 'public',
+      visibility: g.visibility || 'public',
       memberCount: g.memberCount ?? members.length,
-      members,
-      communityId: g.communityId || null,
-      communityName: parentComm?.name || '',
       ownerName: g.creatorName || g.ownerName || 'Member',
       description: g.description || '',
       tags: Array.isArray(g.tags) ? g.tags : [],
       coverUrl: g.coverUrl || '',
       createdAt: createdMs,
       updatedAt: updatedMs,
-      updateNote: g.latestUpdate || ((Date.now() - createdMs) <= NEW_WINDOW_MS ? 'New group' : ''),
-      href: `my-groups.html?group=${encodeURIComponent(g.id)}`
+      updateNote: g.latestUpdate || ((Date.now() - createdMs) <= NEW_WINDOW_MS ? 'Newly created group' : 'Active group'),
+      href: `my-groups.html?group=${encodeURIComponent(d.id)}`
     };
-  });
+  }) : [];
 
-  const projItems = state.projects.map(p => {
-    const createdMs = toMs(p.createdAt) || Date.now();
-    const updatedMs = toMs(p.updatedAt) || createdMs;
-    const isCommProj = p._source === 'comm' && p.communityId;
-    return {
-      id: isCommProj ? `${p.communityId}_${p.id}` : p.id,
-      rawId: p.id,
-      kind: 'project',
-      name: p.title || p.name || 'Untitled Project',
-      category: p.category || 'Projects',
-      visibility: 'public',
-      memberCount: Array.isArray(p.members) ? p.members.length : (p.memberCount || 1),
-      ownerName: p.byName || p.ownerName || p.creatorName || 'Member',
-      description: p.description || (p.communityName ? `Project inside ${p.communityName}` : 'Community technology project'),
-      url: /^https?:\/\//.test(p.url || '') ? p.url : '',
-      communityId: p.communityId || null,
-      communityName: p.communityName || '',
-      tags: Array.isArray(p.tags) ? p.tags : [],
-      coverUrl: p.coverUrl || '',
-      createdAt: createdMs,
-      updatedAt: updatedMs,
-      updateNote: (Date.now() - createdMs) <= NEW_WINDOW_MS ? 'New project' : '',
-      href: isCommProj
-        ? `community.html#/c/${encodeURIComponent(p.communityId)}/projects`
-        : `projects.html`
-    };
-  });
-
-  const meetItems = state.meetings
-    .filter(m => {
-      if (!m.communityId) return true;
-      const st = state.memberships[m.communityId];
-      if (st === 'member' || st === 'admin') return true;
-      return commMap[m.communityId]?.visibility === 'public';
-    })
-    .map(m => {
-      const attendees = Array.isArray(m.attendees) ? m.attendees : [];
-      const createdMs = toMs(m.createdAt) || m.startsAt || Date.now();
-      const parentComm = m.communityId ? commMap[m.communityId] : null;
-      return {
-        id: m.id,
-        kind: 'meeting',
-        name: m.title || 'Scheduled Meeting',
-        category: parentComm?.category || 'Meetings & Events',
-        visibility: m.type === 'online' ? 'public' : 'private',
-        meetType: m.type || 'online',
-        startsAt: m.startsAt || 0,
-        capacity: m.capacity || 100,
-        memberCount: attendees.length,
-        attendees,
-        communityId: m.communityId || null,
-        communityName: parentComm?.name || '',
-        ownerName: m.hostName || 'Host',
-        description: m.description || `Scheduled for ${fmtFuture(m.startsAt)}`,
-        tags: [],
-        coverUrl: '',
-        createdAt: createdMs,
-        updatedAt: createdMs,
-        updateNote: `Starts ${fmtFuture(m.startsAt)}`,
-        href: 'meetings.html'
-      };
-    });
-
-  state.items = [...commItems, ...grpItems, ...projItems, ...meetItems];
-
-  renderNav();
-  if (!shellRendered) {
-    renderShell();
-  } else {
-    renderDynamic();
-  }
+  state.items = [...comms, ...grps];
 }
 
 async function joinCommunity(commId) {
   const item = state.items.find(x => x.kind === 'community' && x.id === commId);
   if (!item) return;
 
-  if (!ME) {
-    window.location.href = `sign-in.html?redirect=${encodeURIComponent('discover.html')}`;
+  if (!hasFbAuth) {
+    toast(isEmbed ? 'Serve over http://localhost or HTTPS to join communities.' : 'Sign in first to join communities.', 'err');
     return;
   }
 
@@ -635,6 +407,8 @@ async function joinCommunity(commId) {
   });
 
   markItemSeen('community', item.id);
+  await loadLiveData();
+  renderPage();
   toast(isAutoPublic ? `Joined ${item.name}!` : `Join request sent for ${item.name}.`, 'ok');
 }
 
@@ -671,7 +445,7 @@ function updateStatus(item) {
     isRecent,
     hasUnreadUpdate,
     badgeType: hasUnreadUpdate ? (isBrandNew ? 'new' : 'updated') : (isRecent ? 'seen' : null),
-    badgeText: hasUnreadUpdate ? (isBrandNew ? 'NEW' : 'UPDATED') : (isRecent ? 'SEEN' : '')
+    badgeText: hasUnreadUpdate ? (isBrandNew ? 'NEW' : 'NEW UPDATE') : (isRecent ? 'SEEN' : '')
   };
 }
 
@@ -688,8 +462,7 @@ function markAllUpdatesSeen() {
     }
   });
   saveSeenState();
-  renderNav();
-  renderDynamic();
+  renderPage();
   toast('All recent updates marked as seen.', 'ok');
 }
 
@@ -698,10 +471,8 @@ function getFilteredAndSorted() {
   let list = state.items.slice();
 
   if (state.kind === 'community') list = list.filter(x => x.kind === 'community');
-  else if (state.kind === 'group') list = list.filter(x => x.kind === 'group');
-  else if (state.kind === 'project') list = list.filter(x => x.kind === 'project');
-  else if (state.kind === 'meeting') list = list.filter(x => x.kind === 'meeting');
-  else if (state.kind === 'updates') list = list.filter(x => updateStatus(x).isRecent);
+  if (state.kind === 'group') list = list.filter(x => x.kind === 'group');
+  if (state.kind === 'updates') list = list.filter(x => updateStatus(x).isRecent);
 
   if (state.cat) list = list.filter(x => x.category === state.cat);
 
@@ -712,9 +483,8 @@ function getFilteredAndSorted() {
         x.description,
         x.category,
         x.ownerName,
-        x.communityName,
         x.updateNote,
-        x.kind,
+        x.kind === 'group' ? 'group groups' : 'community communities',
         ...(x.tags || [])
       ].join(' ').toLowerCase();
       return hay.includes(q);
@@ -732,50 +502,14 @@ function getFilteredAndSorted() {
   return list;
 }
 
-function renderNav() {
-  const unreadCount = state.items.filter(x => updateStatus(x).hasUnreadUpdate).length;
-
-  const sideLinks = NAV_SIDE.map(([icon, label, href]) => {
-    const pill = label === 'Discover' && unreadCount > 0
-      ? `<span class="nv-pill">${unreadCount} NEW</span>`
-      : '';
-    return href
-      ? `<a class="nv" href="${href}">${icon} ${label}${pill}</a>`
-      : `<a class="nv on" href="discover.html" aria-current="page">${icon} ${label}${pill}</a>`;
-  });
-
-  if (isAdmin) {
-    sideLinks.push(`<div class="nv-sep"></div><a class="nv" href="admin.html" style="color:#fcd34d">🛡️ Super Admin</a>`);
-  }
-
-  $('#navS').innerHTML = sideLinks.join('');
-
-  $('#navB').innerHTML = NAV_BAR.map(([icon, label, href]) => {
-    const isCurrent = !href;
-    const badge = label === 'Discover' && unreadCount > 0
-      ? `<span class="dot-badge">${unreadCount}</span>`
-      : '';
-    return `<a href="${href || 'discover.html'}" class="${isCurrent ? 'on' : ''}">${badge}<span style="font-size:19px">${icon}</span>${label}</a>`;
-  }).join('');
-}
-
 function renderActionButtons(item, st) {
   if (item.kind === 'group') {
-    const isMember = ME && Array.isArray(item.members) && item.members.includes(ME.uid);
-    return `<a class="btn ${isMember ? 'ok' : (st.hasUnreadUpdate ? 'p' : '')}" href="${esc(item.href)}" data-open-kind="group" data-open-id="${esc(item.id)}">${isMember ? '✓ Open Group Chat' : 'Join & Open Group'}</a>`;
+    if (ME) {
+      return `<a class="btn ${st.hasUnreadUpdate ? 'p' : ''}" href="${esc(item.href)}" data-open-kind="group" data-open-id="${esc(item.id)}">Open Group</a>`;
+    }
+    return `<span class="tag kind-grp">Sign in to view My Groups</span>`;
   }
 
-  if (item.kind === 'project') {
-    return `<a class="btn p" href="${esc(item.href)}" data-open-kind="project" data-open-id="${esc(item.id)}">Open Project</a>` +
-      (item.url ? `<a class="btn s" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">Resource ↗</a>` : '');
-  }
-
-  if (item.kind === 'meeting') {
-    const isGoing = ME && Array.isArray(item.attendees) && item.attendees.includes(ME.uid);
-    return `<a class="btn ${isGoing ? 'ok' : 'p'}" href="meetings.html" data-open-kind="meeting" data-open-id="${esc(item.id)}">${isGoing ? '✓ Going · Meetings' : 'View & RSVP'}</a>`;
-  }
-
-  // Community actions
   const memStatus = state.memberships[item.id];
   if (memStatus === 'member' || memStatus === 'admin') {
     return `<a class="btn ok" href="${esc(item.href)}" data-open-kind="community" data-open-id="${esc(item.id)}">✓ Joined · Open</a>`;
@@ -783,57 +517,43 @@ function renderActionButtons(item, st) {
   if (memStatus === 'pending') {
     return `<a class="btn" href="${esc(item.href)}" data-open-kind="community" data-open-id="${esc(item.id)}">Pending Approval</a>`;
   }
-  if (ME) {
+  if (hasFbAuth) {
     const label = item.visibility === 'public' && item.approval === 'auto' ? 'Join Community' : 'Request to Join';
-    return `<button type="button" class="btn p" data-act="joinComm" data-id="${esc(item.id)}">${label}</button>
-            <a class="btn s" href="${esc(item.href)}" data-open-kind="community" data-open-id="${esc(item.id)}">Open</a>`;
+    return `<button type="button" class="btn p" data-act="joinComm" data-id="${esc(item.id)}">${label}</button>`;
   }
-  return `<a class="btn" href="sign-in.html?redirect=${encodeURIComponent('discover.html')}">Sign in to Join</a>
-          <a class="btn s" href="${esc(item.href)}">Preview</a>`;
+  return `<a class="btn" href="${esc(item.href)}" data-open-kind="community" data-open-id="${esc(item.id)}">View Community</a>`;
 }
 
 function renderCard(item) {
   const st = updateStatus(item);
-  const kindMeta = {
-    community: ['👥 Community', 'kind-comm'],
-    group: ['🧩 Group', 'kind-grp'],
-    project: ['📁 Project', 'kind-proj'],
-    meeting: ['📅 Meeting', 'kind-meet']
-  }[item.kind] || ['⚡ Item', 'kind-comm'];
-
-  const badgeHtml = st.badgeType ? `<span class="upd-badge ${st.badgeType}">${st.badgeText}</span>` : '';
-
-  const visTag = item.kind === 'meeting'
-    ? `<span class="tag ${item.meetType === 'online' ? 'pub' : 'prv'}">${item.meetType === 'online' ? 'Online' : 'In person'}</span>`
-    : `<span class="tag ${item.visibility === 'private' ? 'prv' : 'pub'}">${item.visibility === 'private' ? 'Private' : 'Public'}</span>`;
-
-  const countLabel = item.kind === 'meeting'
-    ? `👥 ${item.memberCount || 0}/${item.capacity || 100} going · Host: ${esc(item.ownerName)}`
-    : item.kind === 'project'
-      ? `by ${esc(item.ownerName)}${item.communityName ? ' · in ' + esc(item.communityName) : ''}`
-      : `👥 ${item.memberCount || 0} members · by ${esc(item.ownerName)}`;
-
-  const titleLink = `<a href="${esc(item.href)}" data-open-kind="${item.kind}" data-open-id="${esc(item.id)}">${esc(item.name)}</a>`;
+  const kindLabel = item.kind === 'group' ? '🧩 Group' : '👥 Community';
+  const kindClass = item.kind === 'group' ? 'kind-grp' : 'kind-comm';
+  const badgeHtml = st.badgeType
+    ? `<span class="upd-badge ${st.badgeType}">${st.badgeText}</span>`
+    : '';
 
   return `
     <article class="card ${st.hasUnreadUpdate ? 'is-new' : ''}">
       <div class="cov" style="background-image:${cover(item)}">
-        <div class="ico">${catIco(item.category)}</div>
+        <div class="ico">${ICO[ci(item.category)]}</div>
         <div class="badge-row">${badgeHtml}</div>
       </div>
       <div class="pad">
-        <h3>${titleLink}</h3>
+        <h3>
+          ${item.kind === 'community'
+            ? `<a href="${esc(item.href)}" data-open-kind="community" data-open-id="${esc(item.id)}">${esc(item.name)}</a>`
+            : esc(item.name)}
+        </h3>
         <div>
-          <span class="tag ${kindMeta[1]}">${kindMeta[0]}</span>
-          ${visTag}
+          <span class="tag ${kindClass}">${kindLabel}</span>
+          <span class="tag ${item.visibility === 'private' ? 'prv' : 'pub'}">${item.visibility === 'private' ? 'Private' : 'Public'}</span>
           <span class="tag">${esc(item.category)}</span>
-          ${item.communityName && item.kind === 'group' ? `<span class="tag">👥 ${esc(item.communityName)}</span>` : ''}
         </div>
         <p class="desc">${esc(item.description)}</p>
-        ${item.updateNote ? `<div class="update-note">⚡ ${esc(item.updateNote)} · ${item.kind === 'meeting' ? esc(fmtFuture(item.startsAt)) : ago(st.latestActivity)}</div>` : ''}
+        ${st.isRecent ? `<div class="update-note">⚡ ${esc(item.updateNote || 'Recent activity')} · ${ago(st.latestActivity)}</div>` : ''}
         <div class="meta">
-          <span>${countLabel}</span>
-          <span>${item.kind === 'meeting' ? fmtFuture(item.startsAt) : ago(item.createdAt)}</span>
+          <span>👥 ${item.memberCount || 0} members · by ${esc(item.ownerName)}</span>
+          <span>Created ${ago(item.createdAt)}</span>
         </div>
         <div class="row">
           ${renderActionButtons(item, st)}
@@ -844,21 +564,60 @@ function renderCard(item) {
   `;
 }
 
-function renderShell() {
-  shellRendered = true;
+function renderPage() {
+  const list = getFilteredAndSorted();
+  const recentUpdates = state.items
+    .filter(x => updateStatus(x).isRecent)
+    .sort((a, b) => updateStatus(b).latestActivity - updateStatus(a).latestActivity);
+  const unreadUpdates = recentUpdates.filter(x => updateStatus(x).hasUnreadUpdate);
+
+  const commCount = state.items.filter(x => x.kind === 'community').length;
+  const grpCount = state.items.filter(x => x.kind === 'group').length;
+
+  const kindChips = [
+    ['all', 'All', state.items.length],
+    ['updates', 'New Updates', recentUpdates.length],
+    ['community', 'Communities', commCount],
+    ['group', 'Groups', grpCount]
+  ];
+
+  const sortLabelMap = {
+    newest: 'Newest to oldest',
+    popular: 'Most members',
+    az: 'Name (A–Z)'
+  };
+
   $('#app').innerHTML = `
-    <div id="topNoticeArea"></div>
+    ${loadError ? `
+      <div class="notice err">
+        <span>⚠ ${esc(loadError)}</span>
+        <button type="button" class="btn s" data-act="retry">Retry</button>
+      </div>
+    ` : ''}
+
+    <div class="notice">
+      <span>
+        ${hasFbAuth
+          ? `Signed in as <b>${esc(ME.name)}</b> — join communities or open <b>My Groups</b>.`
+          : (ME
+              ? `Signed in as <b>${esc(ME.name)}</b> (serve over <code>http://localhost</code> or HTTPS to sync Groups).`
+              : `Browsing live public data — join communities or view <b>My Groups</b> once signed in.`)}
+      </span>
+      <div class="row">
+        ${ME
+          ? `<a class="btn s p" href="my-groups.html">My Groups</a>`
+          : (!isEmbed ? `<a class="btn s" href="index.html">Home</a>` : '')}
+      </div>
+    </div>
 
     <div class="hero">
       <div>
-        <h1>Discover IKAZE CONNECT</h1>
-        <p>Live communities, groups, projects, and upcoming meetings directly from our network.</p>
+        <h1>Discover Communities &amp; Groups</h1>
+        <p>Real-time search across IKAZE CONNECT, sorted from newest to oldest, with live markers for new updates.</p>
       </div>
       <div class="row">
         <a class="btn" href="community.html">👥 Communities</a>
-        <a class="btn" href="my-groups.html">🧩 My Groups</a>
-        <a class="btn" href="meetings.html">📅 Meetings</a>
-        <a class="btn p" href="projects.html">📁 Projects</a>
+        ${ME ? `<a class="btn p" href="my-groups.html">🧩 My Groups</a>` : ''}
       </div>
     </div>
 
@@ -870,176 +629,99 @@ function renderShell() {
           class="search-input"
           type="search"
           value="${esc(state.q)}"
-          placeholder="Search communities, groups, projects, meetings, or tags… (Ctrl+K)"
-          aria-label="Search IKAZE CONNECT"
+          placeholder="Search communities, groups, topics, skills, tags or updates… (Ctrl+K)"
+          aria-label="Search communities and groups"
           autocomplete="off"
         >
-        <button type="button" class="search-clear ${state.q ? '' : 'hidden'}" id="clearSearch" style="${state.q ? '' : 'display:none'}">Clear</button>
+        ${state.q ? `<button type="button" class="search-clear" id="clearSearch">Clear</button>` : ''}
       </div>
 
       <div class="controls-row">
-        <div class="chips" id="kindChipsArea" role="tablist" aria-label="Filter by type"></div>
+        <div class="chips" role="tablist" aria-label="Filter by type">
+          ${kindChips.map(([key, label, count]) => `
+            <button type="button" class="chip ${state.kind === key ? 'on' : ''}" data-act="kind" data-k="${key}">
+              ${key === 'updates' ? '🆕 ' : ''}${label} <span class="chip-count">${count}</span>
+            </button>
+          `).join('')}
+        </div>
+
         <label class="sort-box">
           <span>Sort:</span>
           <select id="sortSelect" class="sort-select" aria-label="Sort results">
             <option value="newest" ${state.sort === 'newest' ? 'selected' : ''}>Newest to oldest</option>
-            <option value="popular" ${state.sort === 'popular' ? 'selected' : ''}>Most members / going</option>
+            <option value="popular" ${state.sort === 'popular' ? 'selected' : ''}>Most members</option>
             <option value="az" ${state.sort === 'az' ? 'selected' : ''}>Name (A–Z)</option>
           </select>
         </label>
       </div>
 
-      <div class="chips" id="catChipsArea" aria-label="Filter by category" style="margin-top:8px"></div>
+      <div class="chips" aria-label="Filter by category" style="margin-top:8px">
+        <button type="button" class="chip ${!state.cat ? 'on' : ''}" data-act="cat" data-k="">All categories</button>
+        ${CATS.map((cat, idx) => `
+          <button type="button" class="chip ${state.cat === cat ? 'on' : ''}" data-act="cat" data-k="${esc(cat)}">
+            ${ICO[idx]} ${esc(cat)}
+          </button>
+        `).join('')}
+      </div>
     </section>
 
-    <div id="updatesBannerArea"></div>
-    <div id="resultsArea"></div>
+    ${recentUpdates.length ? `
+      <section class="updates-banner" aria-label="New updates on groups and communities">
+        <div>
+          <div class="updates-title">
+            <span>⚡ Group &amp; Community Updates</span>
+            <span class="tag kind-comm">${unreadUpdates.length} unread</span>
+          </div>
+          <div class="updates-pills">
+            ${recentUpdates.slice(0, 4).map(u => {
+              const st = updateStatus(u);
+              const tagText = `${u.kind === 'group' ? '🧩' : '👥'} <b>${esc(u.name)}</b> · ${ago(st.latestActivity)}`;
+              return u.kind === 'community'
+                ? `<a class="upd-pill" href="${esc(u.href)}" data-open-kind="community" data-open-id="${esc(u.id)}"><span>${tagText}</span></a>`
+                : `<span class="upd-pill"><span>${tagText}</span></span>`;
+            }).join('')}
+          </div>
+        </div>
+        ${unreadUpdates.length ? `<button type="button" class="btn s" data-act="markAll">Mark all seen</button>` : ''}
+      </section>
+    ` : ''}
+
+    <h2 class="sec">
+      <span>${state.kind === 'updates' ? '🆕 Recent Group & Community Updates' : '📌 Results'}</span>
+      <span class="tag">${list.length} match${list.length === 1 ? '' : 'es'}</span>
+      <span class="tag">Sorted: ${esc(sortLabelMap[state.sort] || 'Newest to oldest')}</span>
+    </h2>
+
+    ${list.length
+      ? `<div class="grid">${list.map(renderCard).join('')}</div>`
+      : `<div class="empty">${loadError ? esc(loadError) : 'No communities or groups found matching your search or filters.'}</div>`
+    }
   `;
 
   const input = $('#searchBox');
-  const clearBtn = $('#clearSearch');
+  if (input) {
+    input.addEventListener('input', () => {
+      const pos = input.selectionStart;
+      state.q = input.value;
+      renderPage();
+      const next = $('#searchBox');
+      if (next) {
+        next.focus();
+        try { next.setSelectionRange(pos, pos); } catch {}
+      }
+    });
+  }
 
-  input.addEventListener('input', () => {
-    state.q = input.value;
-    clearBtn.style.display = state.q ? '' : 'none';
-    renderDynamic();
-  });
-
-  clearBtn.addEventListener('click', () => {
+  $('#clearSearch')?.addEventListener('click', () => {
     state.q = '';
-    input.value = '';
-    clearBtn.style.display = 'none';
-    renderDynamic();
-    input.focus();
+    renderPage();
+    $('#searchBox')?.focus();
   });
 
-  $('#sortSelect').addEventListener('change', e => {
+  $('#sortSelect')?.addEventListener('change', e => {
     state.sort = e.target.value;
-    renderDynamic();
+    renderPage();
   });
-
-  renderDynamic();
-}
-
-function renderDynamic() {
-  if (!shellRendered) return;
-
-  // 1. Notice area
-  const noticeArea = $('#topNoticeArea');
-  if (noticeArea) {
-    noticeArea.innerHTML = `
-      ${loadError ? `
-        <div class="notice err">
-          <span>⚠ ${esc(loadError)}</span>
-          <button type="button" class="btn s" data-act="retry">Retry</button>
-        </div>
-      ` : ''}
-      <div class="notice">
-        <span>
-          ${ME
-            ? `Signed in as <b>${esc(ME.name)}</b> — live data synced across Communities, Groups, Projects, and Meetings.`
-            : `Showing public communities. <a href="sign-in.html?redirect=discover.html" style="text-decoration:underline;font-weight:700;">Sign in</a> to also browse Groups, Community Projects, and Meetings.`}
-        </span>
-        <div class="row">
-          ${ME
-            ? `<a class="btn s p" href="sign-in.html">💬 Member Hub</a>`
-            : `<a class="btn s p" href="sign-in.html?redirect=discover.html">Sign In / Join</a>`}
-        </div>
-      </div>
-    `;
-  }
-
-  // 2. Kind chips
-  const recentUpdates = state.items
-    .filter(x => updateStatus(x).isRecent)
-    .sort((a, b) => updateStatus(b).latestActivity - updateStatus(a).latestActivity);
-  const unreadUpdates = recentUpdates.filter(x => updateStatus(x).hasUnreadUpdate);
-
-  const commCount = state.items.filter(x => x.kind === 'community').length;
-  const grpCount = state.items.filter(x => x.kind === 'group').length;
-  const projCount = state.items.filter(x => x.kind === 'project').length;
-  const meetCount = state.items.filter(x => x.kind === 'meeting').length;
-
-  const kindChips = [
-    ['all', 'All', state.items.length],
-    ['updates', 'New Updates', recentUpdates.length],
-    ['community', 'Communities', commCount],
-    ['group', 'Groups', grpCount],
-    ['project', 'Projects', projCount],
-    ['meeting', 'Meetings', meetCount]
-  ];
-
-  $('#kindChipsArea').innerHTML = kindChips.map(([key, label, count]) => `
-    <button type="button" class="chip ${state.kind === key ? 'on' : ''}" data-act="kind" data-k="${key}">
-      ${key === 'updates' ? '🆕 ' : ''}${label} <span class="chip-count">${count}</span>
-    </button>
-  `).join('');
-
-  // 3. Category chips (default + any categories found in live data)
-  const allCats = Array.from(new Set([...DEFAULT_CATS, ...state.items.map(i => i.category).filter(Boolean)]));
-  $('#catChipsArea').innerHTML = `
-    <button type="button" class="chip ${!state.cat ? 'on' : ''}" data-act="cat" data-k="">All categories</button>
-    ${allCats.map(cat => `
-      <button type="button" class="chip ${state.cat === cat ? 'on' : ''}" data-act="cat" data-k="${esc(cat)}">
-        ${catIco(cat)} ${esc(cat)}
-      </button>
-    `).join('')}
-  `;
-
-  // 4. Updates strip
-  $('#updatesBannerArea').innerHTML = recentUpdates.length ? `
-    <section class="updates-banner" aria-label="Recent updates">
-      <div>
-        <div class="updates-title">
-          <span>⚡ Live Recent Activity</span>
-          <span class="tag kind-comm">${unreadUpdates.length} unread</span>
-        </div>
-        <div class="updates-pills">
-          ${recentUpdates.slice(0, 4).map(u => {
-            const st = updateStatus(u);
-            const ico = u.kind === 'group' ? '🧩' : u.kind === 'project' ? '📁' : u.kind === 'meeting' ? '📅' : '👥';
-            return `<a class="upd-pill" href="${esc(u.href)}" data-open-kind="${u.kind}" data-open-id="${esc(u.id)}">${ico} <b>${esc(u.name)}</b> · ${ago(st.latestActivity)}</a>`;
-          }).join('')}
-        </div>
-      </div>
-      ${unreadUpdates.length ? `<button type="button" class="btn s" data-act="markAll">Mark all seen</button>` : ''}
-    </section>
-  ` : '';
-
-  // 5. Filtered Results
-  const list = getFilteredAndSorted();
-  const sortLabelMap = {
-    newest: 'Newest to oldest',
-    popular: 'Most members / going',
-    az: 'Name (A–Z)'
-  };
-
-  let emptyAction = '';
-  if (!list.length && !loadError) {
-    if (!ME && ['group', 'project', 'meeting'].includes(state.kind)) {
-      emptyAction = `<p>Sign in to view live ${state.kind}s from IKAZE CONNECT.</p><a class="btn p" href="sign-in.html?redirect=discover.html">Sign In</a>`;
-    } else if (state.kind === 'project') {
-      emptyAction = `<p>No projects found yet.</p><a class="btn p" href="projects.html">Open Projects</a>`;
-    } else if (state.kind === 'group') {
-      emptyAction = `<p>No groups found yet.</p><a class="btn p" href="my-groups.html">Open My Groups</a>`;
-    } else if (state.kind === 'meeting') {
-      emptyAction = `<p>No upcoming meetings scheduled yet.</p><a class="btn p" href="meetings.html">Open Meetings</a>`;
-    } else {
-      emptyAction = `<p>No matching communities, groups, projects, or meetings found.</p><a class="btn p" href="community.html">Explore Communities</a>`;
-    }
-  }
-
-  $('#resultsArea').innerHTML = `
-    <h2 class="sec">
-      <span>${state.kind === 'updates' ? '🆕 Recent Updates' : '📌 Live Results'}</span>
-      <span class="tag">${list.length} item${list.length === 1 ? '' : 's'}</span>
-      <span class="tag">Sorted: ${esc(sortLabelMap[state.sort] || 'Newest to oldest')}</span>
-    </h2>
-    ${list.length
-      ? `<div class="grid">${list.map(renderCard).join('')}</div>`
-      : `<div class="empty">${loadError ? esc(loadError) : emptyAction}</div>`
-    }
-  `;
 }
 
 function bindGlobalEvents() {
@@ -1056,14 +738,13 @@ function bindGlobalEvents() {
 
     if (act === 'kind') {
       state.kind = actBtn.dataset.k;
-      renderDynamic();
+      renderPage();
     } else if (act === 'cat') {
       state.cat = actBtn.dataset.k;
-      renderDynamic();
+      renderPage();
     } else if (act === 'markOne') {
       markItemSeen(actBtn.dataset.kind, actBtn.dataset.id);
-      renderNav();
-      renderDynamic();
+      renderPage();
     } else if (act === 'markAll') {
       markAllUpdatesSeen();
     } else if (act === 'joinComm') {
@@ -1076,7 +757,12 @@ function bindGlobalEvents() {
         toast(err?.code === 'permission-denied' ? 'Permission denied by Firestore rules.' : 'Could not join community.', 'err');
       }
     } else if (act === 'retry') {
-      startRealtimeListeners();
+      try {
+        await loadLiveData();
+      } catch (err) {
+        loadError = 'Retry failed. Check your connection and Firestore rules.';
+      }
+      renderPage();
     }
   });
 
@@ -1086,8 +772,6 @@ function bindGlobalEvents() {
       $('#searchBox')?.focus();
     }
   });
-
-  window.addEventListener('beforeunload', stopListeners);
 }
 
 boot();
