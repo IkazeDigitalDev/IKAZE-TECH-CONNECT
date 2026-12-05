@@ -18,24 +18,16 @@
     :root {
       --bg: #050a18;
       --panel: rgba(10, 18, 38, 0.72);
-      --panel-strong: rgba(10, 18, 38, 0.92);
-      --card: rgba(255, 255, 255, 0.045);
       --line: rgba(255, 255, 255, 0.1);
       --brand: #0a6cff;
-      --brand-soft: rgba(10, 108, 255, 0.18);
       --accent: #6a9eff;
       --purple: #b07aff;
       --ok: #22c55e;
-      --warn: #f59e0b;
       --bad: #ef4444;
       --mut: #8fa2c8;
     }
 
-    *, *::before, *::after {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
     html, body {
       height: 100%;
@@ -93,13 +85,7 @@
       flex-shrink: 0;
     }
 
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
-
+    .logo { display: flex; align-items: center; gap: 8px; min-width: 0; }
     .logo span.brand {
       font-size: 14px;
       font-weight: 800;
@@ -124,12 +110,7 @@
       text-transform: uppercase;
     }
 
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 
     .icon-btn {
       position: relative;
@@ -257,24 +238,48 @@
       padding: 14px 12px 48px;
     }
 
-    /* ---------- BIG CARD SURFACE (SCREENSHOT #2 STYLE) ---------- */
-    .surface-hero {
+    /* ---------- EMBEDDED IFRAME CONTAINER (FOR EXTERNAL HTMLS) ---------- */
+    .embed-wrap {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      height: 100%;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      margin-bottom: 16px;
     }
-    .surface-hero h1 {
-      font-size: clamp(1.45rem, 4.5vw, 2.35rem);
-      font-weight: 800;
-      line-height: 1.15;
+    .embed-frame {
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: transparent;
     }
-    .surface-hero p {
-      color: #cbd5e1;
-      font-size: 13px;
-      max-width: 640px;
-      margin-top: 4px;
+    .embed-loader {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(5, 10, 24, 0.35);
+      backdrop-filter: blur(4px);
+      z-index: 5;
+      pointer-events: none;
     }
+    .spin {
+      width: 32px;
+      height: 32px;
+      border: 3px solid var(--line);
+      border-top-color: var(--brand);
+      border-radius: 50%;
+      animation: sp 0.8s linear infinite;
+    }
+    @keyframes sp { to { transform: rotate(360deg); } }
+
+    /* ---------- BUTTONS, CARDS & TYPOGRAPHY ---------- */
+    .surface-hero { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; }
+    .surface-hero h1 { font-size: clamp(1.45rem, 4.5vw, 2.2rem); font-weight: 800; line-height: 1.15; }
+    .surface-hero p { color: #cbd5e1; font-size: 13px; max-width: 640px; margin-top: 4px; }
 
     .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
@@ -299,11 +304,8 @@
     .btn:hover { border-color: var(--brand); background: rgba(10, 108, 255, 0.16); color: #fff; }
     .btn.p { background: var(--brand); border-color: var(--brand); color: #fff; box-shadow: 0 0 20px rgba(10, 108, 255, 0.35); }
     .btn.p:hover { background: #2563eb; }
-    .btn.ok { border-color: rgba(34,197,94,0.45); color: #86efac; background: rgba(34,197,94,0.12); }
     .btn.d { border-color: rgba(239,68,68,0.45); color: #fca5a5; }
-    .btn.d:hover { background: rgba(239,68,68,0.16); }
     .btn.s { padding: 6px 11px; min-height: 30px; font-size: 10px; }
-    .btn:disabled { opacity: 0.55; pointer-events: none; }
 
     .search-bar {
       width: 100%;
@@ -316,120 +318,26 @@
       font-size: 14px;
       outline: none;
       margin-bottom: 10px;
-      transition: border-color 0.2s;
     }
-    .search-bar:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(10,108,255,0.16); }
+    .search-bar:focus { border-color: var(--brand); }
 
-    .chips {
-      display: flex;
-      gap: 7px;
-      overflow-x: auto;
-      padding: 3px 0 8px;
-      scrollbar-width: none;
-    }
-    .chips::-webkit-scrollbar { display: none; }
-    .chip {
-      flex: 0 0 auto;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 13px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: rgba(10, 18, 40, 0.6);
-      color: #cbd5e1;
-      font-size: 12px;
-      font-weight: 600;
-      transition: all 0.18s;
-      white-space: nowrap;
-    }
-    .chip:hover { border-color: rgba(10,108,255,0.5); color: #fff; }
-    .chip.on { background: var(--brand); border-color: var(--brand); color: #fff; box-shadow: 0 0 14px rgba(10,108,255,0.32); }
-
-    .sec-title {
-      font-size: 15px;
-      margin: 16px 0 10px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .cards-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-
+    .cards-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
     .card-surface {
       background: var(--panel);
       border: 1px solid var(--line);
       border-radius: 20px;
       backdrop-filter: blur(14px);
       overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: all 0.22s;
     }
-    .card-surface:hover {
-      border-color: rgba(10, 108, 255, 0.5);
-      transform: translateY(-2px);
-    }
-    .card-surface.no-lift:hover { transform: none; }
-    .card-pad { padding: 16px; flex: 1; display: flex; flex-direction: column; }
-
-    .cov {
-      height: 86px;
-      background-size: cover;
-      background-position: center;
-      position: relative;
-    }
-    .cov-ico {
-      position: absolute;
-      left: 14px;
-      bottom: -18px;
-      width: 42px;
-      height: 42px;
-      border-radius: 13px;
-      background: #081026;
-      border: 1px solid var(--line);
-      display: grid;
-      place-items: center;
-      font-size: 20px;
-    }
-
-    .tag {
-      display: inline-block;
-      padding: 2px 9px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      border: 1px solid var(--line);
-      color: #cbd5e1;
-      margin: 0 4px 4px 0;
-    }
-    .tag.pub { color: #86efac; border-color: rgba(34,197,94,0.42); background: rgba(34,197,94,0.08); }
-    .tag.prv { color: #fcd34d; border-color: rgba(245,158,11,0.42); background: rgba(245,158,11,0.08); }
-    .tag.st { color: #93c5fd; border-color: rgba(10,108,255,0.48); background: rgba(10,108,255,0.12); }
-
-    .desc-clamp {
-      color: #cbd5e1;
-      font-size: 13px;
-      margin: 6px 0 10px;
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
+    .card-pad { padding: 16px; }
     .mut { color: var(--mut); font-size: 12px; }
     .empty-box {
       text-align: center;
-      padding: 32px 16px;
+      padding: 24px 16px;
       color: var(--mut);
       border: 1px dashed var(--line);
       border-radius: 18px;
       background: rgba(8, 16, 36, 0.45);
-      backdrop-filter: blur(10px);
     }
 
     /* ---------- HOME & DASHBOARD CARDS ---------- */
@@ -447,13 +355,7 @@
     .welcome-banner h2 { font-size: 18px; }
     .welcome-banner p { color: #9eb0d4; font-size: 13px; margin-top: 3px; }
 
-    .dashboard-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-      margin-bottom: 14px;
-    }
-
+    .dashboard-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 14px; }
     .dash-card {
       background: var(--panel);
       backdrop-filter: blur(14px);
@@ -530,34 +432,9 @@
     .member-card .m-handle { font-size: 11px; color: var(--accent); }
     .member-card .m-role { font-size: 12px; color: #cbd5e1; margin-top: 2px; }
     .member-card .m-notes { font-size: 11px; color: var(--mut); margin-top: 5px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .tag { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; border: 1px solid var(--line); color: #93c5fd; background: rgba(10,108,255,0.12); margin-top: 5px; }
 
-    /* ---------- CHAT PANES (DM & GROUP) ---------- */
-    .split-chat {
-      display: flex;
-      flex: 1;
-      min-height: 0;
-      position: relative;
-      overflow: hidden;
-    }
-    .chat-main {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      min-height: 0;
-    }
-    .chat-side {
-      position: absolute;
-      inset: 0 0 0 auto;
-      width: min(280px, 85vw);
-      background: rgba(6, 12, 26, 0.94);
-      backdrop-filter: blur(18px);
-      border-left: 1px solid var(--line);
-      padding: 16px;
-      overflow-y: auto;
-      z-index: 20;
-    }
-
+    /* ---------- DM CHAT ---------- */
     .msg-header {
       padding: 10px 14px;
       border-bottom: 1px solid var(--line);
@@ -594,7 +471,6 @@
       background: linear-gradient(135deg, #254aa0, #163372);
       border-color: rgba(106,158,255,0.3);
     }
-    .msg-bubble .msg-author { font-size: 11px; font-weight: 700; color: var(--accent); margin-bottom: 2px; }
     .msg-bubble .msg-time { font-size: 10px; color: #9eb0d4; margin-top: 4px; text-align: right; }
     .day-sep { text-align: center; font-size: 11px; color: var(--mut); padding: 8px 0 4px; }
 
@@ -608,7 +484,7 @@
       backdrop-filter: blur(12px);
       flex-shrink: 0;
     }
-    .msg-composer input, .msg-composer textarea {
+    .msg-composer input {
       flex: 1;
       background: rgba(255,255,255,0.07);
       border: 1px solid var(--line);
@@ -617,9 +493,8 @@
       color: #fff;
       font-size: 14px;
       outline: none;
-      resize: none;
     }
-    .msg-composer input:focus, .msg-composer textarea:focus { border-color: var(--brand); }
+    .msg-composer input:focus { border-color: var(--brand); }
     .send-round {
       width: 40px;
       height: 40px;
@@ -632,51 +507,10 @@
       flex-shrink: 0;
     }
 
-    /* ---------- COMMUNITY DETAIL & TABS ---------- */
-    .comm-hd {
-      border-radius: 20px;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      background: var(--panel);
-      backdrop-filter: blur(14px);
-      margin-top: 10px;
-    }
-    .comm-hd .cov { height: 130px; }
-    .comm-hd .cov-ico { width: 52px; height: 52px; font-size: 26px; bottom: -22px; }
-    .comm-hd .card-pad { padding-top: 28px; }
-
-    .tabs-bar {
-      display: flex;
-      gap: 4px;
-      overflow-x: auto;
-      border-bottom: 1px solid var(--line);
-      margin: 14px 0;
-      scrollbar-width: none;
-    }
-    .tabs-bar::-webkit-scrollbar { display: none; }
-    .tabs-bar button {
-      padding: 9px 13px;
-      color: var(--mut);
-      font-weight: 600;
-      font-size: 13px;
-      white-space: nowrap;
-      border-bottom: 2px solid transparent;
-    }
-    .tabs-bar button.on { color: #fff; border-color: var(--brand); }
-
-    .list-row {
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
-      padding: 10px 0;
-      border-bottom: 1px solid rgba(255,255,255,0.06);
-    }
-    .list-row:last-child { border-bottom: 0; }
-
-    /* ---------- FORMS, INPUTS & MODALS ---------- */
+    /* ---------- FORMS, AUTH & ONBOARDING ---------- */
     .form-group { margin-bottom: 12px; }
-    .form-group label, .lbl { display: block; font-size: 12px; color: var(--mut); margin-bottom: 5px; font-weight: 600; }
-    .inp, .form-group input, .form-group select, .form-group textarea {
+    .form-group label { display: block; font-size: 12px; color: var(--mut); margin-bottom: 5px; font-weight: 600; }
+    .form-group input, .form-group select, .form-group textarea {
       width: 100%;
       background: rgba(255,255,255,0.06);
       border: 1px solid var(--line);
@@ -686,32 +520,10 @@
       font-size: 14px;
       outline: none;
     }
-    .inp:focus, .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--brand); }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--brand); }
     select option { background: #0a1128; color: #fff; }
     .form-grid-2 { display: grid; grid-template-columns: 1fr; gap: 10px; }
 
-    .ov-modal {
-      position: fixed;
-      inset: 0;
-      z-index: 1400;
-      background: rgba(2, 6, 18, 0.78);
-      backdrop-filter: blur(8px);
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      padding: 0;
-    }
-    .md-box {
-      width: 100%;
-      max-height: 92vh;
-      overflow-y: auto;
-      background: #0a132c;
-      border: 1px solid var(--line);
-      border-radius: 22px 22px 0 0;
-      padding: 20px;
-    }
-
-    /* ---------- AUTH & ONBOARDING OVERLAYS ---------- */
     .auth-overlay, .onboarding-overlay {
       position: fixed;
       inset: 0;
@@ -796,20 +608,9 @@
     }
     .app-footer a { color: var(--accent); font-weight: 600; }
 
-    /* Admin table mobile-first */
-    .tbl-wrap { overflow-x: auto; }
-    table.adm-tbl { width: 100%; border-collapse: collapse; min-width: 540px; }
-    table.adm-tbl th { font-size: 11px; color: var(--mut); text-transform: uppercase; text-align: left; padding: 8px; border-bottom: 1px solid var(--line); }
-    table.adm-tbl td { padding: 9px 8px; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 13px; vertical-align: middle; }
-
-    /* ========================================================================
-       RESPONSIVE BREAKPOINTS (MOBILE -> TABLET -> DESKTOP)
-       ======================================================================== */
     @media (min-width: 640px) {
       .form-grid-2 { grid-template-columns: 1fr 1fr; }
-      .cards-grid { grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); }
-      .ov-modal { align-items: center; padding: 16px; }
-      .md-box { max-width: 580px; border-radius: 22px; }
+      .cards-grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
       .surface-hero { flex-direction: row; align-items: flex-end; justify-content: space-between; }
     }
 
@@ -828,7 +629,6 @@
     }
 
     @media (min-width: 1024px) {
-      .chat-side { position: static; width: 280px; }
       .settings-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 16px; }
     }
   </style>
@@ -881,7 +681,7 @@
   <div class="onboarding-overlay hidden" id="onboardingOverlay">
     <div class="onboarding-card">
       <h2 style="font-size:20px;margin-bottom:4px;">Complete Your IKAZE Profile</h2>
-      <p class="mut" style="margin-bottom:16px;">Set up your community identity. Visibility badges show what other members can see.</p>
+      <p class="mut" style="margin-bottom:16px;">Set up your community identity.</p>
 
       <div class="ob-section-title"><span>Public Member Profile</span><span class="vis-badge vis-public">Public to members</span></div>
       <div class="row" style="margin-bottom:14px;gap:14px;">
@@ -958,11 +758,11 @@
         <button type="button" class="nav-item active" data-section="home"><i data-lucide="home"></i><span>Home</span></button>
         <button type="button" class="nav-item" data-section="chats"><i data-lucide="message-circle"></i><span>Chats</span></button>
         <button type="button" class="nav-item" data-section="contacts"><i data-lucide="users"></i><span>Contacts</span></button>
-        <button type="button" class="nav-item" data-section="discover"><i data-lucide="compass"></i><span>Discover</span></button>
-        <button type="button" class="nav-item" data-section="comms"><i data-lucide="globe"></i><span>Comms</span></button>
-        <button type="button" class="nav-item" data-section="groups"><i data-lucide="users-2"></i><span>Groups</span></button>
-        <button type="button" class="nav-item" data-section="meet"><i data-lucide="video"></i><span>Meet</span></button>
-        <button type="button" class="nav-item" data-section="projects"><i data-lucide="folder-kanban"></i><span>Projects</span></button>
+        <button type="button" class="nav-item" data-section="discover" data-page="discover.html"><i data-lucide="compass"></i><span>Discover</span></button>
+        <button type="button" class="nav-item" data-section="comms" data-page="community.html"><i data-lucide="globe"></i><span>Comms</span></button>
+        <button type="button" class="nav-item" data-section="groups" data-page="my-groups.html"><i data-lucide="users-2"></i><span>Groups</span></button>
+        <button type="button" class="nav-item" data-section="meet" data-page="meetings.html"><i data-lucide="video"></i><span>Meet</span></button>
+        <button type="button" class="nav-item" data-section="projects" data-page="projects.html"><i data-lucide="folder-kanban"></i><span>Projects</span></button>
         <button type="button" class="nav-item" data-section="settings"><i data-lucide="settings"></i><span>Settings</span></button>
       </nav>
 
@@ -975,15 +775,15 @@
             <div class="welcome-banner">
               <div>
                 <h2>Welcome back, <span id="welcomeName">Member</span> 👋</h2>
-                <p>Everything in IKAZE CONNECT — right here in one live workspace.</p>
+                <p>Connect, collaborate, and open every workspace right here.</p>
               </div>
               <div class="row">
                 <button type="button" class="btn s p" data-go="contacts">+ New Chat</button>
-                <button type="button" class="btn s" data-go="discover">Discover</button>
-                <button type="button" class="btn s" data-go="comms">Comms</button>
-                <button type="button" class="btn s" data-go="groups">Groups</button>
-                <button type="button" class="btn s" data-go="meet">Meet</button>
-                <button type="button" class="btn s" data-go="projects">Projects</button>
+                <button type="button" class="btn s" data-open-page="discover.html" data-nav="discover">Discover</button>
+                <button type="button" class="btn s" data-open-page="community.html" data-nav="comms">Comms</button>
+                <button type="button" class="btn s" data-open-page="my-groups.html" data-nav="groups">Groups</button>
+                <button type="button" class="btn s" data-open-page="meetings.html" data-nav="meet">Meet</button>
+                <button type="button" class="btn s" data-open-page="projects.html" data-nav="projects">Projects</button>
               </div>
             </div>
 
@@ -993,19 +793,19 @@
                 <div id="recentConversations"></div>
               </div>
               <div class="dash-card">
-                <h3><span class="h-left"><i data-lucide="calendar"></i> Upcoming Meetings</span><span class="link" data-go="meet">All meetings →</span></h3>
+                <h3><span class="h-left"><i data-lucide="calendar"></i> Upcoming Meetings</span><span class="link" data-open-page="meetings.html" data-nav="meet">Open Meet →</span></h3>
                 <div id="upcomingMeetings"></div>
               </div>
             </div>
 
             <div class="dashboard-grid">
               <div class="dash-card">
-                <h3><span class="h-left"><i data-lucide="globe"></i> Communities</span><span class="link" data-go="comms">Explore Comms →</span></h3>
+                <h3><span class="h-left"><i data-lucide="globe"></i> Communities</span><span class="link" data-open-page="community.html" data-nav="comms">Open Comms →</span></h3>
                 <div id="homeCommunities"></div>
               </div>
               <div class="dash-card">
-                <h3><span class="h-left"><i data-lucide="folder-kanban"></i> Recent Projects</span><span class="link" data-go="projects">All projects →</span></h3>
-                <div id="homeProjects"></div>
+                <h3><span class="h-left"><i data-lucide="users-2"></i> Active Groups</span><span class="link" data-open-page="my-groups.html" data-nav="groups">Open Groups →</span></h3>
+                <div id="homeGroups"></div>
               </div>
             </div>
           </div>
@@ -1015,10 +815,10 @@
         <div class="view" id="view-chats">
           <div class="page">
             <div class="surface-hero">
-              <div><h1>Direct Chats</h1><p>Tap any member to message privately, or switch to <span class="link" data-go="groups">Groups</span> for team chats.</p></div>
+              <div><h1>Direct Chats</h1><p>Tap any member to message privately, or open <span class="link" data-open-page="my-groups.html" data-nav="groups">Groups</span>.</p></div>
               <input class="search-bar" id="chatsFilter" placeholder="Filter members…" style="max-width:260px;margin:0;">
             </div>
-            <div class="card-surface no-lift"><div class="card-pad" id="chatsList"></div></div>
+            <div class="card-surface"><div class="card-pad" id="chatsList"></div></div>
           </div>
         </div>
 
@@ -1051,50 +851,15 @@
           </div>
         </div>
 
-        <!-- 5. DISCOVER (In-app view connected to discover.html logic) -->
-        <div class="view" id="view-discover">
-          <div class="page" id="discoverPage"></div>
-        </div>
-
-        <!-- 6. COMMS / COMMUNITIES (Screenshot #2 surface connected to community.html logic) -->
-        <div class="view" id="view-comms">
-          <div class="page" id="commsPage"></div>
-        </div>
-
-        <!-- 7. GROUPS (In-app view connected to my-groups.html logic) -->
-        <div class="view" id="view-groups">
-          <div class="page" id="groupsPage"></div>
-          <div class="split-chat hidden" id="groupChatPane">
-            <div class="chat-main">
-              <div class="msg-header">
-                <button type="button" class="icon-btn" id="grpBackBtn"><i data-lucide="arrow-left"></i></button>
-                <div style="flex:1;min-width:0;">
-                  <div style="font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="grpTitle">Group</div>
-                  <div class="mut" id="grpSub"></div>
-                </div>
-                <button type="button" class="btn s" id="grpSideToggle">Members</button>
-              </div>
-              <div class="msg-list" id="grpMsgList"></div>
-              <form class="msg-composer" id="grpForm">
-                <textarea id="grpInput" rows="1" placeholder="Message the group…"></textarea>
-                <button type="submit" class="send-round"><i data-lucide="send" style="width:17px;height:17px;"></i></button>
-              </form>
-            </div>
-            <aside class="chat-side hidden" id="grpSide"></aside>
+        <!-- 5. EMBEDDED EXTERNAL PAGES (discover.html, community.html, my-groups.html, meetings.html, projects.html, hidden admin.html) -->
+        <div class="view" id="view-embed">
+          <div class="embed-wrap">
+            <div class="embed-loader hidden" id="embedLoader"><div class="spin"></div></div>
+            <iframe class="embed-frame" id="pageFrame" title="IKAZE CONNECT Workspace" allowtransparency="true"></iframe>
           </div>
         </div>
 
-        <!-- 8. MEET (In-app view connected to meetings.html logic) -->
-        <div class="view" id="view-meet">
-          <div class="page" id="meetPage"></div>
-        </div>
-
-        <!-- 9. PROJECTS (In-app view connected to projects.html logic) -->
-        <div class="view" id="view-projects">
-          <div class="page" id="projectsPage"></div>
-        </div>
-
-        <!-- 10. SETTINGS -->
+        <!-- 6. SETTINGS -->
         <div class="view" id="view-settings">
           <div class="page">
             <div class="surface-hero">
@@ -1137,18 +902,13 @@
                 <p class="mut" style="margin-top:6px;">Database: <strong style="color:#4ade80;">Firebase Live</strong></p>
                 <div class="row" style="margin-top:16px;">
                   <a href="index.html" class="btn s">Public Home (index.html)</a>
-                  <button type="button" class="btn s" data-go="comms">Communities</button>
-                  <button type="button" class="btn s" data-go="groups">My Groups</button>
+                  <button type="button" class="btn s" data-open-page="community.html" data-nav="comms">Communities</button>
+                  <button type="button" class="btn s" data-open-page="my-groups.html" data-nav="groups">My Groups</button>
                 </div>
                 <button type="button" class="btn-secondary" id="signOutBtn" style="margin-top:18px;">Sign Out</button>
               </div>
             </div>
           </div>
-        </div>
-
-        <!-- 11. HIDDEN SUPER ADMIN (Opened ONLY by double-clicking empty space) -->
-        <div class="view" id="view-admin">
-          <div class="page" id="adminPage"></div>
         </div>
 
       </div>
@@ -1162,7 +922,7 @@
   <!-- SEARCH OVERLAY -->
   <div class="search-overlay" id="searchOverlay">
     <div class="search-box">
-      <input type="text" id="searchInput" placeholder="Search members, communities, groups, meetings, messages…">
+      <input type="text" id="searchInput" placeholder="Search members, communities, groups…">
       <div id="searchResults" style="margin-top:14px;"></div>
     </div>
   </div>
@@ -1183,12 +943,11 @@
     <button type="button" data-action="delete" class="danger" id="ctxDeleteBtn">Delete</button>
   </div>
 
-  <div id="modalRoot"></div>
   <div class="toast-wrap" id="toastWrap"></div>
 
   <script type="module">
     /* ========================================================================
-       IKAZE TECH CONNECT — Unified Firebase App
+       IKAZE TECH CONNECT — Unified Shell Hosting Live External HTMLs
        ======================================================================== */
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSyC8Jufh5-E714z6pEhAVfXU-IVKYJBAljE",
@@ -1202,23 +961,9 @@
 
     const ADMIN_EMAILS = ['ikazedigital@gmail.com', 'admin@ikazeconnect.com', 'imenahub@gmail.com'];
 
-    const COMM_CATS = [
-      'Artificial Intelligence', 'Robotics & Automation', 'Web Development', 'Software Engineering',
-      'ICT & Digital Education', 'Cybersecurity', 'Data Science', 'Graphic Design & Digital Creativity',
-      'Electronics & Engineering', 'Entrepreneurship & Innovation'
-    ];
-    const COMM_ICO = ['🤖','⚙️','🌐','💻','🎓','🛡️','📊','🎨','🔌','🚀'];
-    const COMM_GRAD = [
-      '#0a6cff,#7c3aed','#0891b2,#0a6cff','#2563eb,#0ea5e9','#4f46e5,#0a6cff','#059669,#0a6cff',
-      '#b91c1c,#4f46e5','#7c3aed,#db2777','#db2777,#f59e0b','#d97706,#0a6cff','#0a6cff,#22c55e'
-    ];
-    const GRP_CATS = ['Technology','Design & Creative','Business & Startups','Community & Events','Education & Study'];
-
     const $ = id => document.getElementById(id);
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const initial = n => (n || '?').trim().charAt(0).toUpperCase() || '?';
-    const toMs = t => !t ? 0 : (typeof t.toMillis === 'function' ? t.toMillis() : (t.seconds ? t.seconds * 1000 : +new Date(t) || 0));
-    const safeUrl = u => /^https?:\/\//.test(u || '') ? u : '';
     const safePhoto = p => /^(data:image\/(png|jpe?g|webp|gif);base64,|https:\/\/)/.test(p || '') ? p : '';
 
     const LS = {
@@ -1231,15 +976,6 @@
     const PALETTE = ['#4a7aff','#b07aff','#00ccff','#ff6b9d','#ffb432','#3ddc97','#ff7a45','#7a8cff'];
     const colorFor = s => { let h = 0; for (const c of String(s || 'x')) h = (h * 31 + c.charCodeAt(0)) >>> 0; return PALETTE[h % PALETTE.length]; };
     const chatIdFor = (a, b) => [a, b].sort().join('__');
-
-    const ago = t => {
-      const ms = toMs(t); if (!ms) return 'just now';
-      const m = (Date.now() - ms) / 60000;
-      if (m < 1) return 'just now';
-      if (m < 60) return Math.floor(m) + 'm ago';
-      if (m < 1440) return Math.floor(m / 60) + 'h ago';
-      return new Date(ms).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
-    };
     const fmtClock = ts => new Date(ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
     const fmtMeet = ts => new Date(ts).toLocaleString([], { weekday: 'short', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
 
@@ -1252,9 +988,7 @@
       setTimeout(() => t.remove(), ms);
     }
 
-    function refreshIcons() {
-      try { if (window.lucide) window.lucide.createIcons(); } catch {}
-    }
+    function refreshIcons() { try { if (window.lucide) window.lucide.createIcons(); } catch {} }
 
     function normalizeUsername(raw, fallbackName) {
       let c = (raw || '').trim().replace(/^@+/, '').replace(/[^a-zA-Z0-9._-]/g, '').toLowerCase();
@@ -1287,18 +1021,6 @@
       }
     }
 
-    function modal(html) {
-      const root = $('modalRoot');
-      root.innerHTML = `<div class="ov-modal" id="activeModal"><div class="md-box" role="dialog" aria-modal="true">${html}</div></div>`;
-      const ov = $('activeModal');
-      ov.onclick = e => { if (e.target === ov) closeModal(); };
-      return ov;
-    }
-    function closeModal() { $('modalRoot').innerHTML = ''; }
-
-    /* ========================================================================
-       APP STATE
-       ======================================================================== */
     const state = {
       section: 'home',
       user: null,
@@ -1306,69 +1028,118 @@
       users: {},
       messages: [],
       communities: [],
-      myComms: {},
       groups: [],
       meetings: [],
-      commProjects: [],
-      notifications: LS.get('ikz_notifications', []),
-      knownMsgIds: new Set(),
-
-      // Sub-states for internal views
       chatWith: null,
       editingId: null,
-      discover: { q: '', kind: 'all', cat: '', sort: 'newest' },
-      comms: { q: '', flt: 'all', cat: '', curId: null, tab: 'overview', myOnly: false, posts: [], lim: 15 },
-      groupsUI: { q: '', activeId: null, msgs: [], showSide: false },
-      meet: { q: '', tab: 'upcoming', comm: '' },
-      projects: { q: '', tab: 'all', cat: '', sort: 'newest' },
-      admin: { tab: 'dash', msgs: [], feedbacks: [] }
+      notifications: LS.get('ikz_notifications', []),
+      knownMsgIds: new Set()
     };
 
     let fb = null;
     let unsubs = [];
-    let unsubGrpMsgs = null;
-    let initialDeepLink = parseInitialSection();
 
-    function parseInitialSection() {
-      const p = new URLSearchParams(location.search);
-      const redir = (p.get('redirect') || '').toLowerCase();
-      const map = {
-        'discover.html': 'discover',
-        'community.html': 'comms',
-        'my-groups.html': 'groups',
-        'meetings.html': 'meet',
-        'projects.html': 'projects'
-      };
-      for (const [k, v] of Object.entries(map)) {
-        if (redir.includes(k)) return v;
-      }
-      const viewParam = p.get('view') || p.get('section') || location.hash.replace(/^#\/?/, '').split('/')[0];
-      if (['home','chats','contacts','discover','comms','groups','meet','projects','settings'].includes(viewParam)) {
-        return viewParam;
-      }
+    /* ========================================================================
+       EMBEDDED PAGE ROUTER (OPENS OTHER HTMLS INSIDE sign-in.html)
+       ======================================================================== */
+    function withEmbedParam(rawUrl) {
+      const [baseAndQuery, hash] = rawUrl.split('#');
+      const [path, query] = baseAndQuery.split('?');
+      const params = new URLSearchParams(query || '');
+      params.set('embed', '1');
+      return `${path}?${params.toString()}${hash ? '#' + hash : ''}`;
+    }
+
+    function navKeyForUrl(url) {
+      const lower = (url || '').toLowerCase();
+      if (lower.includes('discover.html')) return 'discover';
+      if (lower.includes('community.html')) return 'comms';
+      if (lower.includes('my-groups.html')) return 'groups';
+      if (lower.includes('meetings.html')) return 'meet';
+      if (lower.includes('projects.html')) return 'projects';
+      if (lower.includes('admin.html')) return 'admin';
       return 'home';
     }
 
+    function openEmbeddedPage(rawUrl, navKey) {
+      const key = navKey || navKeyForUrl(rawUrl);
+      const targetUrl = withEmbedParam(rawUrl);
+      state.section = key;
+
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      $('view-embed').classList.add('active');
+
+      document.querySelectorAll('.sidebar .nav-item').forEach(b => {
+        b.classList.toggle('active', b.dataset.section === key);
+      });
+
+      const frame = $('pageFrame');
+      const loader = $('embedLoader');
+      loader.classList.remove('hidden');
+      frame.onload = () => loader.classList.add('hidden');
+      frame.src = targetUrl;
+    }
+
+    function showNativeSection(name) {
+      state.section = name;
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      const target = $('view-' + name);
+      if (target) target.classList.add('active');
+
+      const navKey = name === 'chat' ? 'chats' : name;
+      document.querySelectorAll('.sidebar .nav-item').forEach(b => {
+        b.classList.toggle('active', b.dataset.section === navKey);
+      });
+
+      if (name === 'home') renderHome();
+      else if (name === 'chats') renderChatsList();
+      else if (name === 'contacts') renderContacts();
+      else if (name === 'chat') renderChatMessages();
+      else if (name === 'settings') fillSettings();
+      refreshIcons();
+    }
+
+    function parseInitialLaunch() {
+      const p = new URLSearchParams(location.search);
+      const redir = p.get('redirect') || '';
+      if (redir && !redir.startsWith('http') && !redir.startsWith('//') && !redir.includes('sign-in.html')) {
+        if (redir.includes('index.html')) return { type: 'top', url: redir };
+        return { type: 'embed', url: redir, nav: navKeyForUrl(redir) };
+      }
+      const chatUid = p.get('chat');
+      if (chatUid) return { type: 'chat', uid: chatUid };
+      const sec = p.get('section') || p.get('view') || location.hash.replace(/^#\/?/, '');
+      const pageMap = {
+        discover: 'discover.html',
+        comms: 'community.html',
+        groups: 'my-groups.html',
+        meet: 'meetings.html',
+        projects: 'projects.html'
+      };
+      if (pageMap[sec]) return { type: 'embed', url: pageMap[sec], nav: sec };
+      if (['home','chats','contacts','settings'].includes(sec)) return { type: 'native', section: sec };
+      return { type: 'native', section: 'home' };
+    }
+
+    let initialLaunch = parseInitialLaunch();
+
     /* ========================================================================
-       FIREBASE BOOT
+       FIREBASE INIT & LIVE LISTENERS
        ======================================================================== */
     async function initFirebase() {
       try {
         const B = 'https://www.gstatic.com/firebasejs/10.12.2/';
-        const [appMod, authMod, fsMod, stgMod] = await Promise.all([
+        const [appMod, authMod, fsMod] = await Promise.all([
           import(B + 'firebase-app.js'),
           import(B + 'firebase-auth.js'),
-          import(B + 'firebase-firestore.js'),
-          import(B + 'firebase-storage.js')
+          import(B + 'firebase-firestore.js')
         ]);
         const app = appMod.initializeApp(FIREBASE_CONFIG);
         const auth = authMod.getAuth(app);
         let db;
         try { db = fsMod.initializeFirestore(app, { experimentalAutoDetectLongPolling: true }); }
         catch { db = fsMod.getFirestore(app); }
-        const stg = stgMod.getStorage(app);
-
-        fb = { app, auth, db, stg, authMod, fsMod, stgMod };
+        fb = { app, auth, db, authMod, fsMod };
         await authMod.setPersistence(auth, authMod.browserLocalPersistence).catch(() => {});
         return true;
       } catch (e) {
@@ -1380,10 +1151,8 @@
     async function checkAdmin(u) {
       if (!u) return false;
       if (ADMIN_EMAILS.includes((u.email || '').toLowerCase())) return true;
-      try {
-        const s = await fb.fsMod.getDoc(fb.fsMod.doc(fb.db, 'admins', u.uid));
-        return s.exists();
-      } catch { return false; }
+      try { return (await fb.fsMod.getDoc(fb.fsMod.doc(fb.db, 'admins', u.uid))).exists(); }
+      catch { return false; }
     }
 
     async function ensureProfile(u) {
@@ -1412,170 +1181,52 @@
     function stopListeners() {
       unsubs.forEach(u => { try { u(); } catch {} });
       unsubs = [];
-      if (unsubGrpMsgs) { try { unsubGrpMsgs(); } catch {} unsubGrpMsgs = null; }
     }
 
     function bindLiveData() {
       stopListeners();
-      const { collection, onSnapshot, query, where, limit, doc } = fb.fsMod;
+      const { collection, onSnapshot, query, where, limit } = fb.fsMod;
 
-      // Users
       unsubs.push(onSnapshot(collection(fb.db, 'users'), s => {
         const m = {};
         s.docs.forEach(d => { m[d.id] = { uid: d.id, ...d.data() }; });
         state.users = m;
         if (m[state.user.uid]) state.user = { ...state.user, ...m[state.user.uid] };
-        refreshCurrentSection();
+        if (initialLaunch?.type === 'chat' && m[initialLaunch.uid]) {
+          const uid = initialLaunch.uid;
+          initialLaunch = null;
+          openDmChat(uid);
+        } else if (['home','chats','contacts','chat'].includes(state.section)) {
+          showNativeSection(state.section);
+        }
       }, () => {}));
 
-      // Direct messages
       unsubs.push(onSnapshot(query(collection(fb.db, 'messages'), where('members', 'array-contains', state.user.uid)), s => {
         const l = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
         detectIncoming(l);
         state.messages = l;
-        refreshCurrentSection();
+        updateNotifBadge();
+        if (['home','chats','chat'].includes(state.section)) showNativeSection(state.section);
       }, () => {}));
 
-      // Communities
-      unsubs.push(onSnapshot(query(collection(fb.db, 'communities'), limit(100)), async s => {
+      unsubs.push(onSnapshot(query(collection(fb.db, 'communities'), limit(30)), s => {
         state.communities = s.docs.map(d => ({ id: d.id, ...d.data() })).filter(c => c.status !== 'archived');
-        await fetchCommProjects();
-        refreshCurrentSection();
+        if (state.section === 'home') renderHome();
       }, () => {}));
 
-      // My Community Memberships & Invites
-      unsubs.push(onSnapshot(collection(fb.db, 'users', state.user.uid, 'communityMemberships'), async s => {
-        const m = {};
-        s.forEach(d => { m[d.id] = d.data(); });
-        state.myComms = m;
-        await fetchCommProjects();
-        refreshCurrentSection();
-      }, () => {}));
-
-      // Groups
-      unsubs.push(onSnapshot(query(collection(fb.db, 'groups'), limit(100)), s => {
+      unsubs.push(onSnapshot(query(collection(fb.db, 'groups'), limit(30)), s => {
         state.groups = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-        refreshCurrentSection();
+        if (state.section === 'home') renderHome();
       }, () => {}));
 
-      // Meetings
-      unsubs.push(onSnapshot(query(collection(fb.db, 'meetings'), limit(100)), s => {
+      unsubs.push(onSnapshot(query(collection(fb.db, 'meetings'), limit(30)), s => {
         state.meetings = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (a.startsAt || 0) - (b.startsAt || 0));
-        refreshCurrentSection();
+        if (state.section === 'home') renderHome();
       }, () => {}));
     }
 
-    async function fetchCommProjects() {
-      if (!state.user || !state.communities.length) return;
-      const accessible = state.communities.filter(c =>
-        c.visibility === 'public' || state.myComms[c.id]?.status === 'member'
-      );
-      const lists = await Promise.all(accessible.map(async c => {
-        try {
-          const snap = await fb.fsMod.getDocs(fb.fsMod.query(
-            fb.fsMod.collection(fb.db, 'communities', c.id, 'items'),
-            fb.fsMod.where('kind', '==', 'project'),
-            fb.fsMod.limit(30)
-          ));
-          return snap.docs.map(d => ({
-            id: `${c.id}__${d.id}`, rawId: d.id, communityId: c.id,
-            communityName: c.name, category: c.category || 'Robotics & Automation', ...d.data()
-          }));
-        } catch { return []; }
-      }));
-      state.commProjects = lists.flat();
-    }
-
     /* ========================================================================
-       NAVIGATION & VIEW SWITCHING
-       ======================================================================== */
-    function showSection(name) {
-      state.section = name;
-      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-      const target = $('view-' + name);
-      if (target) target.classList.add('active');
-
-      const navKey = name === 'chat' ? 'chats' : name;
-      document.querySelectorAll('.sidebar .nav-item').forEach(b => {
-        b.classList.toggle('active', b.dataset.section === navKey);
-      });
-
-      if (name !== 'admin' && ['home','chats','contacts','discover','comms','groups','meet','projects','settings'].includes(name)) {
-        try { history.replaceState(null, '', '#' + name); } catch {}
-      }
-
-      renderSection(name);
-      refreshIcons();
-    }
-
-    function refreshCurrentSection() {
-      if (!state.user) return;
-      renderSection(state.section);
-      updateNotifBadge();
-      refreshIcons();
-    }
-
-    function renderSection(name) {
-      if (name === 'home') renderHome();
-      else if (name === 'chats') renderChatsList();
-      else if (name === 'contacts') renderContacts();
-      else if (name === 'chat') renderChatMessages();
-      else if (name === 'discover') renderDiscover();
-      else if (name === 'comms') renderComms();
-      else if (name === 'groups') renderGroups();
-      else if (name === 'meet') renderMeet();
-      else if (name === 'projects') renderProjects();
-      else if (name === 'settings') fillSettings();
-      else if (name === 'admin') renderAdmin();
-    }
-
-    /* ========================================================================
-       1. HOME
-       ======================================================================== */
-    function renderHome() {
-      const latest = {};
-      state.messages.forEach(m => { if (!latest[m.chatId] || m.createdAt > latest[m.chatId].createdAt) latest[m.chatId] = m; });
-      const recent = Object.values(latest).sort((a, b) => b.createdAt - a.createdAt).slice(0, 4);
-
-      const rc = $('recentConversations');
-      rc.innerHTML = recent.length ? '' : '<div class="empty-box" style="padding:18px;">No chats yet. Tap <span class="link" data-go="contacts">Contacts</span> or <span class="link" data-go="groups">Groups</span>.</div>';
-      recent.forEach(m => {
-        const oid = (m.members || []).find(id => id !== state.user.uid);
-        const u = state.users[oid];
-        if (u) rc.appendChild(makeConvRow(u, m));
-      });
-
-      const now = Date.now();
-      const up = state.meetings.filter(m => m.status !== 'cancelled' && (m.startsAt + (m.duration || 60) * 60000) >= now).slice(0, 4);
-      $('upcomingMeetings').innerHTML = up.length ? up.map(m => `
-        <div class="conversation-item" data-go="meet">
-          <div class="conv-avatar" style="background:rgba(10,108,255,0.2);color:#93c5fd;">📅</div>
-          <div class="conv-info"><div class="name">${esc(m.title)}</div><div class="msg">${esc(fmtMeet(m.startsAt))} · by ${esc(m.hostName)}</div></div>
-          <div class="conv-time">${(m.attendees || []).length}/${m.capacity || 100}</div>
-        </div>
-      `).join('') : '<div class="empty-box" style="padding:18px;">No upcoming meetings. <span class="link" data-go="meet">Schedule one →</span></div>';
-
-      const topComms = state.communities.slice(0, 4);
-      $('homeCommunities').innerHTML = topComms.length ? topComms.map(c => `
-        <div class="conversation-item" data-open-comm="${esc(c.id)}">
-          <div class="conv-avatar" style="background:rgba(34,197,94,0.16);color:#86efac;">${COMM_ICO[Math.max(0, COMM_CATS.indexOf(c.category))]}</div>
-          <div class="conv-info"><div class="name">${esc(c.name)}</div><div class="msg">${esc(c.category)} · ${c.visibility}</div></div>
-          <div class="conv-time">${c.memberCount || 0} members</div>
-        </div>
-      `).join('') : '<div class="empty-box" style="padding:18px;">No communities yet. <span class="link" data-go="comms">Create one →</span></div>';
-
-      const topProjs = state.commProjects.slice().sort((a, b) => toMs(b.createdAt) - toMs(a.createdAt)).slice(0, 4);
-      $('homeProjects').innerHTML = topProjs.length ? topProjs.map(p => `
-        <div class="conversation-item" data-go="projects">
-          <div class="conv-avatar" style="background:rgba(6,182,212,0.18);color:#67e8f9;">📁</div>
-          <div class="conv-info"><div class="name">${esc(p.title)}</div><div class="msg">${esc(p.communityName || p.category)} · by ${esc(p.byName)}</div></div>
-          <div class="conv-time">${ago(p.createdAt)}</div>
-        </div>
-      `).join('') : '<div class="empty-box" style="padding:18px;">No projects yet. <span class="link" data-go="projects">Launch one →</span></div>';
-    }
-
-    /* ========================================================================
-       2 & 3 & 4. CHATS, CONTACTS, DM CHAT
+       HOME, CHATS, CONTACTS, DM CHAT
        ======================================================================== */
     function otherMembers() {
       return Object.values(state.users).filter(u => u.uid !== state.user.uid).sort((a, b) => (a.name || '').localeCompare(b.name || ''));
@@ -1596,6 +1247,48 @@
       row.append(av, info, right);
       row.onclick = () => openDmChat(u.uid);
       return row;
+    }
+
+    function renderHome() {
+      const latest = {};
+      state.messages.forEach(m => { if (!latest[m.chatId] || m.createdAt > latest[m.chatId].createdAt) latest[m.chatId] = m; });
+      const recent = Object.values(latest).sort((a, b) => b.createdAt - a.createdAt).slice(0, 4);
+
+      const rc = $('recentConversations');
+      rc.innerHTML = recent.length ? '' : '<div class="empty-box" style="padding:16px;">No chats yet. Tap <span class="link" data-go="contacts">Contacts</span>.</div>';
+      recent.forEach(m => {
+        const oid = (m.members || []).find(id => id !== state.user.uid);
+        const u = state.users[oid];
+        if (u) rc.appendChild(makeConvRow(u, m));
+      });
+
+      const now = Date.now();
+      const up = state.meetings.filter(m => m.status !== 'cancelled' && (m.startsAt + (m.duration || 60) * 60000) >= now).slice(0, 4);
+      $('upcomingMeetings').innerHTML = up.length ? up.map(m => `
+        <div class="conversation-item" data-open-page="meetings.html" data-nav="meet">
+          <div class="conv-avatar" style="background:rgba(10,108,255,0.2);color:#93c5fd;">📅</div>
+          <div class="conv-info"><div class="name">${esc(m.title)}</div><div class="msg">${esc(fmtMeet(m.startsAt))} · by ${esc(m.hostName)}</div></div>
+          <div class="conv-time">${(m.attendees || []).length}/${m.capacity || 100}</div>
+        </div>
+      `).join('') : '<div class="empty-box" style="padding:16px;">No upcoming meetings. <span class="link" data-open-page="meetings.html" data-nav="meet">Schedule one →</span></div>';
+
+      const topComms = state.communities.slice(0, 4);
+      $('homeCommunities').innerHTML = topComms.length ? topComms.map(c => `
+        <div class="conversation-item" data-open-page="community.html#/c/${encodeURIComponent(c.id)}" data-nav="comms">
+          <div class="conv-avatar" style="background:rgba(34,197,94,0.16);color:#86efac;">🌐</div>
+          <div class="conv-info"><div class="name">${esc(c.name)}</div><div class="msg">${esc(c.category || 'Community')}</div></div>
+          <div class="conv-time">${c.memberCount || 0} members</div>
+        </div>
+      `).join('') : '<div class="empty-box" style="padding:16px;">No communities yet. <span class="link" data-open-page="community.html" data-nav="comms">Explore Comms →</span></div>';
+
+      const topGrps = state.groups.slice(0, 4);
+      $('homeGroups').innerHTML = topGrps.length ? topGrps.map(g => `
+        <div class="conversation-item" data-open-page="my-groups.html?group=${encodeURIComponent(g.id)}" data-nav="groups">
+          <div class="conv-avatar" style="background:rgba(139,92,246,0.2);color:#c4b5fd;">🧩</div>
+          <div class="conv-info"><div class="name">${esc(g.name)}</div><div class="msg">${esc(g.category || 'Group')}</div></div>
+          <div class="conv-time">${(g.members || []).length} members</div>
+        </div>
+      `).join('') : '<div class="empty-box" style="padding:16px;">No groups yet. <span class="link" data-open-page="my-groups.html" data-nav="groups">Open Groups →</span></div>';
     }
 
     function renderChatsList() {
@@ -1629,7 +1322,7 @@
         info.innerHTML = `<div class="m-name">${esc(u.name)} ${u.online ? '<span class="online-dot"></span>' : '<span class="offline-dot"></span>'}</div>` +
           (u.username ? `<div class="m-handle">${esc(u.username)}</div>` : '') +
           `<div class="m-role">${esc(u.profession || 'Member')}${u.country ? ' · ' + esc(u.country) : ''}</div>` +
-          (u.domain ? `<span class="tag st" style="margin-top:5px;">${esc(u.domain)}</span>` : '') +
+          (u.domain ? `<span class="tag">${esc(u.domain)}</span>` : '') +
           (u.notes ? `<div class="m-notes">${esc(u.notes)}</div>` : '');
         card.append(av, info);
         card.onclick = () => openDmChat(u.uid);
@@ -1646,7 +1339,7 @@
       $('msgContactName').textContent = u.name || 'Member';
       $('msgContactStatus').textContent = [u.online ? 'Online' : 'Offline', u.profession, u.country].filter(Boolean).join(' · ');
       $('msgInput').value = '';
-      showSection('chat');
+      showNativeSection('chat');
       setTimeout(() => $('msgInput').focus(), 80);
     }
 
@@ -1685,764 +1378,6 @@
         members: [state.user.uid, state.chatWith.uid],
         senderId: state.user.uid, senderName: state.user.name,
         text, createdAt: Date.now(), edited: false
-      });
-    }
-
-    /* ========================================================================
-       5. DISCOVER (Live Firebase Items)
-       ======================================================================== */
-    function renderDiscover() {
-      const page = $('discoverPage');
-      const d = state.discover;
-      const items = [
-        ...state.communities.map(c => ({
-          id: c.id, kind: 'community', name: c.name, desc: c.description || '',
-          cat: c.category || 'Technology', count: c.memberCount || 0, owner: c.ownerName || 'Member',
-          createdAt: toMs(c.createdAt) || Date.now(), vis: c.visibility || 'public', approval: c.approval || 'auto'
-        })),
-        ...state.groups.map(g => ({
-          id: g.id, kind: 'group', name: g.name, desc: g.description || '',
-          cat: g.category || 'Technology', count: (g.members || []).length, owner: g.creatorName || 'Member',
-          createdAt: toMs(g.createdAt) || Date.now(), vis: 'public'
-        })),
-        ...state.commProjects.map(p => ({
-          id: p.id, kind: 'project', name: p.title || 'Project', desc: p.description || '',
-          cat: p.category || 'Robotics & Automation', count: 1, owner: p.byName || 'Member',
-          createdAt: toMs(p.createdAt) || Date.now(), vis: 'public', communityId: p.communityId, communityName: p.communityName
-        })),
-        ...state.meetings.filter(m => m.status !== 'cancelled').map(m => ({
-          id: m.id, kind: 'meeting', name: m.title, desc: m.description || fmtMeet(m.startsAt),
-          cat: 'Meetings', count: (m.attendees || []).length, owner: m.hostName || 'Host',
-          createdAt: toMs(m.createdAt) || m.startsAt || Date.now(), vis: m.type === 'online' ? 'public' : 'private'
-        }))
-      ];
-
-      const q = d.q.trim().toLowerCase();
-      let list = items.filter(x =>
-        (d.kind === 'all' || x.kind === d.kind) &&
-        (!d.cat || x.cat === d.cat) &&
-        (!q || `${x.name} ${x.desc} ${x.cat} ${x.owner}`.toLowerCase().includes(q))
-      );
-      if (d.sort === 'popular') list.sort((a, b) => b.count - a.count);
-      else if (d.sort === 'az') list.sort((a, b) => a.name.localeCompare(b.name));
-      else list.sort((a, b) => b.createdAt - a.createdAt);
-
-      const focused = document.activeElement?.id === 'discSearch';
-      const pos = focused ? document.activeElement.selectionStart : 0;
-
-      page.innerHTML = `
-        <div class="surface-hero">
-          <div><h1>Discover Everything.</h1><p>Real-time Communities, Groups, Projects, and Meetings from Firebase.</p></div>
-          <div class="row">
-            <button type="button" class="btn" data-go="comms">Communities</button>
-            <button type="button" class="btn p" data-go="projects">Projects</button>
-          </div>
-        </div>
-        <input id="discSearch" class="search-bar" type="search" placeholder="Search communities, groups, projects, meetings…" value="${esc(d.q)}">
-        <div class="chips">
-          ${[['all','All'],['community','Communities'],['group','Groups'],['project','Projects'],['meeting','Meetings']].map(([k, l]) =>
-            `<button type="button" class="chip ${d.kind === k ? 'on' : ''}" data-disc-kind="${k}">${l}</button>`
-          ).join('')}
-        </div>
-        <div class="chips">
-          <button type="button" class="chip ${!d.cat ? 'on' : ''}" data-disc-cat="">All categories</button>
-          ${COMM_CATS.map((c, i) => `<button type="button" class="chip ${d.cat === c ? 'on' : ''}" data-disc-cat="${esc(c)}">${COMM_ICO[i]} ${esc(c)}</button>`).join('')}
-        </div>
-        <div class="sec-title"><span>📌 ${list.length} Live Result${list.length === 1 ? '' : 's'}</span></div>
-        ${list.length ? `<div class="cards-grid">${list.map(x => `
-          <article class="card-surface">
-            <div class="cov" style="background-image:linear-gradient(135deg,${COMM_GRAD[Math.abs(x.name.length) % COMM_GRAD.length]})">
-              <div class="cov-ico">${x.kind === 'group' ? '🧩' : x.kind === 'project' ? '📁' : x.kind === 'meeting' ? '📅' : COMM_ICO[Math.max(0, COMM_CATS.indexOf(x.cat))]}</div>
-            </div>
-            <div class="card-pad" style="padding-top:24px;">
-              <h3 style="margin-bottom:6px;">${esc(x.name)}</h3>
-              <div><span class="tag st">${x.kind.toUpperCase()}</span><span class="tag">${esc(x.cat)}</span></div>
-              <p class="desc-clamp">${esc(x.desc)}</p>
-              <div class="mut" style="margin-top:auto;margin-bottom:10px;">👥 ${x.count} · by ${esc(x.owner)}</div>
-              <div class="row">
-                ${x.kind === 'community' ? `<button type="button" class="btn p s" data-open-comm="${esc(x.id)}">Open Community</button>` : ''}
-                ${x.kind === 'group' ? `<button type="button" class="btn p s" data-open-grp="${esc(x.id)}">Open Group Chat</button>` : ''}
-                ${x.kind === 'project' ? `<button type="button" class="btn p s" data-open-comm="${esc(x.communityId)}" data-comm-tab="projects">Open Project</button>` : ''}
-                ${x.kind === 'meeting' ? `<button type="button" class="btn p s" data-go="meet">View Meeting</button>` : ''}
-              </div>
-            </div>
-          </article>
-        `).join('')}</div>` : '<div class="empty-box">No items match your search yet.</div>'}
-      `;
-
-      const s = $('discSearch');
-      if (focused && s) { s.focus(); try { s.setSelectionRange(pos, pos); } catch {} }
-      s?.addEventListener('input', () => { state.discover.q = s.value; renderDiscover(); });
-    }
-
-    /* ========================================================================
-       6. COMMS / COMMUNITIES (Screenshot #2 Surface + Full Community Detail)
-       ======================================================================== */
-    const commStatus = c => {
-      const m = state.myComms[c.id];
-      if (!m) return 'none';
-      if (m.status === 'member') return ['owner','moderator'].includes(m.role) ? 'admin' : 'member';
-      return m.status;
-    };
-
-    function commCardHtml(c) {
-      const st = commStatus(c);
-      const idx = Math.max(0, COMM_CATS.indexOf(c.category));
-      const bg = safeUrl(c.coverUrl) ? `url(${esc(c.coverUrl)})` : `linear-gradient(135deg,${COMM_GRAD[idx]})`;
-      const action = st === 'none'
-        ? `<button type="button" class="btn p s" data-comm-join="${esc(c.id)}">${c.visibility === 'public' && c.approval === 'auto' ? 'Join' : 'Request'}</button>`
-        : st === 'pending'
-          ? `<button type="button" class="btn s" data-comm-cancel="${esc(c.id)}">Cancel Request</button>`
-          : `<button type="button" class="btn ok s" data-open-comm="${esc(c.id)}">Open Community</button>`;
-      return `
-        <article class="card-surface">
-          <div class="cov" style="background-image:${bg}"><div class="cov-ico">${COMM_ICO[idx]}</div></div>
-          <div class="card-pad" style="padding-top:24px;">
-            <h3 style="margin-bottom:6px;cursor:pointer;" data-open-comm="${esc(c.id)}">${esc(c.name)}</h3>
-            <div><span class="tag ${c.visibility === 'public' ? 'pub' : 'prv'}">${c.visibility}</span><span class="tag">${esc(c.category)}</span>${st === 'admin' || st === 'member' ? `<span class="tag st">${st === 'admin' ? 'Admin' : 'Member'}</span>` : ''}</div>
-            <p class="desc-clamp">${esc(c.description)}</p>
-            <div class="mut" style="margin-top:auto;margin-bottom:10px;">👥 ${c.memberCount || 0} members · by ${esc(c.ownerName)}</div>
-            <div class="row">${action}<button type="button" class="btn s" data-open-comm="${esc(c.id)}">Details</button></div>
-          </div>
-        </article>`;
-    }
-
-    function renderComms() {
-      if (state.comms.curId) return renderCommDetail();
-      const page = $('commsPage');
-      const cm = state.comms;
-      const q = cm.q.trim().toLowerCase();
-      let list = state.communities.filter(c => {
-        if (cm.myOnly && !['member','admin'].includes(commStatus(c))) return false;
-        if (cm.cat && c.category !== cm.cat) return false;
-        if ((cm.flt === 'public' || cm.flt === 'private') && c.visibility !== cm.flt) return false;
-        if (cm.flt === 'mine' && !['member','admin'].includes(commStatus(c))) return false;
-        if (q && !`${c.name} ${c.description} ${c.category} ${(c.tags||[]).join(' ')}`.toLowerCase().includes(q)) return false;
-        return true;
-      });
-
-      if (cm.flt === 'newest') list.sort((a, b) => toMs(b.createdAt) - toMs(a.createdAt));
-      else list.sort((a, b) => (b.memberCount || 0) - (a.memberCount || 0));
-
-      const focused = document.activeElement?.id === 'commSearch';
-      const pos = focused ? document.activeElement.selectionStart : 0;
-
-      page.innerHTML = `
-        <div class="surface-hero">
-          <div>
-            <h1>${cm.myOnly ? 'My Communities.' : 'Find Your Community.'}</h1>
-            <p>Connect with innovators, engineers and creators who share your interests. Join a community, learn together and build what matters.</p>
-          </div>
-          <div class="row">
-            <button type="button" class="btn ${cm.myOnly ? 'p' : ''}" id="toggleMyCommsBtn">${cm.myOnly ? '← All Communities' : 'My Communities'}</button>
-            <button type="button" class="btn p" id="createCommBtn">＋ Create Community</button>
-          </div>
-        </div>
-        <input id="commSearch" class="search-bar" type="search" placeholder="Search by name, topic, skill or keyword…" value="${esc(cm.q)}">
-        <div class="chips">
-          ${[['all','All'],['popular','Popular'],['newest','Newest'],['public','Public'],['private','Private'],['mine','My communities']].map(([k, l]) =>
-            `<button type="button" class="chip ${cm.flt === k ? 'on' : ''}" data-comm-flt="${k}">${l}</button>`
-          ).join('')}
-        </div>
-        <div class="chips">
-          <button type="button" class="chip ${!cm.cat ? 'on' : ''}" data-comm-cat="">All categories</button>
-          ${COMM_CATS.map((c, i) => `<button type="button" class="chip ${cm.cat === c ? 'on' : ''}" data-comm-cat="${esc(c)}">${COMM_ICO[i]} ${esc(c)}</button>`).join('')}
-        </div>
-        <div class="sec-title">🔥 ${cm.myOnly ? 'Your Communities' : 'Popular & trending'} <span class="tag">${list.length}</span></div>
-        ${list.length ? `<div class="cards-grid">${list.map(commCardHtml).join('')}</div>` : `<div class="empty-box">No communities match your search. Try different keywords — or <span class="link" id="emptyCreateComm">create one</span>.</div>`}
-      `;
-
-      const s = $('commSearch');
-      if (focused && s) { s.focus(); try { s.setSelectionRange(pos, pos); } catch {} }
-      s?.addEventListener('input', () => { state.comms.q = s.value; renderComms(); });
-      $('toggleMyCommsBtn')?.addEventListener('click', () => { state.comms.myOnly = !state.comms.myOnly; renderComms(); });
-      $('createCommBtn')?.addEventListener('click', openCreateCommModal);
-      $('emptyCreateComm')?.addEventListener('click', openCreateCommModal);
-    }
-
-    async function renderCommDetail() {
-      const c = state.communities.find(x => x.id === state.comms.curId);
-      if (!c) { state.comms.curId = null; return renderComms(); }
-      const st = commStatus(c), mem = st === 'member' || st === 'admin', adm = st === 'admin';
-      const canSee = mem || c.visibility === 'public';
-      const idx = Math.max(0, COMM_CATS.indexOf(c.category));
-      const bg = safeUrl(c.coverUrl) ? `url(${esc(c.coverUrl)})` : `linear-gradient(135deg,${COMM_GRAD[idx]})`;
-      const tabs = ['overview','discussions','groups','members','projects','resources','events','about'];
-      if (!tabs.includes(state.comms.tab)) state.comms.tab = 'overview';
-
-      $('commsPage').innerHTML = `
-        <button type="button" class="btn s" id="commBackBtn">← Communities</button>
-        <div class="comm-hd">
-          <div class="cov" style="background-image:${bg}"><div class="cov-ico">${COMM_ICO[idx]}</div></div>
-          <div class="card-pad">
-            <div class="row" style="justify-content:space-between;">
-              <div>
-                <h1 style="font-size:20px;">${esc(c.name)}</h1>
-                <div style="margin-top:4px;"><span class="tag ${c.visibility==='public'?'pub':'prv'}">${c.visibility}</span><span class="tag">${esc(c.category)}</span></div>
-                <div class="mut">👥 ${c.memberCount || 0} members · by ${esc(c.ownerName)}</div>
-              </div>
-              <div class="row">
-                ${st === 'none' ? `<button type="button" class="btn p s" data-comm-join="${esc(c.id)}">${c.visibility==='public'&&c.approval==='auto'?'Join':'Request to Join'}</button>` : ''}
-                ${st === 'pending' ? `<button type="button" class="btn s" data-comm-cancel="${esc(c.id)}">Cancel Request</button>` : ''}
-                ${mem && state.myComms[c.id]?.role !== 'owner' ? `<button type="button" class="btn d s" data-comm-leave="${esc(c.id)}">Leave</button>` : ''}
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="tabs-bar">${tabs.map(t => `<button type="button" class="${state.comms.tab === t ? 'on' : ''}" data-comm-tab-btn="${t}">${t[0].toUpperCase() + t.slice(1)}</button>`).join('')}</div>
-        <div id="commPanel"><div class="empty-box">Loading…</div></div>
-      `;
-
-      $('commBackBtn').onclick = () => { state.comms.curId = null; renderComms(); };
-      const P = $('commPanel');
-      if (!canSee && !['overview','about'].includes(state.comms.tab)) {
-        P.innerHTML = '<div class="empty-box">🔒 Private community. Join to view this section.</div>';
-        return;
-      }
-
-      const tab = state.comms.tab;
-      try {
-        if (tab === 'overview') {
-          P.innerHTML = `<div class="card-surface no-lift"><div class="card-pad"><h3>About</h3><p style="color:#cbd5e1;margin-top:6px;">${esc(c.description)}</p></div></div>
-            <div class="card-surface no-lift" style="margin-top:12px;"><div class="card-pad"><h3>Groups in this Community</h3><p class="mut" style="margin:4px 0 10px;">Smaller teams collaborating inside ${esc(c.name)}.</p>
-            <div class="row"><button type="button" class="btn p s" id="commNewGrpBtn">+ Create Group</button></div></div></div>`;
-          $('commNewGrpBtn').onclick = () => openNewGroupModal(c.id);
-        } else if (tab === 'discussions') {
-          const snap = await fb.fsMod.getDocs(fb.fsMod.query(fb.fsMod.collection(fb.db, 'communities', c.id, 'posts'), fb.fsMod.orderBy('createdAt', 'desc'), fb.fsMod.limit(20)));
-          const ps = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-          P.innerHTML = (mem ? `<div class="card-surface no-lift" style="margin-bottom:12px;"><div class="card-pad"><textarea id="commPostTxt" class="inp" rows="3" placeholder="Share something with ${esc(c.name)}…"></textarea><div class="row" style="justify-content:flex-end;margin-top:8px;"><button type="button" class="btn p s" id="commPostSend">Post</button></div></div></div>` : '') +
-            `<div class="card-surface no-lift"><div class="card-pad">${ps.length ? ps.map(p => `<div class="list-row"><div style="flex:1;"><b>${esc(p.authorName)}</b> <span class="mut">${ago(p.createdAt)}</span><p style="margin-top:4px;white-space:pre-wrap;">${esc(p.text)}</p>
-            <div class="row" style="margin-top:6px;"><button type="button" class="btn s" data-post-like="${esc(p.id)}">♥ ${p.likeCount || 0}</button>${(p.authorId === state.user.uid || adm) ? `<button type="button" class="btn d s" data-post-del="${esc(p.id)}">Delete</button>` : ''}</div></div></div>`).join('') : '<div class="empty-box">No discussions yet. Start the first one!</div>'}</div></div>`;
-          $('commPostSend')?.addEventListener('click', async () => {
-            const text = $('commPostTxt').value.trim(); if (!text) return;
-            await fb.fsMod.addDoc(fb.fsMod.collection(fb.db, 'communities', c.id, 'posts'), {
-              authorId: state.user.uid, authorName: state.user.name, authorPhoto: state.user.photo || '',
-              text, announcement: false, likeCount: 0, commentCount: 0, createdAt: fb.fsMod.serverTimestamp()
-            });
-            renderCommDetail();
-          });
-        } else if (tab === 'groups') {
-          const gs = state.groups.filter(g => g.communityId === c.id);
-          P.innerHTML = `<div class="row" style="justify-content:space-between;margin-bottom:12px;"><span class="mut">${gs.length} group(s)</span>${mem ? `<button type="button" class="btn p s" id="commNewGrpBtn2">+ Create Group</button>` : ''}</div>` +
-            (gs.length ? `<div class="cards-grid">${gs.map(g => `<div class="card-surface"><div class="card-pad"><h3>${esc(g.name)}</h3><p class="desc-clamp">${esc(g.description)}</p><button type="button" class="btn p s" data-open-grp="${esc(g.id)}">Open Group Chat</button></div></div>`).join('')}</div>` : '<div class="empty-box">No groups in this community yet.</div>');
-          $('commNewGrpBtn2')?.addEventListener('click', () => openNewGroupModal(c.id));
-        } else if (tab === 'members') {
-          const ms = (await fb.fsMod.getDocs(fb.fsMod.query(fb.fsMod.collection(fb.db, 'communities', c.id, 'members'), fb.fsMod.limit(100)))).docs.map(d => d.data());
-          const rq = adm ? (await fb.fsMod.getDocs(fb.fsMod.collection(fb.db, 'communities', c.id, 'requests'))).docs.map(d => d.data()) : [];
-          P.innerHTML = (rq.length ? `<div class="card-surface no-lift" style="margin-bottom:12px;"><div class="card-pad"><h3>Requests (${rq.length})</h3>${rq.map(u => `<div class="list-row"><span style="flex:1;"><b>${esc(u.name)}</b></span><button type="button" class="btn p s" data-req-ok="${esc(u.uid)}" data-req-name="${esc(u.name)}">Approve</button><button type="button" class="btn d s" data-req-no="${esc(u.uid)}">Reject</button></div>`).join('')}</div></div>` : '') +
-            `<div class="card-surface no-lift"><div class="card-pad">${ms.map(u => `<div class="list-row"><span style="flex:1;"><b>${esc(u.name)}</b> <span class="tag st">${esc(u.role)}</span></span>${u.uid !== state.user.uid ? `<button type="button" class="btn s" data-dm-uid="${esc(u.uid)}">Message</button>` : ''}</div>`).join('')}</div></div>`;
-        } else if (['projects','resources','events'].includes(tab)) {
-          const kind = tab.slice(0, -1);
-          const snap = await fb.fsMod.getDocs(fb.fsMod.query(fb.fsMod.collection(fb.db, 'communities', c.id, 'items'), fb.fsMod.where('kind', '==', kind), fb.fsMod.limit(50)));
-          const its = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-          const canAdd = kind === 'event' ? adm : mem;
-          P.innerHTML = (canAdd ? `<div class="card-surface no-lift" style="margin-bottom:12px;"><div class="card-pad"><div class="form-grid-2"><div><label class="lbl">Title</label><input id="itTitle" class="inp"></div><div><label class="lbl">${kind==='event'?'Date & Time':'Link (https://…)'}</label><input id="itUrl" class="inp" type="${kind==='event'?'datetime-local':'url'}"></div></div><button type="button" class="btn p s" id="itAddBtn" style="margin-top:10px;">Add ${kind}</button></div></div>` : '') +
-            `<div class="card-surface no-lift"><div class="card-pad">${its.length ? its.map(i => `<div class="list-row"><div style="flex:1;"><b>${esc(i.title)}</b><div class="mut">by ${esc(i.byName)}</div>${safeUrl(i.url) ? `<a class="link" href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.url)}</a>` : (i.url ? `<div class="mut">${esc(i.url)}</div>` : '')}</div>${(i.by === state.user.uid || adm) ? `<button type="button" class="btn d s" data-item-del="${esc(i.id)}">Delete</button>` : ''}</div>`).join('') : `<div class="empty-box">No ${tab} yet.</div>`}</div></div>`;
-          $('itAddBtn')?.addEventListener('click', async () => {
-            const title = $('itTitle').value.trim(), url = $('itUrl').value.trim();
-            if (!title) return toast('Enter a title.');
-            await fb.fsMod.addDoc(fb.fsMod.collection(fb.db, 'communities', c.id, 'items'), { kind, title, url, by: state.user.uid, byName: state.user.name, createdAt: fb.fsMod.serverTimestamp() });
-            await fetchCommProjects();
-            renderCommDetail();
-          });
-        } else if (tab === 'about') {
-          P.innerHTML = `<div class="card-surface no-lift"><div class="card-pad"><h3>Community Rules</h3>${(c.rules || []).length ? `<ol style="padding-left:18px;margin-top:6px;">${c.rules.map(r => `<li>${esc(r)}</li>`).join('')}</ol>` : '<p class="mut" style="margin-top:6px;">Be respectful and collaborative.</p>'}<p class="mut" style="margin-top:10px;">ID: <b>${esc(c.id)}</b> · Approval: ${c.approval}</p></div></div>`;
-        }
-      } catch (e) {
-        console.warn(e);
-        P.innerHTML = '<div class="empty-box">Could not load this tab.</div>';
-      }
-    }
-
-    function openCreateCommModal() {
-      const o = modal(`
-        <div class="row" style="justify-content:space-between;margin-bottom:10px;"><h3>Create Community</h3><button type="button" class="btn s" data-close-modal>✕</button></div>
-        <div class="form-grid-2">
-          <div class="form-group"><label>Name *</label><input id="cn" maxlength="60" placeholder="Robotics Rwanda"></div>
-          <div class="form-group"><label>ID * (a-z, 0-9, -)</label><input id="ci" maxlength="30" placeholder="robotics-rwanda"></div>
-        </div>
-        <div class="form-group"><label>Description *</label><textarea id="cd" rows="3" maxlength="400"></textarea></div>
-        <div class="form-grid-2">
-          <div class="form-group"><label>Category</label><select id="cc">${COMM_CATS.map(x => `<option>${esc(x)}</option>`).join('')}</select></div>
-          <div class="form-group"><label>Visibility</label><select id="cv"><option value="public">Public</option><option value="private">Private</option></select></div>
-          <div class="form-group"><label>Approval</label><select id="ca"><option value="auto">Automatic</option><option value="manual">Admin approval</option></select></div>
-          <div class="form-group"><label>Tags (comma separated)</label><input id="ct" placeholder="robotics, ai"></div>
-        </div>
-        <button type="button" class="btn-primary" id="csave">Create Community</button>
-      `);
-      const cn = o.querySelector('#cn'), ci = o.querySelector('#ci');
-      cn.oninput = () => { if (!ci.dataset.t) ci.value = cn.value.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,30); };
-      ci.oninput = () => ci.dataset.t = 1;
-      o.querySelector('#csave').onclick = async e => {
-        const name = cn.value.trim(), id = ci.value.trim(), desc = o.querySelector('#cd').value.trim();
-        if (name.length < 3) return toast('Name must be at least 3 chars.');
-        if (!/^[a-z0-9](?:[a-z0-9-]{1,28})[a-z0-9]$/.test(id)) return toast('ID: 3-30 lowercase letters, numbers, hyphens.');
-        if (desc.length < 15) return toast('Description must be at least 15 chars.');
-        const vis = o.querySelector('#cv').value, ap = vis === 'private' ? 'manual' : o.querySelector('#ca').value;
-        const tags = o.querySelector('#ct').value.toLowerCase().split(',').map(x => x.trim()).filter(Boolean).slice(0, 8);
-        e.target.disabled = true;
-        try {
-          await fb.fsMod.runTransaction(fb.db, async t => {
-            const ref = fb.fsMod.doc(fb.db, 'communities', id);
-            if ((await t.get(ref)).exists()) throw Error('dup');
-            t.set(ref, { id, name, description: desc, category: o.querySelector('#cc').value, visibility: vis, approval: ap, tags, rules: [], ownerId: state.user.uid, ownerName: state.user.name, memberCount: 1, status: 'active', createdAt: fb.fsMod.serverTimestamp() });
-            t.set(fb.fsMod.doc(fb.db, 'communities', id, 'members', state.user.uid), { uid: state.user.uid, name: state.user.name, photo: state.user.photo || '', role: 'owner', joinedAt: fb.fsMod.serverTimestamp() });
-            t.set(fb.fsMod.doc(fb.db, 'users', state.user.uid, 'communityMemberships', id), { name, category: o.querySelector('#cc').value, status: 'member', role: 'owner', at: fb.fsMod.serverTimestamp() });
-          });
-          closeModal();
-          toast('Community created!');
-          state.comms.curId = id;
-          renderComms();
-        } catch (err) {
-          e.target.disabled = false;
-          toast(err.message === 'dup' ? 'That ID is taken.' : 'Could not create community.');
-        }
-      };
-    }
-
-    async function joinOrCancelComm(id, mode) {
-      const c = state.communities.find(x => x.id === id); if (!c) return;
-      try {
-        if (mode === 'join') {
-          const auto = c.visibility === 'public' && c.approval === 'auto';
-          await fb.fsMod.runTransaction(fb.db, async t => {
-            const m = fb.fsMod.doc(fb.db, 'communities', id, 'members', state.user.uid);
-            const r = fb.fsMod.doc(fb.db, 'communities', id, 'requests', state.user.uid);
-            if ((await t.get(m)).exists() || (await t.get(r)).exists()) return;
-            const meta = { name: c.name, category: c.category, at: fb.fsMod.serverTimestamp() };
-            if (auto) {
-              t.set(m, { uid: state.user.uid, name: state.user.name, photo: state.user.photo || '', role: 'member', joinedAt: fb.fsMod.serverTimestamp() });
-              t.update(fb.fsMod.doc(fb.db, 'communities', id), { memberCount: fb.fsMod.increment(1) });
-              t.set(fb.fsMod.doc(fb.db, 'users', state.user.uid, 'communityMemberships', id), { ...meta, status: 'member', role: 'member' });
-            } else {
-              t.set(r, { uid: state.user.uid, name: state.user.name, photo: state.user.photo || '', createdAt: fb.fsMod.serverTimestamp() });
-              t.set(fb.fsMod.doc(fb.db, 'users', state.user.uid, 'communityMemberships', id), { ...meta, status: 'pending', role: 'member' });
-            }
-          });
-          toast(auto ? `Joined ${c.name}` : 'Join request sent!');
-        } else if (mode === 'cancel') {
-          const b = fb.fsMod.writeBatch(fb.db);
-          b.delete(fb.fsMod.doc(fb.db, 'communities', id, 'requests', state.user.uid));
-          b.delete(fb.fsMod.doc(fb.db, 'users', state.user.uid, 'communityMemberships', id));
-          await b.commit();
-          toast('Request cancelled.');
-        } else if (mode === 'leave') {
-          if (!confirm('Leave this community?')) return;
-          await fb.fsMod.runTransaction(fb.db, async t => {
-            const m = fb.fsMod.doc(fb.db, 'communities', id, 'members', state.user.uid);
-            if (!(await t.get(m)).exists()) return;
-            t.delete(m);
-            t.delete(fb.fsMod.doc(fb.db, 'users', state.user.uid, 'communityMemberships', id));
-            t.update(fb.fsMod.doc(fb.db, 'communities', id), { memberCount: fb.fsMod.increment(-1) });
-          });
-          toast('Left community.');
-        }
-      } catch (e) { toast('Action failed — check permissions.'); }
-    }
-
-    /* ========================================================================
-       7. GROUPS (My Groups + Live Group Chat)
-       ======================================================================== */
-    function renderGroups() {
-      const ui = state.groupsUI;
-      const listPane = $('groupsPage'), chatPane = $('groupChatPane');
-
-      if (ui.activeId) {
-        const g = state.groups.find(x => x.id === ui.activeId);
-        if (!g) { ui.activeId = null; }
-        else {
-          listPane.classList.add('hidden');
-          chatPane.classList.remove('hidden');
-          const mem = g.members || [];
-          $('grpTitle').textContent = g.name;
-          $('grpSub').textContent = `${g.category} · ${mem.length} members`;
-          const box = $('grpMsgList');
-          box.innerHTML = ui.msgs.length ? ui.msgs.map(m => {
-            const own = m.senderId === state.user.uid;
-            const u = state.users[m.senderId] || { name: m.senderName || 'Member' };
-            return `<div class="msg-bubble ${own ? 'own' : ''}">
-              ${own ? '' : `<div class="msg-author">${esc(u.name)}</div>`}
-              <div>${esc(m.text)}</div>
-              <div class="msg-time">${fmtClock(m.createdAt)}${(own || g.creatorId === state.user.uid) ? ` · <span class="link" data-grp-del-msg="${esc(m.id)}">delete</span>` : ''}</div>
-            </div>`;
-          }).join('') : '<div class="empty-box">No messages yet — say hello 👋</div>';
-          box.scrollTop = box.scrollHeight;
-
-          const side = $('grpSide');
-          side.classList.toggle('hidden', !ui.showSide);
-          side.innerHTML = `
-            <div class="row" style="justify-content:space-between;margin-bottom:8px;"><h4>About</h4><button type="button" class="btn s" id="grpSideClose">✕</button></div>
-            <p class="mut" style="margin-bottom:14px;">${esc(g.description)}</p>
-            <h4 style="margin-bottom:8px;">Members (${mem.length})</h4>
-            <div>${mem.map(id => {
-              const u = state.users[id] || { uid: id, name: 'Member' };
-              return `<div class="conversation-item" data-dm-uid="${esc(id)}"><div class="conv-info"><div class="name">${esc(u.name)}${id === g.creatorId ? ' ⭐' : ''}</div><div class="msg">${esc(u.profession || 'Member')}</div></div></div>`;
-            }).join('')}</div>
-            ${g.creatorId === state.user.uid
-              ? `<button type="button" class="btn d s" id="grpDelBtn" style="width:100%;margin-top:14px;">Delete Group</button>`
-              : `<button type="button" class="btn d s" id="grpLeaveBtn" style="width:100%;margin-top:14px;">Leave Group</button>`}
-          `;
-          $('grpSideClose')?.addEventListener('click', () => { ui.showSide = false; renderGroups(); });
-          $('grpLeaveBtn')?.addEventListener('click', async () => {
-            await fb.fsMod.updateDoc(fb.fsMod.doc(fb.db, 'groups', g.id), { members: fb.fsMod.arrayRemove(state.user.uid) });
-            closeGroupChat(); toast('Left group.');
-          });
-          $('grpDelBtn')?.addEventListener('click', async () => {
-            if (!confirm('Delete this group?')) return;
-            await fb.fsMod.deleteDoc(fb.fsMod.doc(fb.db, 'groups', g.id));
-            closeGroupChat(); toast('Group deleted.');
-          });
-          return;
-        }
-      }
-
-      chatPane.classList.add('hidden');
-      listPane.classList.remove('hidden');
-
-      const q = ui.q.toLowerCase();
-      const list = state.groups.filter(g => !q || `${g.name} ${g.description} ${g.category}`.toLowerCase().includes(q));
-      const focused = document.activeElement?.id === 'grpSearch';
-      const pos = focused ? document.activeElement.selectionStart : 0;
-
-      listPane.innerHTML = `
-        <div class="surface-hero">
-          <div><h1>Ikaze Groups</h1><p>Every member can browse groups. Join one to open its live team chat.</p></div>
-          <button type="button" class="btn p" id="newGroupBtn">＋ Create Group</button>
-        </div>
-        <input id="grpSearch" class="search-bar" type="search" placeholder="Search groups…" value="${esc(ui.q)}">
-        ${list.length ? `<div class="cards-grid">${list.map(g => {
-          const mem = g.members || [], j = mem.includes(state.user.uid);
-          return `<article class="card-surface"><div class="card-pad">
-            <div class="row" style="justify-content:space-between;margin-bottom:6px;"><span class="tag st">${esc(g.category)}</span>${j ? '<span class="tag pub">Joined</span>' : ''}</div>
-            <h3>${esc(g.name)}</h3>
-            <p class="desc-clamp">${esc(g.description)}</p>
-            <div class="mut" style="margin-top:auto;margin-bottom:10px;">${mem.length} member(s) · by ${esc(g.creatorName || 'Member')}</div>
-            <button type="button" class="btn ${j ? 'p' : ''} s" data-open-grp="${esc(g.id)}">${j ? 'Open Group Chat' : 'Join & Open'}</button>
-          </div></article>`;
-        }).join('')}</div>` : '<div class="empty-box">No groups yet — create the first one!</div>'}
-      `;
-
-      const s = $('grpSearch');
-      if (focused && s) { s.focus(); try { s.setSelectionRange(pos, pos); } catch {} }
-      s?.addEventListener('input', () => { state.groupsUI.q = s.value; renderGroups(); });
-      $('newGroupBtn')?.addEventListener('click', () => openNewGroupModal(null));
-    }
-
-    async function openGroupChat(id) {
-      const g = state.groups.find(x => x.id === id);
-      if (g && !(g.members || []).includes(state.user.uid)) {
-        try { await fb.fsMod.updateDoc(fb.fsMod.doc(fb.db, 'groups', id), { members: fb.fsMod.arrayUnion(state.user.uid) }); toast('Joined ' + g.name); }
-        catch { return toast('Could not join group.'); }
-      }
-      state.groupsUI.activeId = id;
-      state.groupsUI.msgs = [];
-      state.groupsUI.showSide = window.innerWidth >= 1024;
-      if (unsubGrpMsgs) { try { unsubGrpMsgs(); } catch {} }
-      unsubGrpMsgs = fb.fsMod.onSnapshot(
-        fb.fsMod.query(fb.fsMod.collection(fb.db, 'groups', id, 'messages'), fb.fsMod.orderBy('createdAt', 'desc'), fb.fsMod.limit(150)),
-        s => { state.groupsUI.msgs = s.docs.map(d => ({ id: d.id, ...d.data() })).reverse(); if (state.section === 'groups') renderGroups(); }
-      );
-      showSection('groups');
-    }
-
-    function closeGroupChat() {
-      if (unsubGrpMsgs) { try { unsubGrpMsgs(); } catch {} unsubGrpMsgs = null; }
-      state.groupsUI.activeId = null;
-      renderGroups();
-    }
-
-    function openNewGroupModal(communityId = null) {
-      const o = modal(`
-        <div class="row" style="justify-content:space-between;margin-bottom:10px;"><h3>Create Group</h3><button type="button" class="btn s" data-close-modal>✕</button></div>
-        <div class="form-group"><label>Group Name *</label><input id="gn" maxlength="60" placeholder="AI Study Team"></div>
-        <div class="form-group"><label>Category</label><select id="gc">${GRP_CATS.map(c => `<option>${esc(c)}</option>`).join('')}</select></div>
-        <div class="form-group"><label>Description *</label><textarea id="gd" rows="3" maxlength="300" placeholder="What is this group about?"></textarea></div>
-        <button type="button" class="btn-primary" id="gsave">Create &amp; Open</button>
-      `);
-      o.querySelector('#gsave').onclick = async e => {
-        const name = o.querySelector('#gn').value.trim(), desc = o.querySelector('#gd').value.trim();
-        if (!name || !desc) return toast('Fill in name and description.');
-        e.target.disabled = true;
-        try {
-          const docRef = await fb.fsMod.addDoc(fb.fsMod.collection(fb.db, 'groups'), {
-            name, category: o.querySelector('#gc').value, description: desc,
-            communityId: communityId || null,
-            creatorId: state.user.uid, creatorName: state.user.name,
-            members: [state.user.uid], createdAt: Date.now()
-          });
-          closeModal();
-          openGroupChat(docRef.id);
-        } catch { e.target.disabled = false; toast('Could not create group.'); }
-      };
-    }
-
-    /* ========================================================================
-       8. MEET (Live Meetings + Schedule + RSVP)
-       ======================================================================== */
-    function renderMeet() {
-      const page = $('meetPage');
-      const mt = state.meet, now = Date.now(), q = mt.q.trim().toLowerCase();
-      const commMap = {}; state.communities.forEach(c => commMap[c.id] = c);
-
-      let list = state.meetings.filter(m => {
-        if (m.communityId && state.myComms[m.communityId]?.status !== 'member' && commMap[m.communityId]?.visibility !== 'public') return false;
-        if (q && !`${m.title} ${m.description} ${m.hostName}`.toLowerCase().includes(q)) return false;
-        const up = m.status !== 'cancelled' && (m.startsAt + (m.duration || 60) * 60000) >= now;
-        if (mt.tab === 'upcoming') return up;
-        if (mt.tab === 'mine') return up && (m.attendees || []).includes(state.user.uid);
-        if (mt.tab === 'hosting') return m.hostId === state.user.uid;
-        return !up;
-      });
-
-      const focused = document.activeElement?.id === 'meetSearch';
-      const pos = focused ? document.activeElement.selectionStart : 0;
-
-      page.innerHTML = `
-        <div class="surface-hero">
-          <div><h1>Meetings</h1><p>Schedule, discover and join online or in-person sessions.</p></div>
-          <button type="button" class="btn p" id="newMeetBtn">＋ Schedule Meeting</button>
-        </div>
-        <input id="meetSearch" class="search-bar" type="search" placeholder="Search meetings, hosts…" value="${esc(mt.q)}">
-        <div class="tabs-bar">
-          ${[['upcoming','Upcoming'],['mine',"I'm going"],['hosting','Hosting'],['past','Past']].map(([k, l]) =>
-            `<button type="button" class="${mt.tab === k ? 'on' : ''}" data-meet-tab="${k}">${l}</button>`
-          ).join('')}
-        </div>
-        ${list.length ? `<div class="cards-grid">${list.map(m => {
-          const going = (m.attendees || []).includes(state.user.uid), host = m.hostId === state.user.uid;
-          const up = m.status !== 'cancelled' && (m.startsAt + (m.duration || 60) * 60000) >= now;
-          return `<article class="card-surface"><div class="card-pad">
-            <div><span class="tag ${m.type === 'online' ? 'pub' : 'prv'}">${m.type === 'online' ? 'Online' : 'In person'}</span>${going && !host ? '<span class="tag st">Going</span>' : ''}${host ? '<span class="tag st">Host</span>' : ''}</div>
-            <h3 style="margin:6px 0 4px;">${esc(m.title)}</h3>
-            <div class="mut">🗓 ${fmtMeet(m.startsAt)} · ${m.duration || 60} min</div>
-            <div class="mut">by ${esc(m.hostName)} · 👥 ${(m.attendees || []).length}/${m.capacity || 100}</div>
-            <p class="desc-clamp">${esc(m.description)}</p>
-            <div class="row" style="margin-top:auto;">
-              <button type="button" class="btn s" data-meet-det="${esc(m.id)}">Details</button>
-              ${up && !host ? (going ? `<button type="button" class="btn d s" data-meet-unrsvp="${esc(m.id)}">Cancel RSVP</button>` : `<button type="button" class="btn p s" data-meet-rsvp="${esc(m.id)}">RSVP</button>`) : ''}
-            </div>
-          </div></article>`;
-        }).join('')}</div>` : '<div class="empty-box">No meetings in this tab yet.</div>'}
-      `;
-
-      const s = $('meetSearch');
-      if (focused && s) { s.focus(); try { s.setSelectionRange(pos, pos); } catch {} }
-      s?.addEventListener('input', () => { state.meet.q = s.value; renderMeet(); });
-      $('newMeetBtn')?.addEventListener('click', openScheduleMeetModal);
-    }
-
-    function openScheduleMeetModal() {
-      const joined = state.communities.filter(c => state.myComms[c.id]?.status === 'member');
-      const pad = n => String(n).padStart(2, '0'), d = new Date(Date.now() + 3600000);
-      const dv = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:00`;
-      const o = modal(`
-        <div class="row" style="justify-content:space-between;margin-bottom:10px;"><h3>Schedule Meeting</h3><button type="button" class="btn s" data-close-modal>✕</button></div>
-        <div class="form-group"><label>Title *</label><input id="mtTitle" maxlength="100"></div>
-        <div class="form-group"><label>Description</label><textarea id="mtDesc" rows="2"></textarea></div>
-        <div class="form-grid-2">
-          <div class="form-group"><label>Start *</label><input id="mtStart" type="datetime-local" value="${dv}"></div>
-          <div class="form-group"><label>Duration</label><select id="mtDur"><option value="30">30 min</option><option value="60" selected>60 min</option><option value="90">90 min</option></select></div>
-          <div class="form-group"><label>Type</label><select id="mtType"><option value="online">Online</option><option value="in-person">In person</option></select></div>
-          <div class="form-group"><label>Capacity</label><input id="mtCap" type="number" min="2" max="500" value="100"></div>
-        </div>
-        <div class="form-group"><label>Meeting Link (https://…) or Location *</label><input id="mtLoc" placeholder="https://meet.google.com/..."></div>
-        <div class="form-group"><label>Community (optional)</label><select id="mtComm"><option value="">Open to all members</option>${joined.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')}</select></div>
-        <button type="button" class="btn-primary" id="mtSave">Schedule</button>
-      `);
-      o.querySelector('#mtSave').onclick = async e => {
-        const title = o.querySelector('#mtTitle').value.trim(), t = new Date(o.querySelector('#mtStart').value).getTime(), loc = o.querySelector('#mtLoc').value.trim();
-        if (title.length < 3) return toast('Title too short.');
-        if (!t || t < Date.now()) return toast('Choose a future start time.');
-        if (!loc) return toast('Enter meeting link or location.');
-        e.target.disabled = true;
-        try {
-          const ref = fb.fsMod.doc(fb.fsMod.collection(fb.db, 'meetings'));
-          const b = fb.fsMod.writeBatch(fb.db);
-          b.set(ref, {
-            title, description: o.querySelector('#mtDesc').value.trim(), startsAt: t,
-            duration: +o.querySelector('#mtDur').value, type: o.querySelector('#mtType').value,
-            capacity: +o.querySelector('#mtCap').value || 100, communityId: o.querySelector('#mtComm').value || null,
-            hostId: state.user.uid, hostName: state.user.name, attendees: [state.user.uid],
-            status: 'scheduled', createdAt: fb.fsMod.serverTimestamp()
-          });
-          b.set(fb.fsMod.doc(ref, 'private', 'link'), { value: loc });
-          await b.commit();
-          closeModal();
-          toast('Meeting scheduled!');
-        } catch { e.target.disabled = false; toast('Could not schedule meeting.'); }
-      };
-    }
-
-    async function showMeetDetails(id) {
-      const m = state.meetings.find(x => x.id === id); if (!m) return;
-      let loc = '';
-      if (m.hostId === state.user.uid || (m.attendees || []).includes(state.user.uid)) {
-        try { const s = await fb.fsMod.getDoc(fb.fsMod.doc(fb.db, 'meetings', id, 'private', 'link')); if (s.exists()) loc = s.data().value || ''; } catch {}
-      }
-      modal(`
-        <div class="row" style="justify-content:space-between;margin-bottom:8px;"><h3>${esc(m.title)}</h3><button type="button" class="btn s" data-close-modal>✕</button></div>
-        <p class="mut">🗓 ${fmtMeet(m.startsAt)} · Hosted by ${esc(m.hostName)}</p>
-        <p style="margin:10px 0;white-space:pre-wrap;">${esc(m.description || 'No description.')}</p>
-        <p>${loc ? `<b>${m.type==='online'?'Link':'Location'}:</b> ${safeUrl(loc) ? `<a class="link" href="${esc(loc)}" target="_blank" rel="noopener">${esc(loc)}</a>` : esc(loc)}` : '<span class="mut">RSVP to see the link/location.</span>'}</p>
-        ${m.hostId === state.user.uid ? `<button type="button" class="btn d s" id="mtDelBtn" style="margin-top:12px;">Delete Meeting</button>` : ''}
-      `);
-      $('mtDelBtn')?.addEventListener('click', async () => {
-        await fb.fsMod.deleteDoc(fb.fsMod.doc(fb.db, 'meetings', id, 'private', 'link')).catch(() => {});
-        await fb.fsMod.deleteDoc(fb.fsMod.doc(fb.db, 'meetings', id));
-        closeModal();
-        toast('Meeting deleted.');
-      });
-    }
-
-    /* ========================================================================
-       9. PROJECTS (Live Community Projects + Builder Chat)
-       ======================================================================== */
-    function renderProjects() {
-      const page = $('projectsPage');
-      const pj = state.projects, q = pj.q.trim().toLowerCase();
-      let list = state.commProjects.filter(p => {
-        if (pj.tab === 'mine' && p.by !== state.user.uid) return false;
-        if (pj.tab === 'robotics' && !/robot|automation|electron|hardware|iot/i.test(`${p.category} ${p.title} ${p.description}`)) return false;
-        if (pj.tab === 'software' && !/web|software|ai|data|cyber|app/i.test(`${p.category} ${p.title} ${p.description}`)) return false;
-        if (pj.cat && p.category !== pj.cat) return false;
-        if (q && !`${p.title} ${p.description} ${p.category} ${p.communityName} ${p.byName}`.toLowerCase().includes(q)) return false;
-        return true;
-      }).sort((a, b) => toMs(b.createdAt) - toMs(a.createdAt));
-
-      const focused = document.activeElement?.id === 'projSearch';
-      const pos = focused ? document.activeElement.selectionStart : 0;
-
-      page.innerHTML = `
-        <div class="surface-hero">
-          <div><h1>IKAZE Tech Projects</h1><p>Explore and publish robotics, AI, and software projects inside communities.</p></div>
-          <button type="button" class="btn p" id="newProjBtn">＋ New Project</button>
-        </div>
-        <input id="projSearch" class="search-bar" type="search" placeholder="Search projects, robotics builds, builders…" value="${esc(pj.q)}">
-        <div class="chips">
-          ${[['all','All Projects'],['robotics','🤖 Robotics & Hardware'],['software','💻 Software & AI'],['mine','My Projects']].map(([k, l]) =>
-            `<button type="button" class="chip ${pj.tab === k ? 'on' : ''}" data-proj-tab="${k}">${l}</button>`
-          ).join('')}
-        </div>
-        ${list.length ? `<div class="cards-grid">${list.map(p => `
-          <article class="card-surface"><div class="card-pad">
-            <div><span class="tag st">Project</span><span class="tag">${esc(p.category || 'Tech')}</span>${p.communityName ? `<span class="tag pub" data-open-comm="${esc(p.communityId)}" data-comm-tab="projects" style="cursor:pointer;">👥 ${esc(p.communityName)}</span>` : ''}</div>
-            <h3 style="margin:6px 0 4px;">${esc(p.title)}</h3>
-            <p class="desc-clamp">${esc(p.description || 'Collaborative community project.')}</p>
-            <div class="mut" style="margin-top:auto;margin-bottom:10px;">by <b>${esc(p.byName)}</b> · ${ago(p.createdAt)}</div>
-            <div class="row">
-              ${safeUrl(p.url) ? `<a class="btn p s" href="${esc(p.url)}" target="_blank" rel="noopener">Open Link ↗</a>` : ''}
-              ${p.by && p.by !== state.user.uid ? `<button type="button" class="btn s" data-dm-uid="${esc(p.by)}">Message Builder</button>` : ''}
-              ${p.by === state.user.uid ? `<button type="button" class="btn d s" data-proj-del="${esc(p.communityId)}::${esc(p.rawId)}">Delete</button>` : ''}
-            </div>
-          </div></article>
-        `).join('')}</div>` : '<div class="empty-box">No projects yet. Launch the first one!</div>'}
-      `;
-
-      const s = $('projSearch');
-      if (focused && s) { s.focus(); try { s.setSelectionRange(pos, pos); } catch {} }
-      s?.addEventListener('input', () => { state.projects.q = s.value; renderProjects(); });
-      $('newProjBtn')?.addEventListener('click', openNewProjectModal);
-    }
-
-    function openNewProjectModal() {
-      const joined = state.communities.filter(c => state.myComms[c.id]?.status === 'member');
-      if (!joined.length) {
-        modal(`<div class="row" style="justify-content:space-between;margin-bottom:10px;"><h3>Join a Community First</h3><button type="button" class="btn s" data-close-modal>✕</button></div>
-          <p class="mut" style="margin-bottom:14px;">Projects live inside communities. Join or create a community in Comms first.</p>
-          <button type="button" class="btn p" data-go="comms" data-close-modal>Go to Comms</button>`);
-        return;
-      }
-      const o = modal(`
-        <div class="row" style="justify-content:space-between;margin-bottom:10px;"><h3>Publish Project</h3><button type="button" class="btn s" data-close-modal>✕</button></div>
-        <div class="form-group"><label>Project Title *</label><input id="pjTitle" maxlength="100" placeholder="Autonomous Rover"></div>
-        <div class="form-grid-2">
-          <div class="form-group"><label>Community *</label><select id="pjComm">${joined.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')}</select></div>
-          <div class="form-group"><label>Category</label><select id="pjCat">${COMM_CATS.map(c => `<option>${esc(c)}</option>`).join('')}</select></div>
-        </div>
-        <div class="form-group"><label>Repository / Link (https://…)</label><input id="pjUrl" type="url" placeholder="https://github.com/..."></div>
-        <div class="form-group"><label>Description *</label><textarea id="pjDesc" rows="3" placeholder="What are you building?"></textarea></div>
-        <button type="button" class="btn-primary" id="pjSave">Publish Project</button>
-      `);
-      o.querySelector('#pjSave').onclick = async e => {
-        const title = o.querySelector('#pjTitle').value.trim(), commId = o.querySelector('#pjComm').value, url = o.querySelector('#pjUrl').value.trim(), desc = o.querySelector('#pjDesc').value.trim();
-        if (title.length < 3 || desc.length < 10) return toast('Enter a title and description.');
-        if (url && !/^https?:\/\//.test(url)) return toast('URL must start with https://');
-        e.target.disabled = true;
-        try {
-          await fb.fsMod.addDoc(fb.fsMod.collection(fb.db, 'communities', commId, 'items'), {
-            kind: 'project', title, url, description: desc, category: o.querySelector('#pjCat').value,
-            status: 'Active', tags: [], by: state.user.uid, byName: state.user.name, createdAt: fb.fsMod.serverTimestamp()
-          });
-          closeModal();
-          toast('Project published!');
-          await fetchCommProjects();
-          renderProjects();
-        } catch { e.target.disabled = false; toast('Could not publish project.'); }
-      };
-    }
-
-    /* ========================================================================
-       11. HIDDEN SUPER ADMIN (Double-click empty space ONLY)
-       ======================================================================== */
-    async function openHiddenAdmin() {
-      if (!state.user) return;
-      if (!state.isAdmin) {
-        toast('Super Admin access is restricted to platform administrators.');
-        return;
-      }
-      showSection('admin');
-    }
-
-    function renderAdmin() {
-      const page = $('adminPage');
-      if (!state.isAdmin) { page.innerHTML = '<div class="empty-box">Access denied.</div>'; return; }
-      const tab = state.admin.tab;
-      const users = Object.values(state.users);
-
-      let body = '';
-      if (tab === 'dash') {
-        body = `<div class="cards-grid" style="margin-bottom:14px;">
-          <div class="dash-card"><div class="mut">Users</div><b style="font-size:26px;">${users.length}</b></div>
-          <div class="dash-card"><div class="mut">Communities</div><b style="font-size:26px;">${state.communities.length}</b></div>
-          <div class="dash-card"><div class="mut">Groups</div><b style="font-size:26px;">${state.groups.length}</b></div>
-          <div class="dash-card"><div class="mut">Meetings</div><b style="font-size:26px;">${state.meetings.length}</b></div>
-        </div>`;
-      } else if (tab === 'users') {
-        body = `<div class="dash-card tbl-wrap"><table class="adm-tbl"><tr><th>Name</th><th>Email</th><th>Role</th><th>Actions</th></tr>
-          ${users.map(u => `<tr><td>${esc(u.name)}</td><td>${esc(u.email)}</td><td>${esc(u.profession || 'Member')}</td>
-          <td><button type="button" class="btn s" data-dm-uid="${esc(u.uid)}">Msg</button> <button type="button" class="btn d s" data-adm-del-user="${esc(u.uid)}">Delete</button></td></tr>`).join('')}
-        </table></div>`;
-      } else if (tab === 'comms') {
-        body = `<div class="dash-card tbl-wrap"><table class="adm-tbl"><tr><th>Community</th><th>Members</th><th>Actions</th></tr>
-          ${state.communities.map(c => `<tr><td>${esc(c.name)}</td><td>${c.memberCount || 0}</td>
-          <td><button type="button" class="btn d s" data-adm-del-comm="${esc(c.id)}">Delete</button></td></tr>`).join('')}
-        </table></div>`;
-      } else if (tab === 'groups') {
-        body = `<div class="dash-card tbl-wrap"><table class="adm-tbl"><tr><th>Group</th><th>Members</th><th>Actions</th></tr>
-          ${state.groups.map(g => `<tr><td>${esc(g.name)}</td><td>${(g.members || []).length}</td>
-          <td><button type="button" class="btn d s" data-adm-del-grp="${esc(g.id)}">Delete</button></td></tr>`).join('')}
-        </table></div>`;
-      } else if (tab === 'sys') {
-        body = `<div class="dash-card"><button type="button" class="btn p" id="admExportBtn">Export Platform JSON Backup</button></div>`;
-      }
-
-      page.innerHTML = `
-        <div class="surface-hero">
-          <div><h1>★ Hidden Super Admin</h1><p>Opened via double-click shortcut. Hidden from normal navigation.</p></div>
-          <button type="button" class="btn s" data-go="home">← Exit Admin</button>
-        </div>
-        <div class="tabs-bar">
-          ${[['dash','Dashboard'],['users','Users'],['comms','Communities'],['groups','Groups'],['sys','System']].map(([k, l]) =>
-            `<button type="button" class="${tab === k ? 'on' : ''}" data-adm-tab="${k}">${l}</button>`
-          ).join('')}
-        </div>
-        ${body}
-      `;
-
-      $('admExportBtn')?.addEventListener('click', () => {
-        const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), users, communities: state.communities, groups: state.groups, meetings: state.meetings }, null, 2)], { type: 'application/json' });
-        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'ikaze-backup.json'; a.click();
-        toast('Backup downloaded.');
       });
     }
 
@@ -2640,46 +1575,43 @@
       applyAvatar($('headerAvatar'), state.user);
       $('welcomeName').textContent = (state.user.name || 'Member').split(' ')[0];
       bindLiveData();
-      const target = initialDeepLink;
-      initialDeepLink = 'home';
-      showSection(target);
+
+      if (initialLaunch?.type === 'top') {
+        window.location.replace(initialLaunch.url);
+        return;
+      } else if (initialLaunch?.type === 'embed') {
+        const { url, nav } = initialLaunch;
+        initialLaunch = null;
+        openEmbeddedPage(url, nav);
+      } else if (initialLaunch?.type === 'native') {
+        const sec = initialLaunch.section;
+        initialLaunch = null;
+        showNativeSection(sec);
+      } else {
+        showNativeSection('home');
+      }
+
       updateNotifBadge();
       refreshIcons();
     }
 
     /* ========================================================================
-       EVENTS DELEGATION
+       EVENTS & IFRAME BRIDGE
        ======================================================================== */
     function bindGlobalEvents() {
       document.querySelectorAll('.sidebar .nav-item').forEach(b => {
-        b.onclick = () => showSection(b.dataset.section);
+        b.onclick = () => {
+          if (b.dataset.page) openEmbeddedPage(b.dataset.page, b.dataset.section);
+          else showNativeSection(b.dataset.section);
+        };
       });
 
-      $('headerAvatar').onclick = () => showSection('settings');
-      $('backToChats').onclick = () => showSection('chats');
+      $('headerAvatar').onclick = () => showNativeSection('settings');
+      $('backToChats').onclick = () => showNativeSection('chats');
       $('sendMsgBtn').onclick = handleSendDm;
       $('msgInput').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSendDm(); } };
       $('chatsFilter').oninput = renderChatsList;
       $('contactsFilter').oninput = renderContacts;
-
-      $('grpBackBtn').onclick = closeGroupChat;
-      $('grpSideToggle').onclick = () => { state.groupsUI.showSide = !state.groupsUI.showSide; renderGroups(); };
-      $('grpForm').onsubmit = async e => {
-        e.preventDefault();
-        const inp = $('grpInput'), text = inp.value.trim();
-        if (!text || !state.groupsUI.activeId) return;
-        inp.value = '';
-        await fb.fsMod.addDoc(fb.fsMod.collection(fb.db, 'groups', state.groupsUI.activeId, 'messages'), {
-          senderId: state.user.uid, senderName: state.user.name, text, createdAt: Date.now()
-        });
-      };
-      $('grpInput').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('grpForm').requestSubmit(); } };
-
-      $('chatInfoBtn').onclick = () => {
-        if (!state.chatWith) return;
-        const u = state.chatWith;
-        alert([u.name, u.username, u.profession, u.domain, u.country, u.notes].filter(Boolean).join('\n'));
-      };
 
       $('searchBtn').onclick = () => { $('searchOverlay').classList.add('open'); $('searchInput').value = ''; renderSearch(''); setTimeout(() => $('searchInput').focus(), 60); };
       $('searchOverlay').onclick = e => { if (e.target === $('searchOverlay')) $('searchOverlay').classList.remove('open'); };
@@ -2707,122 +1639,59 @@
         };
       });
 
-      document.addEventListener('click', async e => {
+      document.addEventListener('click', e => {
         if (!$('contextMenu').contains(e.target)) $('contextMenu').style.display = 'none';
         if (!$('notifPanel').contains(e.target) && !$('bellBtn').contains(e.target)) $('notifPanel').classList.remove('open');
 
-        if (e.target.closest('[data-close-modal]')) closeModal();
-
         const go = e.target.closest('[data-go]');
-        if (go) { showSection(go.dataset.go); return; }
+        if (go) { showNativeSection(go.dataset.go); return; }
 
-        const dm = e.target.closest('[data-dm-uid]');
-        if (dm) { $('notifPanel').classList.remove('open'); $('searchOverlay').classList.remove('open'); openDmChat(dm.dataset.dmUid); return; }
-
-        const openComm = e.target.closest('[data-open-comm]');
-        if (openComm) {
+        const openPage = e.target.closest('[data-open-page]');
+        if (openPage) {
           $('searchOverlay').classList.remove('open');
-          state.comms.curId = openComm.dataset.openComm;
-          state.comms.tab = openComm.dataset.commTab || 'overview';
-          showSection('comms');
+          openEmbeddedPage(openPage.dataset.openPage, openPage.dataset.nav);
           return;
         }
 
-        const openGrp = e.target.closest('[data-open-grp]');
-        if (openGrp) { $('searchOverlay').classList.remove('open'); openGroupChat(openGrp.dataset.openGrp); return; }
-
-        const dk = e.target.closest('[data-disc-kind]'); if (dk) { state.discover.kind = dk.dataset.discKind; renderDiscover(); }
-        const dc = e.target.closest('[data-disc-cat]'); if (dc) { state.discover.cat = dc.dataset.discCat; renderDiscover(); }
-
-        const cf = e.target.closest('[data-comm-flt]'); if (cf) { state.comms.flt = cf.dataset.commFlt; renderComms(); }
-        const cc = e.target.closest('[data-comm-cat]'); if (cc) { state.comms.cat = cc.dataset.commCat; renderComms(); }
-        const ct = e.target.closest('[data-comm-tab-btn]'); if (ct) { state.comms.tab = ct.dataset.commTabBtn; renderCommDetail(); }
-
-        const cj = e.target.closest('[data-comm-join]'); if (cj) joinOrCancelComm(cj.dataset.commJoin, 'join');
-        const ccan = e.target.closest('[data-comm-cancel]'); if (ccan) joinOrCancelComm(ccan.dataset.commCancel, 'cancel');
-        const clv = e.target.closest('[data-comm-leave]'); if (clv) joinOrCancelComm(clv.dataset.commLeave, 'leave');
-
-        const pl = e.target.closest('[data-post-like]');
-        if (pl && state.comms.curId) {
-          const cid = state.comms.curId, pid = pl.dataset.postLike;
-          await fb.fsMod.runTransaction(fb.db, async t => {
-            const l = fb.fsMod.doc(fb.db, 'communities', cid, 'posts', pid, 'likes', state.user.uid);
-            const p = fb.fsMod.doc(fb.db, 'communities', cid, 'posts', pid);
-            if ((await t.get(l)).exists()) { t.delete(l); t.update(p, { likeCount: fb.fsMod.increment(-1) }); }
-            else { t.set(l, { at: fb.fsMod.serverTimestamp() }); t.update(p, { likeCount: fb.fsMod.increment(1) }); }
-          });
-          renderCommDetail();
+        const dm = e.target.closest('[data-dm-uid]');
+        if (dm) {
+          $('notifPanel').classList.remove('open');
+          $('searchOverlay').classList.remove('open');
+          openDmChat(dm.dataset.dmUid);
         }
-        const pd = e.target.closest('[data-post-del]');
-        if (pd && state.comms.curId && confirm('Delete post?')) {
-          await fb.fsMod.deleteDoc(fb.fsMod.doc(fb.db, 'communities', state.comms.curId, 'posts', pd.dataset.postDel));
-          renderCommDetail();
-        }
-
-        const rok = e.target.closest('[data-req-ok]');
-        if (rok && state.comms.curId) {
-          const c = state.communities.find(x => x.id === state.comms.curId), uid = rok.dataset.reqOk;
-          await fb.fsMod.runTransaction(fb.db, async t => {
-            t.delete(fb.fsMod.doc(fb.db, 'communities', c.id, 'requests', uid));
-            t.set(fb.fsMod.doc(fb.db, 'communities', c.id, 'members', uid), { uid, name: rok.dataset.reqName, role: 'member', joinedAt: fb.fsMod.serverTimestamp() });
-            t.update(fb.fsMod.doc(fb.db, 'communities', c.id), { memberCount: fb.fsMod.increment(1) });
-            t.set(fb.fsMod.doc(fb.db, 'users', uid, 'communityMemberships', c.id), { name: c.name, category: c.category, status: 'member', role: 'member', at: fb.fsMod.serverTimestamp() });
-          });
-          renderCommDetail();
-        }
-        const rno = e.target.closest('[data-req-no]');
-        if (rno && state.comms.curId) {
-          const uid = rno.dataset.reqNo;
-          const b = fb.fsMod.writeBatch(fb.db);
-          b.delete(fb.fsMod.doc(fb.db, 'communities', state.comms.curId, 'requests', uid));
-          b.delete(fb.fsMod.doc(fb.db, 'users', uid, 'communityMemberships', state.comms.curId));
-          await b.commit();
-          renderCommDetail();
-        }
-
-        const idel = e.target.closest('[data-item-del]');
-        if (idel && state.comms.curId) {
-          await fb.fsMod.deleteDoc(fb.fsMod.doc(fb.db, 'communities', state.comms.curId, 'items', idel.dataset.itemDel));
-          await fetchCommProjects();
-          renderCommDetail();
-        }
-
-        const gd = e.target.closest('[data-grp-del-msg]');
-        if (gd && state.groupsUI.activeId) {
-          await fb.fsMod.deleteDoc(fb.fsMod.doc(fb.db, 'groups', state.groupsUI.activeId, 'messages', gd.dataset.grpDelMsg));
-        }
-
-        const mtTab = e.target.closest('[data-meet-tab]'); if (mtTab) { state.meet.tab = mtTab.dataset.meetTab; renderMeet(); }
-        const mtDet = e.target.closest('[data-meet-det]'); if (mtDet) showMeetDetails(mtDet.dataset.meetDet);
-        const mtR = e.target.closest('[data-meet-rsvp]'); if (mtR) { await fb.fsMod.updateDoc(fb.fsMod.doc(fb.db, 'meetings', mtR.dataset.meetRsvp), { attendees: fb.fsMod.arrayUnion(state.user.uid) }); toast('RSVP confirmed!'); }
-        const mtU = e.target.closest('[data-meet-unrsvp]'); if (mtU) { await fb.fsMod.updateDoc(fb.fsMod.doc(fb.db, 'meetings', mtU.dataset.meetUnrsvp), { attendees: fb.fsMod.arrayRemove(state.user.uid) }); toast('RSVP cancelled.'); }
-
-        const pt = e.target.closest('[data-proj-tab]'); if (pt) { state.projects.tab = pt.dataset.projTab; renderProjects(); }
-        const pdel = e.target.closest('[data-proj-del]');
-        if (pdel && confirm('Delete this project?')) {
-          const [cid, iid] = pdel.dataset.projDel.split('::');
-          await fb.fsMod.deleteDoc(fb.fsMod.doc(fb.db, 'communities', cid, 'items', iid));
-          await fetchCommProjects();
-          renderProjects();
-        }
-
-        const admTab = e.target.closest('[data-adm-tab]'); if (admTab) { state.admin.tab = admTab.dataset.admTab; renderAdmin(); }
-        const admDu = e.target.closest('[data-adm-del-user]'); if (admDu && confirm('Delete user doc?')) await fb.fsMod.deleteDoc(fb.fsMod.doc(fb.db, 'users', admDu.dataset.admDelUser));
-        const admDc = e.target.closest('[data-adm-del-comm]'); if (admDc && confirm('Delete community?')) await fb.fsMod.deleteDoc(fb.fsMod.doc(fb.db, 'communities', admDc.dataset.admDelComm));
-        const admDg = e.target.closest('[data-adm-del-grp]'); if (admDg && confirm('Delete group?')) await fb.fsMod.deleteDoc(fb.fsMod.doc(fb.db, 'groups', admDg.dataset.admDelGrp));
       });
 
-      // HIDDEN ADMIN SHORTCUT: Double-click empty space anywhere in the app
+      // HIDDEN ADMIN SHORTCUT: Double-click empty space in sign-in.html
       $('contentArea').addEventListener('dblclick', e => {
-        const hitInteractive = e.target.closest(
-          'button, a, input, textarea, select, .card-surface, .dash-card, .welcome-banner, .member-card, .conversation-item, .msg-bubble, .chip, .comm-hd, .tabs-bar, .ov-modal'
-        );
-        if (hitInteractive) return;
-        openHiddenAdmin();
+        const hit = e.target.closest('button, a, input, textarea, select, .card-surface, .dash-card, .welcome-banner, .member-card, .conversation-item, .msg-bubble');
+        if (hit) return;
+        if (!state.isAdmin) { toast('Admin access is restricted.'); return; }
+        openEmbeddedPage('admin.html', 'admin');
+      });
+
+      // Bridge messages from embedded HTML pages inside #pageFrame
+      window.addEventListener('message', e => {
+        if (e.origin !== window.location.origin) return;
+        const d = e.data;
+        if (!d || typeof d !== 'object') return;
+        if (d.type === 'ikaze-nav' && d.href) {
+          const href = String(d.href);
+          if (href === 'index.html' || href.startsWith('index.html#')) {
+            window.location.href = href;
+          } else if (href.startsWith('sign-in.html')) {
+            const p = new URLSearchParams(href.split('?')[1] || '');
+            if (p.get('chat')) openDmChat(p.get('chat'));
+            else showNativeSection('home');
+          } else {
+            openEmbeddedPage(href, navKeyForUrl(href));
+          }
+        } else if (d.type === 'ikaze-admin') {
+          if (state.isAdmin) openEmbeddedPage('admin.html', 'admin');
+        }
       });
 
       document.addEventListener('keydown', e => {
-        if (e.key === 'Escape') { closeModal(); $('searchOverlay').classList.remove('open'); $('notifPanel').classList.remove('open'); }
+        if (e.key === 'Escape') { $('searchOverlay').classList.remove('open'); $('notifPanel').classList.remove('open'); }
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); $('searchBtn').click(); }
       });
     }
@@ -2834,8 +1703,8 @@
       const grps = state.groups.filter(g => !term || `${g.name} ${g.category}`.toLowerCase().includes(term)).slice(0, 5);
       $('searchResults').innerHTML =
         (mems.length ? `<div class="mut" style="margin:6px 0;">MEMBERS</div>` + mems.map(u => `<div class="conversation-item" data-dm-uid="${esc(u.uid)}"><div class="conv-info"><div class="name">${esc(u.name)}</div><div class="msg">${esc(u.profession || 'Member')}</div></div></div>`).join('') : '') +
-        (comms.length ? `<div class="mut" style="margin:10px 0 6px;">COMMUNITIES</div>` + comms.map(c => `<div class="conversation-item" data-open-comm="${esc(c.id)}"><div class="conv-info"><div class="name">${esc(c.name)}</div><div class="msg">${esc(c.category)}</div></div></div>`).join('') : '') +
-        (grps.length ? `<div class="mut" style="margin:10px 0 6px;">GROUPS</div>` + grps.map(g => `<div class="conversation-item" data-open-grp="${esc(g.id)}"><div class="conv-info"><div class="name">${esc(g.name)}</div><div class="msg">${esc(g.category)}</div></div></div>`).join('') : '') ||
+        (comms.length ? `<div class="mut" style="margin:10px 0 6px;">COMMUNITIES</div>` + comms.map(c => `<div class="conversation-item" data-open-page="community.html#/c/${encodeURIComponent(c.id)}" data-nav="comms"><div class="conv-info"><div class="name">${esc(c.name)}</div><div class="msg">${esc(c.category)}</div></div></div>`).join('') : '') +
+        (grps.length ? `<div class="mut" style="margin:10px 0 6px;">GROUPS</div>` + grps.map(g => `<div class="conversation-item" data-open-page="my-groups.html?group=${encodeURIComponent(g.id)}" data-nav="groups"><div class="conv-info"><div class="name">${esc(g.name)}</div><div class="msg">${esc(g.category)}</div></div></div>`).join('') : '') ||
         '<div class="empty-box">No results found.</div>';
     }
 
@@ -2961,8 +1830,7 @@
           starPos[i * 3 + 2] = -20 - Math.random() * 140;
         }
         starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
-        const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0x93c5fd, size: 0.4, transparent: true, opacity: 0.75 }));
-        scene.add(stars);
+        scene.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0x93c5fd, size: 0.4, transparent: true, opacity: 0.75 })));
 
         let mx = 0, my = 0;
         addEventListener('mousemove', e => { mx = (e.clientX / innerWidth) * 2 - 1; my = -(e.clientY / innerHeight) * 2 + 1; }, { passive: true });
