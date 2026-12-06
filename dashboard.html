@@ -4,6 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <title>IKAZE CONNECT — Nursery PhET Collaboration Hub</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2314b8a6'/%3E%3Cstop offset='1' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='28' fill='%2304111d'%3EIK%3C/text%3E%3C/svg%3E"/>
 <style>
 :root{
   --bg:#050a14;--card:rgba(14,24,44,.82);--card2:rgba(20,34,60,.9);--line:rgba(148,163,184,.16);
@@ -18,7 +19,6 @@ a{color:inherit;text-decoration:none}
 ::-webkit-scrollbar{width:6px;height:6px}
 ::-webkit-scrollbar-thumb{background:rgba(148,163,184,.28);border-radius:99px}
 
-/* Shell & Navbars */
 .app{display:flex;height:100dvh;width:100%}
 .side{width:var(--sideW);flex-shrink:0;background:rgba(8,15,29,.95);border-right:1px solid var(--line);display:flex;flex-direction:column;backdrop-filter:blur(16px);z-index:30}
 .brand{padding:17px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
@@ -50,7 +50,6 @@ a{color:inherit;text-decoration:none}
 .view{display:none;max-width:1280px;margin:0 auto}
 .view.on{display:block}
 
-/* Mobile Nav + Drawer */
 .mnav{display:none;position:fixed;left:0;right:0;bottom:0;height:calc(62px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:rgba(8,15,29,.97);border-top:1px solid var(--line);backdrop-filter:blur(16px);z-index:40;justify-content:space-around;align-items:center}
 .mb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--mut);font-size:11px;font-weight:600;padding:6px 2px;position:relative}
 .mb svg{width:19px;height:19px}
@@ -62,7 +61,6 @@ a{color:inherit;text-decoration:none}
 .dgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
 .dcard{padding:13px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-weight:600;text-align:left}
 
-/* Shared UI */
 .grid{display:grid;gap:14px}
 .g3{grid-template-columns:repeat(auto-fit,minmax(265px,1fr))}
 .g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
@@ -87,7 +85,6 @@ a{color:inherit;text-decoration:none}
 .mut{color:var(--mut);font-size:12px}
 .hide{display:none!important}
 
-/* Split Chat (Inbox & Groups) */
 .split{display:grid;grid-template-columns:285px 1fr;gap:14px;height:calc(100dvh - 110px);min-height:480px}
 .pane{background:var(--card);border:1px solid var(--line);border-radius:var(--r);display:flex;flex-direction:column;overflow:hidden}
 .pane-h{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:700}
@@ -113,7 +110,6 @@ a{color:inherit;text-decoration:none}
 .vnote audio{height:28px;max-width:210px}
 .back-m{display:none}
 
-/* Live WebRTC Room */
 .room{position:fixed;inset:0;background:#040812;z-index:90;display:none;flex-direction:column}
 .room.on{display:flex}
 .room-body{flex:1;min-height:0;display:grid;grid-template-columns:1fr 300px;gap:12px;padding:12px}
@@ -123,7 +119,6 @@ a{color:inherit;text-decoration:none}
 .vlab{position:absolute;left:10px;bottom:8px;background:rgba(4,8,18,.76);padding:3px 9px;border-radius:8px;font-size:12px;font-weight:600}
 .room-ctrl{padding:12px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:center;gap:10px;background:rgba(8,15,29,.92)}
 
-/* Poll & Overlays */
 .poll-opt{width:100%;text-align:left;padding:8px 10px;border-radius:9px;background:rgba(255,255,255,.04);border:1px solid var(--line);margin-top:6px;position:relative;overflow:hidden}
 .poll-fill{position:absolute;left:0;top:0;bottom:0;background:rgba(20,184,166,.22);z-index:0}
 .poll-txt{position:relative;z-index:1;display:flex;justify-content:space-between;font-size:12px}
@@ -156,7 +151,6 @@ a{color:inherit;text-decoration:none}
 </head>
 <body>
 
-<!-- Auth Gate (No Forgot Password) -->
 <div id="authGate" class="auth">
   <div class="acard">
     <div class="row" style="margin-bottom:14px">
@@ -179,7 +173,6 @@ a{color:inherit;text-decoration:none}
   </div>
 </div>
 
-<!-- Suspended Gate -->
 <div id="suspGate" class="auth hide">
   <div class="acard" style="border-color:rgba(244,63,94,.4)">
     <h2 style="margin-top:0;color:#fda4af">Account Suspended</h2>
@@ -188,7 +181,6 @@ a{color:inherit;text-decoration:none}
   </div>
 </div>
 
-<!-- Onboarding Modal (No DOB/Age) -->
 <div id="onboardGate" class="auth hide">
   <div class="acard" style="max-width:470px">
     <h2 style="margin-top:0">Complete Expert Profile</h2>
@@ -205,9 +197,7 @@ a{color:inherit;text-decoration:none}
   </div>
 </div>
 
-<!-- Main App -->
 <div class="app">
-  <!-- PC Sidebar -->
   <aside class="side">
     <div class="brand">
       <div class="brand-mark">IK</div>
@@ -233,7 +223,6 @@ a{color:inherit;text-decoration:none}
     </div>
   </aside>
 
-  <!-- Workspace -->
   <div class="main">
     <header class="top">
       <div class="top-l">
@@ -258,7 +247,10 @@ a{color:inherit;text-decoration:none}
     </header>
 
     <main class="content">
-      <!-- 1. Home -->
+      <div id="permWarn" class="card hide" style="border-color:rgba(244,63,94,.55);margin-bottom:14px">
+        <b>Firestore Rules Notice:</b> <span id="permWarnTxt" class="mut"></span>
+      </div>
+
       <section id="v-home" class="view on">
         <div class="hero">
           <div class="bar" style="margin-bottom:6px">
@@ -277,7 +269,6 @@ a{color:inherit;text-decoration:none}
         </div>
       </section>
 
-      <!-- 2. Experts Directory -->
       <section id="v-experts" class="view">
         <div class="bar">
           <div class="row">
@@ -289,7 +280,6 @@ a{color:inherit;text-decoration:none}
         <div id="expGrid" class="grid g3"></div>
       </section>
 
-      <!-- 3. Private Inbox -->
       <section id="v-chats" class="view">
         <div class="split" id="dmSplit">
           <div class="pane pane-list-wrap">
@@ -307,7 +297,6 @@ a{color:inherit;text-decoration:none}
         </div>
       </section>
 
-      <!-- 4. Working Groups -->
       <section id="v-groups" class="view">
         <div class="split" id="grpSplit">
           <div class="pane pane-list-wrap">
@@ -325,7 +314,6 @@ a{color:inherit;text-decoration:none}
         </div>
       </section>
 
-      <!-- 5. Live Meets -->
       <section id="v-meet" class="view">
         <div class="bar">
           <b>Live Collaboration Rooms & Scheduled Sessions</b>
@@ -337,7 +325,6 @@ a{color:inherit;text-decoration:none}
         <div id="meetGrid" class="grid g3"></div>
       </section>
 
-      <!-- 6. Sim Lab -->
       <section id="v-simlab" class="view">
         <div class="bar">
           <div class="row">
@@ -350,7 +337,6 @@ a{color:inherit;text-decoration:none}
         <div id="simGrid" class="grid g3"></div>
       </section>
 
-      <!-- 7. Communities & Polls -->
       <section id="v-comms" class="view">
         <div class="bar">
           <b>Domain Communities</b>
@@ -361,7 +347,6 @@ a{color:inherit;text-decoration:none}
         <div id="postGrid" class="grid g2"></div>
       </section>
 
-      <!-- 8. Profile -->
       <section id="v-profile" class="view">
         <div class="card" style="max-width:560px">
           <h3 style="margin-top:0">My Expert Profile</h3>
@@ -380,7 +365,6 @@ a{color:inherit;text-decoration:none}
   </div>
 </div>
 
-<!-- Phone Bottom Nav -->
 <nav class="mnav" id="mobNav">
   <button class="mb on" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Home</button>
   <button class="mb" data-v="chats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Inbox</button>
@@ -389,7 +373,6 @@ a{color:inherit;text-decoration:none}
   <button class="mb" id="moreBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>More</button>
 </nav>
 
-<!-- Mobile Drawer -->
 <div id="moreDrawer" class="drawer-bg" onclick="if(event.target===this)this.classList.remove('on')">
   <div class="drawer">
     <div class="row" style="justify-content:space-between"><b>More Sections</b><button class="btn sm" onclick="$('moreDrawer').classList.remove('on')">Close</button></div>
@@ -404,7 +387,6 @@ a{color:inherit;text-decoration:none}
   </div>
 </div>
 
-<!-- In-Platform WebRTC Live Meeting Room -->
 <div id="liveRoom" class="room">
   <div class="pane-h" style="background:rgba(8,15,29,.95)">
     <div class="row"><span class="tag live">● LIVE</span><b id="roomTitle">Meeting Room</b></div>
@@ -436,7 +418,7 @@ a{color:inherit;text-decoration:none}
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, GoogleAuthProvider, signInWithPopup, signOut, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { initializeFirestore, collection, doc, getDoc, getDocs, addDoc, setDoc, updateDoc, deleteDoc, query, orderBy, limit, onSnapshot, serverTimestamp, arrayUnion, arrayRemove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { initializeFirestore, collection, doc, getDoc, getDocs, addDoc, setDoc, updateDoc, deleteDoc, query, where, orderBy, limit, onSnapshot, serverTimestamp, arrayUnion, arrayRemove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { getStorage, ref as sRef, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
 
 const firebaseConfig = {
@@ -470,17 +452,15 @@ const fmtTime = ts => { if(!ts)return ''; const d=ts.toDate?ts.toDate():new Date
 const fmtKigali = ts => { if(!ts)return 'TBD'; const d=ts.toDate?ts.toDate():new Date(ts); return isNaN(d)?'TBD':d.toLocaleString('en-GB',{timeZone:'Africa/Kigali',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})+' CAT'; };
 const toast = m => { const t=$('toast'); t.textContent=m; t.classList.add('on'); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('on'),2800); };
 
-let ME = null, MY_DOC = null, IS_SIGNIN = true, SOUND_ON = localStorage.getItem('ik_sound') !== '0';
+let ME = null, MY_DOC = null, ACTIVE_UID = null, IS_SIGNIN = true, SOUND_ON = localStorage.getItem('ik_sound') !== '0';
 let USERS = [], GROUPS = [], MEETS = [], COMMS = [], SIMS = [], POSTS = [], NOTIFS = [], ALL_DMS = [];
-let curDmPeer = null, curGrpId = null, unsubDm = null, unsubGrp = null;
+let curDmPeer = null, curGrpId = null, unsubDm = null, unsubGrp = null, streamUnsubs = [], deniedCols = new Set();
 let replyCtx = { dm:null, grp:null }, editCtx = { dm:null, grp:null }, recState = { rec:null, chunks:[] };
 let initialLoad = true, seenAlertIds = new Set();
 
-/* Populate Selects */
 [$('obDom'),$('eDom'),$('sDom'),$('pDom')].forEach(sel => Object.entries(DOMAINS).forEach(([k,v]) => sel.innerHTML += `<option value="${k}">${esc(v)}</option>`));
 [$('obRole'),$('pRole')].forEach(sel => EXPERT_ROLES.forEach(r => sel.innerHTML += `<option>${esc(r)}</option>`));
 
-/* Ringing Bell Audio */
 let audioCtx = null;
 function playBellRing(){
   if(!SOUND_ON) return;
@@ -506,7 +486,6 @@ if(!SOUND_ON) $('soundBtn').style.opacity='.45';
 $('bellBtn').onclick = e => { e.stopPropagation(); $('notifPop').classList.toggle('on'); };
 document.addEventListener('click', e => { if(!$('notifPop').contains(e.target) && e.target!==$('bellBtn')) $('notifPop').classList.remove('on'); });
 
-/* Navigation */
 const TITLES = {home:'Home',experts:'Experts',chats:'Inbox',groups:'Working Groups',meet:'Live Meets',simlab:'Sim Lab',comms:'Communities',profile:'My Profile'};
 window.go = v => {
   document.querySelectorAll('.view').forEach(el => el.classList.toggle('on', el.id==='v-'+v));
@@ -516,7 +495,13 @@ window.go = v => {
 document.querySelectorAll('#pcNav .nb, #mobNav .mb[data-v]').forEach(b => b.onclick = () => go(b.dataset.v));
 $('moreBtn').onclick = () => $('moreDrawer').classList.add('on');
 
-/* Auth */
+function stopStreams(){
+  streamUnsubs.forEach(u=>{try{u()}catch{}}); streamUnsubs=[];
+  if(unsubDm){unsubDm();unsubDm=null;}
+  if(unsubGrp){unsubGrp();unsubGrp=null;}
+  ACTIVE_UID = null;
+}
+
 window.setAuthMode = signIn => {
   IS_SIGNIN = signIn;
   $('tabIn').className = 'btn sm '+(signIn?'p':''); $('tabUp').className = 'btn sm '+(!signIn?'p':'');
@@ -533,10 +518,11 @@ $('authForm').onsubmit = async e => {
   }catch(err){ $('authErr').textContent = err.message; }
 };
 $('gBtn').onclick = async () => { $('authErr').textContent=''; try{ await signInWithPopup(auth,new GoogleAuthProvider()); }catch(e){ $('authErr').textContent=e.message; } };
-window.doSignOut = () => signOut(auth);
+window.doSignOut = () => { stopStreams(); return signOut(auth); };
 
 onAuthStateChanged(auth, async user => {
-  if(!user){ ME=null; $('authGate').classList.remove('hide'); $('suspGate').classList.add('hide'); $('onboardGate').classList.add('hide'); return; }
+  if(!user){ stopStreams(); ME=null; $('authGate').classList.remove('hide'); $('suspGate').classList.add('hide'); $('onboardGate').classList.add('hide'); return; }
+  if(ACTIVE_UID === user.uid) return;
   ME = user; $('authGate').classList.add('hide');
   const snap = await getDoc(doc(db,'users',user.uid)).catch(()=>null);
   if(!snap || !snap.exists()){
@@ -591,48 +577,65 @@ $('profForm').onsubmit = async e => {
   Object.assign(MY_DOC, upd); toast('Profile updated');
 };
 
-/* Streams */
+const onSnapErr = label => err => {
+  if(err?.code === 'permission-denied'){
+    deniedCols.add(label);
+    $('permWarn').classList.remove('hide');
+    $('permWarnTxt').textContent = `Permission denied on: ${[...deniedCols].join(', ')}. Open Firebase Console → Firestore → Rules and click Publish with the updated firestore.rules.`;
+  }
+};
+
 function startStreams(){
-  onSnapshot(collection(db,'users'), s => {
+  stopStreams(); ACTIVE_UID = ME.uid; deniedCols.clear(); $('permWarn').classList.add('hide');
+
+  streamUnsubs.push(onSnapshot(collection(db,'users'), s => {
     USERS = s.docs.map(d=>({id:d.id,...d.data()})).filter(u=>u.status!=='suspended');
     $('statExp').textContent = USERS.length; renderExperts(); renderDmThreads();
-  });
-  onSnapshot(collection(db,'groups'), s => {
+  }, onSnapErr('users')));
+
+  streamUnsubs.push(onSnapshot(collection(db,'groups'), s => {
     GROUPS = s.docs.map(d=>({id:d.id,...d.data()}));
     $('statGrp').textContent = GROUPS.length; renderGroups();
-  });
-  onSnapshot(query(collection(db,'meetings'), orderBy('scheduledAt','desc')), s => {
-    MEETS = s.docs.map(d=>({id:d.id,...d.data()}));
+  }, onSnapErr('groups')));
+
+  streamUnsubs.push(onSnapshot(collection(db,'meetings'), s => {
+    MEETS = s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.scheduledAt?.seconds||0)-(a.scheduledAt?.seconds||0));
     const live = MEETS.filter(m=>m.status==='live');
     $('liveBadge').textContent = live.length; $('liveBadge').classList.toggle('hide', !live.length);
     $('topLiveChip').classList.toggle('hide', !live.length); $('mobLiveDot').classList.toggle('hide', !live.length);
     if(!initialLoad && live.some(m=>!seenAlertIds.has('m_'+m.id))){ live.forEach(m=>seenAlertIds.add('m_'+m.id)); playBellRing(); }
     renderMeets(); renderHomeLive(live);
-  });
-  onSnapshot(collection(db,'communities'), async s => {
+  }, onSnapErr('meetings')));
+
+  streamUnsubs.push(onSnapshot(collection(db,'communities'), async s => {
     COMMS = s.docs.map(d=>({id:d.id,...d.data()}));
     const sims=[], posts=[];
     await Promise.all(COMMS.map(async c=>{
       const is = await getDocs(collection(db,'communities',c.id,'items')).catch(()=>({docs:[]}));
       is.docs.forEach(d=>sims.push({id:d.id,cid:c.id,cname:c.name,...d.data()}));
-      const ps = await getDocs(query(collection(db,'communities',c.id,'posts'),orderBy('createdAt','desc'),limit(15))).catch(()=>({docs:[]}));
+      const ps = await getDocs(query(collection(db,'communities',c.id,'posts'),limit(20))).catch(()=>({docs:[]}));
       ps.docs.forEach(d=>posts.push({id:d.id,cid:c.id,cname:c.name,...d.data()}));
     }));
     SIMS=sims; POSTS=posts.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
     $('statSim').textContent = SIMS.length; renderSims(); renderComms();
-  });
-  onSnapshot(query(collection(db,'messages'), orderBy('createdAt','desc'), limit(150)), s => {
-    ALL_DMS = s.docs.map(d=>({id:d.id,...d.data()})).filter(m=>(m.participants||[]).includes(ME.uid));
+  }, onSnapErr('communities')));
+
+  streamUnsubs.push(onSnapshot(query(collection(db,'messages'), where('participants','array-contains',ME.uid)), s => {
+    ALL_DMS = s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+    if(!initialLoad && ALL_DMS[0] && ALL_DMS[0].senderId!==ME.uid && ALL_DMS[0].senderId!==curDmPeer && !seenAlertIds.has('dm_'+ALL_DMS[0].id)){
+      seenAlertIds.add('dm_'+ALL_DMS[0].id); playBellRing();
+    }
     renderDmThreads();
-  });
-  onSnapshot(query(collection(db,'users',ME.uid,'notifications'), orderBy('createdAt','desc'), limit(25)), s => {
+  }, onSnapErr('messages')));
+
+  streamUnsubs.push(onSnapshot(query(collection(db,'users',ME.uid,'notifications'), orderBy('createdAt','desc'), limit(25)), s => {
     NOTIFS = s.docs.map(d=>({id:d.id,...d.data()}));
     const unread = NOTIFS.filter(n=>!n.read);
     $('bellCount').textContent = unread.length; $('bellCount').classList.toggle('hide', !unread.length);
     if(!initialLoad && unread.some(n=>!seenAlertIds.has('n_'+n.id))){ unread.forEach(n=>seenAlertIds.add('n_'+n.id)); playBellRing(); }
     renderNotifs();
     setTimeout(()=>{ initialLoad = false; }, 1200);
-  });
+  }, onSnapErr('notifications')));
 }
 
 function renderNotifs(){
@@ -651,7 +654,6 @@ window.openNotif = async (id, sec) => {
 $('markAllRead').onclick = () => Promise.all(NOTIFS.filter(n=>!n.read).map(n=>updateDoc(doc(db,'users',ME.uid,'notifications',n.id),{read:true}).catch(()=>{})));
 async function notifyUser(uid,title,body,section='chats'){ if(uid && uid!==ME.uid) await addDoc(collection(db,'users',uid,'notifications'),{title,body,section,read:false,createdAt:serverTimestamp()}).catch(()=>{}); }
 
-/* 1. Home Live Banner */
 function renderHomeLive(live){
   $('homeLiveWrap').innerHTML = live.map(m=>`
     <div class="card" style="border-color:rgba(34,197,94,.45);background:rgba(20,184,166,.09)">
@@ -662,7 +664,6 @@ function renderHomeLive(live){
     </div>`).join('');
 }
 
-/* 2. Experts */
 $('eSearch').oninput = $('eDom').onchange = () => renderExperts();
 function renderExperts(){
   const q = $('eSearch').value.toLowerCase().trim(), d = $('eDom').value;
@@ -681,7 +682,6 @@ function renderExperts(){
     </div>`).join('') || '<div class="card mut">No experts match your filter.</div>';
 }
 
-/* 3 & 4. Rich Chat Engine */
 function buildComposer(k){
   const p = k==='dm'?'dm':'grp', rep = replyCtx[k], edt = editCtx[k];
   return `
@@ -789,7 +789,6 @@ window.toggleVoice = async k => {
   }catch{ toast('Microphone blocked'); }
 };
 
-/* DM Threads */
 function renderDmThreads(){
   const map = new Map();
   ALL_DMS.forEach(m=>{ const p=(m.participants||[]).find(id=>id!==ME?.uid); if(p && !map.has(p)) map.set(p,m); });
@@ -807,14 +806,15 @@ window.startDm = pid => {
   $('dmSplit').classList.add('chat-open'); $('dmComp').classList.remove('hide'); $('dmComp').innerHTML=buildComposer('dm');
   if(unsubDm) unsubDm();
   const key = [ME.uid,pid].sort().join('_');
-  unsubDm = onSnapshot(query(collection(db,'messages'),orderBy('createdAt','asc')), s => {
-    const list = s.docs.map(d=>({id:d.id,...d.data()})).filter(m=>m.participantsKey===key);
+  unsubDm = onSnapshot(query(collection(db,'messages'), where('participants','array-contains',ME.uid)), s => {
+    const list = s.docs.map(d=>({id:d.id,...d.data()}))
+      .filter(m=>m.participantsKey===key || ((m.participants||[]).includes(ME.uid)&&(m.participants||[]).includes(pid)))
+      .sort((a,b)=>(a.createdAt?.seconds||0)-(b.createdAt?.seconds||0));
     const box = $('dmMsgs'); box.innerHTML = list.length ? list.map(m=>renderMsgHtml(m,'dm',pid)).join('') : '<div class="mut" style="margin:auto">Start the conversation!</div>';
     box.scrollTop = box.scrollHeight;
-  });
+  }, onSnapErr('dm-thread'));
 };
 
-/* Working Groups */
 function renderGroups(){
   $('grpList').innerHTML = GROUPS.map(g=>`
     <button class="titem ${curGrpId===g.id?'on':''}" onclick="openGroup('${g.id}')">
@@ -833,7 +833,7 @@ window.openGroup = async gid => {
   unsubGrp = onSnapshot(query(collection(db,'groups',gid,'messages'),orderBy('createdAt','asc')), s => {
     const box = $('grpMsgs'); box.innerHTML = s.docs.length ? s.docs.map(d=>renderMsgHtml({id:d.id,...d.data()},'grp',gid)).join('') : '<div class="mut" style="margin:auto">No messages yet.</div>';
     box.scrollTop = box.scrollHeight;
-  });
+  }, onSnapErr('group-chat'));
 };
 window.toggleGroup = async (gid, join) => { await updateDoc(doc(db,'groups',gid),{members:join?arrayUnion(ME.uid):arrayRemove(ME.uid)}); openGroup(gid); };
 window.openGroupModal = () => {
@@ -846,7 +846,6 @@ window.openGroupModal = () => {
   $('gForm').onsubmit = async e => { e.preventDefault(); await addDoc(collection(db,'groups'),{name:$('gName').value.trim(),domain:$('gDom').value,description:$('gDesc').value.trim(),members:[ME.uid],createdBy:ME.uid,createdAt:serverTimestamp()}); closeModal(); toast('Group created'); };
 };
 
-/* 5. Live Meetings + WebRTC Room */
 function renderMeets(){
   $('meetGrid').innerHTML = MEETS.map(m => {
     const live = m.status==='live';
@@ -896,17 +895,17 @@ window.joinRoom = async mid => {
       if(!peers[p.uid] && ME.uid < p.uid) callPeer(p.uid, p.name);
       const lb = document.getElementById('lbl_'+p.uid); if(lb) lb.textContent = (p.hand?'✋ ':'')+p.name;
     });
-  }));
+  }, onSnapErr('room-parts')));
   roomUnsubs.push(onSnapshot(collection(db,'meetings',mid,'signals'), s => {
     s.docChanges().forEach(async ch => {
       if(ch.type!=='added') return;
       const sig = ch.doc.data(); if(sig.to !== ME.uid) return;
       await handleSignal(sig); deleteDoc(ch.doc.ref).catch(()=>{});
     });
-  }));
+  }, onSnapErr('room-signals')));
   roomUnsubs.push(onSnapshot(query(collection(db,'meetings',mid,'chat'),orderBy('createdAt','asc')), s => {
     $('roomMsgs').innerHTML = s.docs.map(d=>{const x=d.data();return `<div class="msg ${x.uid===ME.uid?'me':''}"><b>${esc(x.name)}:</b> ${esc(x.text)}</div>`;}).join('');
-  }));
+  }, onSnapErr('room-chat')));
 };
 function addTile(uid, label, stream, muted=false){
   let el = document.getElementById('tile_'+uid);
@@ -952,7 +951,6 @@ window.leaveRoom = async () => {
   roomId=null; $('liveRoom').classList.remove('on');
 };
 
-/* 6. Sim Lab */
 $('sDom').onchange = $('sAge').onchange = $('sStage').onchange = () => renderSims();
 function renderSims(){
   const d=$('sDom').value, a=$('sAge').value, st=$('sStage').value;
@@ -1007,7 +1005,6 @@ window.openSimModal = () => {
   };
 };
 
-/* 7. Communities & Polls */
 function renderComms(){
   $('commGrid').innerHTML = COMMS.map(c => {
     const isMem = (c.members||[]).includes(ME?.uid), isPend = (c.pendingMembers||[]).includes(ME?.uid);
