@@ -12,28 +12,25 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
-    tailwind.config = {
-        theme: {
-            extend: {
-                fontFamily: {
-                    serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-                    sans: ['"Plus Jakarta Sans"', '"Inter"', 'sans-serif'],
-                },
-                colors: {
-                    brand: {
-                        DEFAULT: '#0a6cff',
-                        hover: '#2563eb',
-                        dark: '#020617'
-                    }
-                }
-            }
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+          sans: ['"Plus Jakarta Sans"', '"Inter"', 'sans-serif'],
+        },
+        colors: {
+          brand: {
+            DEFAULT: '#0a6cff',
+            hover: '#2563eb',
+            dark: '#020617'
+          }
         }
+      }
     }
+  };
 </script>
 <style>
-/* ==========================================================================
-   Global Styles & Resets
-   ========================================================================== */
 *,*::before,*::after{box-sizing:border-box}
 html,body{margin:0;padding:0;min-height:100%;background:#020617;color:#fff;font-family:'Inter',sans-serif;overflow-x:hidden}
 img{max-width:100%;display:block}
@@ -41,163 +38,122 @@ a{color:inherit;text-decoration:none}
 button{cursor:pointer;background:none;border:none}
 .no-scroll{overflow:hidden}
 
-/* ==========================================================================
-   Background Layers
-   ========================================================================== */
-/* 1. Base Color Shift */
-.animated-color-bg {
-  position: fixed; inset: 0; z-index: -6;
-  background: linear-gradient(45deg, #020617, #0a1128, #020617, #040b1c);
-  background-size: 400% 400%;
-  animation: bgShift 20s ease infinite;
+/* Background Layers */
+.animated-color-bg{
+  position:fixed;inset:0;z-index:-6;
+  background:linear-gradient(45deg,#020617,#0a1128,#020617,#040b1c);
+  background-size:400% 400%;
+  animation:bgShift 20s ease infinite;
 }
-@keyframes bgShift {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
+@keyframes bgShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+.hero-slider{position:fixed;inset:0;z-index:-5;overflow:hidden}
+.hero-slider img{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;opacity:0;animation:fadeHeroSlide 24s infinite;
+}
+.hero-slider img:nth-child(1){animation-delay:0s}
+.hero-slider img:nth-child(2){animation-delay:6s}
+.hero-slider img:nth-child(3){animation-delay:12s}
+.hero-slider img:nth-child(4){animation-delay:18s}
+@keyframes fadeHeroSlide{0%{opacity:0}5%{opacity:.4}25%{opacity:.4}30%{opacity:0}100%{opacity:0}}
+
+.video-bg{
+  position:fixed;inset:0;width:100%;height:100%;
+  object-fit:cover;z-index:-4;opacity:.3;
+  mix-blend-mode:screen;pointer-events:none;transition:opacity .5s ease;
 }
 
-/* 2. Hero Tech Image Slider */
-.hero-slider {
-  position: fixed; inset: 0; z-index: -5; overflow: hidden;
-}
-.hero-slider img {
-  position: absolute; inset: 0; width: 100%; height: 100%;
-  object-fit: cover; opacity: 0; animation: fadeHeroSlide 24s infinite;
-}
-.hero-slider img:nth-child(1) { animation-delay: 0s; }
-.hero-slider img:nth-child(2) { animation-delay: 6s; }
-.hero-slider img:nth-child(3) { animation-delay: 12s; }
-.hero-slider img:nth-child(4) { animation-delay: 18s; }
-@keyframes fadeHeroSlide {
-  0% { opacity: 0; }
-  5% { opacity: 0.4; }
-  25% { opacity: 0.4; }
-  30% { opacity: 0; }
-  100% { opacity: 0; }
+#matrix-canvas{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  z-index:-3;opacity:.6;pointer-events:none;
+  mask-image:linear-gradient(to bottom,black 0%,black 70%,transparent 100%);
+  -webkit-mask-image:linear-gradient(to bottom,black 0%,black 70%,transparent 100%);
 }
 
-/* 3. 3D Video Background */
-.video-bg {
-  position: fixed; inset: 0; width: 100%; height: 100%;
-  object-fit: cover; z-index: -4; opacity: 0.3;
-  mix-blend-mode: screen; pointer-events: none;
-  transition: opacity 0.5s ease;
+#natura-bg-container{
+  position:fixed;inset:0;z-index:-2;background:#000;
+  opacity:0;transition:opacity 1s ease;pointer-events:none;
+}
+#natura-bg-container.active{opacity:1}
+.natura-video-layer{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;opacity:0;transition:opacity 2000ms ease-in-out;will-change:opacity;
 }
 
-/* 4. Matrix Digital Rain */
-#matrix-canvas {
-  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-  z-index: -3; opacity: 0.6; pointer-events: none;
-  mask-image: linear-gradient(to bottom, black 0%, black 70%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, black 0%, black 70%, transparent 100%);
+.overlay-dark{
+  position:fixed;inset:0;z-index:-1;
+  background:linear-gradient(180deg,rgba(2,6,23,.72) 0%,rgba(2,6,23,.42) 40%,rgba(2,6,23,.95) 100%);
+  pointer-events:none;
 }
 
-/* 5. NaturaVista Video Container (Below Hero) */
-#natura-bg-container {
-  position: fixed; inset: 0; z-index: -2; background: #000;
-  opacity: 0; transition: opacity 1s ease; pointer-events: none;
-}
-#natura-bg-container.active {
-  opacity: 1;
-}
-.natura-video-layer {
-  position: absolute; inset: 0; width: 100%; height: 100%;
-  object-fit: cover; opacity: 0;
-  transition: opacity 2000ms ease-in-out;
-  will-change: opacity;
-}
-
-/* Overlays */
-.overlay-dark {
-  position: fixed; inset: 0; z-index: -1;
-  background: linear-gradient(180deg, rgba(2,6,23,0.7) 0%, rgba(2,6,23,0.4) 40%, rgba(2,6,23,0.95) 100%);
-  pointer-events: none;
-}
-
-/* ==========================================================================
-   Primitives & Typography
-   ========================================================================== */
+/* Primitives & Typography */
 .icon{width:24px;height:24px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
 .icon--sm{width:16px;height:16px}
-.icon--lg{width:32px;height:32px}
 
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  padding: 12px 24px; border-radius: 999px; font-weight: 700; font-size: 0.85rem;
-  letter-spacing: 0.1em; border: 1px solid transparent; transition: all 0.2s ease;
-  white-space: nowrap; user-select: none; text-transform: uppercase;
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 24px;border-radius:999px;font-weight:700;font-size:.85rem;
+  letter-spacing:.1em;border:1px solid transparent;transition:all .2s ease;
+  white-space:nowrap;user-select:none;text-transform:uppercase;
 }
-.btn--primary { background: #0a6cff; color: #fff; box-shadow: 0 0 20px rgba(10,108,255,0.4); }
-.btn--primary:hover { background: #2563eb; box-shadow: 0 0 30px rgba(10,108,255,0.6); }
-.btn--ghost { background: rgba(10,17,40,0.5); color: #d1d5db; border-color: rgba(255,255,255,0.1); }
-.btn--ghost:hover { background: rgba(10,108,255,0.1); color: #fff; border-color: #0a6cff; }
+.btn--primary{background:#0a6cff;color:#fff;box-shadow:0 0 20px rgba(10,108,255,.4)}
+.btn--primary:hover{background:#2563eb;box-shadow:0 0 30px rgba(10,108,255,.6)}
+.btn--ghost{background:rgba(10,17,40,.55);color:#d1d5db;border-color:rgba(255,255,255,.12)}
+.btn--ghost:hover{background:rgba(10,108,255,.12);color:#fff;border-color:#0a6cff}
 
-.glass-nav {
-  background: rgba(2, 6, 23, 0.6);
-  backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(255,255,255,0.05);
-}
-
-/* ==========================================================================
-   Layout Sections
-   ========================================================================== */
-.section-padding { padding: 100px 20px; }
-@media(min-width: 768px) { .section-padding { padding: 120px 24px; } }
-
-/* Hero */
-.hero {
-  position: relative; min-height: 100vh; display: flex; flex-direction: column;
-  align-items: center; justify-content: center; text-align: center;
-  padding: 140px 20px 80px;
-}
-.hero__headline {
-  font-size: clamp(2.5rem, 6vw, 5rem); font-weight: 900; line-height: 1.1;
-  text-transform: uppercase; letter-spacing: -0.02em; margin: 0 0 24px;
-  text-shadow: 0 0 40px rgba(10,108,255,0.4);
-}
-.hero__sub {
-  font-size: clamp(1rem, 1.5vw, 1.25rem); color: #d1d5db; line-height: 1.7;
-  max-width: 800px; margin: 0 auto 40px;
+.glass-nav{
+  background:rgba(2,6,23,.68);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(255,255,255,.07);
 }
 
-/* Sections */
-.section-title {
-  font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; letter-spacing: -0.02em;
-  line-height: 1.2; margin: 0 0 20px;
-}
-.section-lead { font-size: 1.1rem; color: #d1d5db; line-height: 1.7; max-width: 800px; margin: 0 auto 48px; }
+/* Layout */
+.section-padding{padding:88px 20px}
+@media(min-width:768px){.section-padding{padding:112px 24px}}
 
-/* Cards */
-.card-glass {
-  background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1);
-  border-radius: 20px; backdrop-filter: blur(10px); transition: all 0.3s;
+.hero{
+  position:relative;min-height:100vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;
+  padding:128px 20px 80px;
 }
-.card-glass:hover { border-color: rgba(10,108,255,0.5); transform: translateY(-4px); box-shadow: 0 10px 30px -10px rgba(10,108,255,0.2); }
-
-/* ==========================================================================
-   Responsive Nav
-   ========================================================================== */
-.mob-drawer {
-  position: fixed; top: 0; right: 0; bottom: 0; width: min(320px, 85vw); z-index: 100;
-  background: #020617; border-left: 1px solid rgba(255,255,255,0.1);
-  transform: translateX(100%); transition: transform 0.3s ease;
-  display: flex; flex-direction: column; padding: 24px; overflow-y: auto;
+.hero__headline{
+  font-size:clamp(2.4rem,6vw,5rem);font-weight:900;line-height:1.08;
+  text-transform:uppercase;letter-spacing:-.02em;margin:0 0 24px;
+  text-shadow:0 0 40px rgba(10,108,255,.4);
 }
-.mob-drawer.open { transform: translateX(0); }
-.mob-backdrop {
-  position: fixed; inset: 0; z-index: 90; background: rgba(0,0,0,0.8);
-  opacity: 0; pointer-events: none; transition: opacity 0.3s;
+.hero__sub{
+  font-size:clamp(1rem,1.5vw,1.2rem);color:#d1d5db;line-height:1.7;
+  max-width:780px;margin:0 auto 38px;
 }
-.mob-backdrop.open { opacity: 1; pointer-events: auto; }
 
-/* Scroll Reveal Animation */
-.reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
-.reveal.active { opacity: 1; transform: translateY(0); }
+.card-glass{
+  background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.1);
+  border-radius:20px;backdrop-filter:blur(10px);transition:all .3s ease;
+}
+.card-glass:hover{border-color:rgba(10,108,255,.5);transform:translateY(-4px);box-shadow:0 10px 30px -10px rgba(10,108,255,.22)}
 
-/* Hide elements if not authenticated */
-.auth-required { display: none !important; }
-.auth-visible { display: flex !important; }
+/* Mobile Drawer */
+.mob-drawer{
+  position:fixed;top:0;right:0;bottom:0;width:min(320px,85vw);z-index:100;
+  background:#020617;border-left:1px solid rgba(255,255,255,.1);
+  transform:translateX(100%);transition:transform .3s ease;
+  display:flex;flex-direction:column;padding:24px;overflow-y:auto;
+}
+.mob-drawer.open{transform:translateX(0)}
+.mob-backdrop{
+  position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.78);
+  backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .3s;
+}
+.mob-backdrop.open{opacity:1;pointer-events:auto}
+
+/* Scroll Reveal */
+.reveal{opacity:0;transform:translateY(28px);transition:all .75s ease-out}
+.reveal.active{opacity:1;transform:translateY(0)}
+
+/* Auth State Toggle */
+.auth-required{display:none!important}
+.auth-visible{display:flex!important}
 </style>
 </head>
 <body class="text-white antialiased overflow-x-hidden">
@@ -231,13 +187,7 @@ button{cursor:pointer;background:none;border:none}
 
 <!-- ===================== SVG ICON SPRITE ===================== -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <defs>
-    <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0a6cff"/><stop offset="1" stop-color="#2563eb"/>
-    </linearGradient>
-  </defs>
   <symbol id="i-hexagon" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></symbol>
-  <symbol id="i-chevron-right" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
   <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
@@ -264,102 +214,118 @@ button{cursor:pointer;background:none;border:none}
   <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
   <symbol id="i-log-out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></symbol>
   <symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></symbol>
+  <symbol id="i-trending" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></symbol>
+  <symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></symbol>
 </svg>
 
 <!-- ===================== PUBLIC SITE ===================== -->
 <div id="publicSite">
 
-  <!-- NAV -->
-  <nav class="fixed top-0 left-0 right-0 z-50 glass-nav transition-all duration-300">
-    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-3 text-white">
-        <div class="text-brand bg-blue-500/10 p-2 rounded-lg border border-blue-500/30">
-          <svg class="icon" viewBox="0 0 24 24"><use href="#i-hexagon"/></svg>
-        </div>
-        <span class="text-xl font-bold tracking-widest uppercase hidden sm:block">IKAZE CONNECT</span>
-      </a>
+  <!-- RESPONSIVE NAVBAR -->
+  <header>
+    <nav class="fixed top-0 left-0 right-0 z-50 glass-nav transition-all duration-300" aria-label="Primary Navigation">
+      <div class="max-w-[1400px] mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
+        <a href="#home" class="flex items-center gap-3 text-white shrink-0">
+          <div class="text-brand bg-blue-500/10 p-2 rounded-lg border border-blue-500/30">
+            <svg class="icon" viewBox="0 0 24 24"><use href="#i-hexagon"/></svg>
+          </div>
+          <span class="text-base sm:text-xl font-bold tracking-widest uppercase">IKAZE CONNECT</span>
+        </a>
 
-      <!-- Desktop Links -->
-      <div class="hidden lg:flex items-center gap-8 px-8 py-3 rounded-full bg-white/5 border border-white/10 backdrop-blur-md">
-        <a href="#home" class="text-xs font-bold tracking-widest uppercase text-white transition-colors">Home</a>
-        <a href="discover.html" class="restricted-link text-xs font-bold tracking-widest uppercase text-gray-400 hover:text-white transition-colors">Discover</a>
-        <a href="community.html" class="restricted-link text-xs font-bold tracking-widest uppercase text-gray-400 hover:text-white transition-colors">Community</a>
-        <a href="my-groups.html" class="restricted-link text-xs font-bold tracking-widest uppercase text-gray-400 hover:text-white transition-colors">My Groups</a>
-        <a href="#about" class="text-xs font-bold tracking-widest uppercase text-gray-400 hover:text-white transition-colors">About</a>
-      </div>
-
-      <!-- Actions -->
-      <div class="flex items-center gap-4">
-        <!-- Sign In / Join (Logged Out State) -->
-        <div class="logged-out flex items-center gap-4">
-          <a href="sign-in.html" class="text-xs font-bold tracking-widest uppercase text-white hover:text-brand transition-colors hidden sm:block">Sign In</a>
-          <a href="sign-in.html" class="px-6 py-2.5 rounded-full text-xs font-bold tracking-widest uppercase text-white bg-brand border border-brand shadow-[0_0_20px_rgba(10,108,255,0.4)] hover:bg-brand-hover transition-all">
-            Join Now
-          </a>
+        <!-- Desktop Links -->
+        <div class="hidden lg:flex items-center gap-7 px-7 py-2.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md">
+          <a href="#home" class="text-xs font-bold tracking-widest uppercase text-white hover:text-brand transition-colors">Home</a>
+          <a href="dashboard.html?section=discover" class="restricted-link text-xs font-bold tracking-widest uppercase text-gray-300 hover:text-white transition-colors">Discover</a>
+          <a href="dashboard.html?section=comms" class="restricted-link text-xs font-bold tracking-widest uppercase text-gray-300 hover:text-white transition-colors">Communities</a>
+          <a href="dashboard.html?section=groups" class="restricted-link text-xs font-bold tracking-widest uppercase text-gray-300 hover:text-white transition-colors">My Groups</a>
+          <a href="#about" class="text-xs font-bold tracking-widest uppercase text-gray-300 hover:text-white transition-colors">About</a>
         </div>
-        
-        <!-- Dashboard (Logged In State) -->
-        <div class="logged-in auth-required items-center gap-4">
-          <a href="my-groups.html" class="flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold tracking-widest uppercase text-white bg-brand border border-brand shadow-[0_0_20px_rgba(10,108,255,0.4)] hover:bg-brand-hover transition-all">
-            <svg class="icon icon--sm"><use href="#i-user"/></svg> Dashboard
-          </a>
-          <button id="btnLogout" class="text-gray-400 hover:text-red-400 transition-colors" title="Log Out">
-            <svg class="icon"><use href="#i-log-out"/></svg>
+
+        <!-- Desktop Actions & Mobile Hamburger -->
+        <div class="flex items-center gap-3">
+          <!-- Logged Out -->
+          <div class="logged-out flex items-center gap-3">
+            <a href="dashboard.html" class="text-xs font-bold tracking-widest uppercase text-gray-200 hover:text-brand transition-colors hidden sm:block">Sign In</a>
+            <a href="dashboard.html" class="px-5 py-2.5 rounded-full text-xs font-bold tracking-widest uppercase text-white bg-brand border border-brand shadow-[0_0_20px_rgba(10,108,255,0.4)] hover:bg-brand-hover transition-all">
+              Join Now
+            </a>
+          </div>
+
+          <!-- Logged In -->
+          <div class="logged-in auth-required items-center gap-3">
+            <a href="dashboard.html" class="flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold tracking-widest uppercase text-white bg-brand border border-brand shadow-[0_0_20px_rgba(10,108,255,0.4)] hover:bg-brand-hover transition-all">
+              <svg class="icon icon--sm"><use href="#i-user"/></svg> Dashboard
+            </a>
+            <button type="button" id="btnLogout" class="hidden sm:flex p-2 rounded-lg text-gray-400 hover:text-red-400 hover:bg-white/5 transition-colors" title="Sign Out" aria-label="Sign Out">
+              <svg class="icon"><use href="#i-log-out"/></svg>
+            </button>
+          </div>
+
+          <button type="button" id="mobMenuBtn" class="lg:hidden text-white p-2 rounded-lg hover:bg-white/10 transition-colors" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobDrawer">
+            <svg class="icon"><use href="#i-menu"/></svg>
           </button>
         </div>
-
-        <button id="mobMenuBtn" class="lg:hidden text-white p-1" aria-label="Open menu">
-          <svg class="icon"><use href="#i-menu"/></svg>
-        </button>
       </div>
-    </div>
-  </nav>
+    </nav>
+  </header>
 
-  <!-- Mobile Drawer -->
-  <div class="mob-backdrop" id="mobBackdrop"></div>
-  <aside class="mob-drawer" id="mobDrawer">
-    <div class="flex justify-between items-center mb-8">
-      <span class="text-xl font-bold tracking-widest uppercase">IKAZE</span>
-      <button id="mobCloseBtn" class="text-gray-400 hover:text-white"><svg class="icon"><use href="#i-x"/></svg></button>
+  <!-- Mobile Slide-Over Drawer -->
+  <div class="mob-backdrop" id="mobBackdrop" aria-hidden="true"></div>
+  <aside class="mob-drawer" id="mobDrawer" aria-label="Mobile Navigation" aria-hidden="true">
+    <div class="flex justify-between items-center mb-8 pb-4 border-b border-white/10">
+      <div class="flex items-center gap-2.5">
+        <span class="text-brand"><svg class="icon" viewBox="0 0 24 24"><use href="#i-hexagon"/></svg></span>
+        <span class="text-lg font-bold tracking-widest uppercase">IKAZE</span>
+      </div>
+      <button type="button" id="mobCloseBtn" class="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/10" aria-label="Close navigation menu">
+        <svg class="icon"><use href="#i-x"/></svg>
+      </button>
     </div>
-    <div class="flex flex-col gap-4 flex-1">
-      <a href="#home" class="text-lg font-bold text-gray-300 hover:text-white uppercase tracking-wider">Home</a>
-      <a href="discover.html" class="restricted-link text-lg font-bold text-gray-300 hover:text-white uppercase tracking-wider">Discover</a>
-      <a href="community.html" class="restricted-link text-lg font-bold text-gray-300 hover:text-white uppercase tracking-wider">Community</a>
-      <a href="my-groups.html" class="restricted-link text-lg font-bold text-gray-300 hover:text-white uppercase tracking-wider">My Groups</a>
-      <a href="#about" class="text-lg font-bold text-gray-300 hover:text-white uppercase tracking-wider">About</a>
+
+    <div class="flex flex-col gap-3 flex-1">
+      <a href="#home" class="py-2 px-3 rounded-xl text-base font-bold text-gray-200 hover:text-white hover:bg-white/5 uppercase tracking-wider">Home</a>
+      <a href="dashboard.html?section=discover" class="restricted-link py-2 px-3 rounded-xl text-base font-bold text-gray-300 hover:text-white hover:bg-white/5 uppercase tracking-wider">Discover</a>
+      <a href="dashboard.html?section=comms" class="restricted-link py-2 px-3 rounded-xl text-base font-bold text-gray-300 hover:text-white hover:bg-white/5 uppercase tracking-wider">Communities</a>
+      <a href="dashboard.html?section=groups" class="restricted-link py-2 px-3 rounded-xl text-base font-bold text-gray-300 hover:text-white hover:bg-white/5 uppercase tracking-wider">My Groups</a>
+      <a href="dashboard.html?section=meet" class="restricted-link py-2 px-3 rounded-xl text-base font-bold text-gray-300 hover:text-white hover:bg-white/5 uppercase tracking-wider">Meetings</a>
+      <a href="dashboard.html?section=projects" class="restricted-link py-2 px-3 rounded-xl text-base font-bold text-gray-300 hover:text-white hover:bg-white/5 uppercase tracking-wider">Projects</a>
+      <a href="#about" class="py-2 px-3 rounded-xl text-base font-bold text-gray-300 hover:text-white hover:bg-white/5 uppercase tracking-wider">About</a>
     </div>
-    <div class="mt-auto pt-6 border-t border-white/10 flex flex-col gap-4 logged-out">
-      <a href="sign-in.html" class="btn btn--ghost w-full">Sign In</a>
-      <a href="sign-in.html" class="btn btn--primary w-full">Join Now</a>
+
+    <div class="mt-auto pt-6 border-t border-white/10 flex flex-col gap-3 logged-out">
+      <a href="dashboard.html" class="btn btn--ghost w-full">Sign In</a>
+      <a href="dashboard.html" class="btn btn--primary w-full">Join Now</a>
     </div>
-    <div class="mt-auto pt-6 border-t border-white/10 flex flex-col gap-4 logged-in auth-required">
-      <a href="my-groups.html" class="btn btn--primary w-full">Dashboard</a>
-      <button id="mobBtnLogout" class="btn btn--ghost w-full text-red-400 border-red-400/30">Sign Out</button>
+    <div class="mt-auto pt-6 border-t border-white/10 flex flex-col gap-3 logged-in auth-required">
+      <a href="dashboard.html" class="btn btn--primary w-full">Open Dashboard</a>
+      <button type="button" id="mobBtnLogout" class="btn btn--ghost w-full text-red-400 border-red-400/30">Sign Out</button>
     </div>
   </aside>
 
   <main>
-    <!-- ===================== HERO ===================== -->
+    <!-- ===================== MAIN HERO SECTION ===================== -->
     <section class="hero" id="home">
       <div class="relative z-10 max-w-4xl mx-auto flex flex-col items-center">
         <span class="px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-400 text-xs font-bold tracking-widest uppercase mb-6">
           System Online. Welcome to the Network.
         </span>
-        
+
         <h1 class="hero__headline">
           Awaken to the<br>Real World
         </h1>
-        
+
         <p class="hero__sub">
           IKAZE CONNECT is a collaborative technology and innovation community designed to bring people together across different areas of technology. We connect specialized professionals to collaborate and build heavy tech platforms that cater to people, learners, and youngsters seeking skills in robotics, automation, ICT, and beyond.
         </p>
-        
+
         <div class="flex flex-wrap items-center justify-center gap-4">
-          <a href="sign-in.html" class="btn btn--primary text-base px-8 py-4">
+          <a href="dashboard.html" class="btn btn--primary text-sm sm:text-base px-8 py-4">
             Explore Solutions
           </a>
-          <a href="#about" class="btn btn--ghost text-base px-8 py-4">
+          <a href="#about" class="btn btn--ghost text-sm sm:text-base px-8 py-4">
             Learn More
           </a>
         </div>
@@ -378,7 +344,7 @@ button{cursor:pointer;background:none;border:none}
           <p class="text-gray-300 text-lg leading-relaxed mb-8">
             Whether you are a beginner exploring technology, a student developing your skills, a web developer building digital products, an ICT professional, an educator, a robotics enthusiast, or an experienced innovator — there is a place for you here. We bring together diverse minds to build robust, scalable systems that educate, empower, and connect the next generation of tech leaders.
           </p>
-          <a href="sign-in.html" class="btn btn--primary">Join the Network</a>
+          <a href="dashboard.html" class="btn btn--primary">Join the Network</a>
         </div>
         <div class="relative rounded-2xl overflow-hidden aspect-[4/3] border border-white/10 shadow-2xl">
           <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80" alt="Team collaboration" class="w-full h-full object-cover">
@@ -390,32 +356,31 @@ button{cursor:pointer;background:none;border:none}
     <!-- ===================== EXPLORE FIELDS (12 Domains) ===================== -->
     <section class="section-padding relative z-10 reveal" id="explore">
       <div class="max-w-6xl mx-auto">
-        <div class="text-center max-w-3xl mx-auto mb-16">
+        <div class="text-center max-w-3xl mx-auto mb-14">
           <span class="text-brand text-xs font-bold tracking-widest uppercase mb-4 block">// Explore our fields</span>
           <h2 class="text-3xl md:text-5xl font-bold mb-6 text-white">Twelve domains. One network.</h2>
           <p class="text-gray-300 text-lg">IKAZE CONNECT brings together professionals, learners and innovators across the many fields that shape modern technology.</p>
         </div>
-        
+
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <!-- Fields Data -->
           <div class="card-glass p-6 flex flex-col gap-3">
             <div class="w-10 h-10 rounded-lg bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-brand"><svg class="icon icon--sm"><use href="#i-globe"/></svg></div>
-            <h3 class="text-lg font-bold">ICT & Networking</h3>
+            <h3 class="text-lg font-bold">ICT &amp; Networking</h3>
             <p class="text-sm text-gray-400">The systems, infrastructure and practices that connect people, devices and information.</p>
           </div>
           <div class="card-glass p-6 flex flex-col gap-3">
             <div class="w-10 h-10 rounded-lg bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-brand"><svg class="icon icon--sm"><use href="#i-code"/></svg></div>
-            <h3 class="text-lg font-bold">Web & Software Eng</h3>
+            <h3 class="text-lg font-bold">Web &amp; Software Eng</h3>
             <p class="text-sm text-gray-400">Designing and building software products, from frontend interfaces to backend services.</p>
           </div>
           <div class="card-glass p-6 flex flex-col gap-3">
             <div class="w-10 h-10 rounded-lg bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-brand"><svg class="icon icon--sm"><use href="#i-zap"/></svg></div>
-            <h3 class="text-lg font-bold">AI & Machine Learning</h3>
+            <h3 class="text-lg font-bold">AI &amp; Machine Learning</h3>
             <p class="text-sm text-gray-400">Building systems that learn from data and help people make better decisions.</p>
           </div>
           <div class="card-glass p-6 flex flex-col gap-3">
             <div class="w-10 h-10 rounded-lg bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-brand"><svg class="icon icon--sm"><use href="#i-cpu"/></svg></div>
-            <h3 class="text-lg font-bold">Robotics & Automation</h3>
+            <h3 class="text-lg font-bold">Robotics &amp; Automation</h3>
             <p class="text-sm text-gray-400">Physical computing, control systems, sensors and intelligent machines.</p>
           </div>
           <div class="card-glass p-6 flex flex-col gap-3">
@@ -465,11 +430,11 @@ button{cursor:pointer;background:none;border:none}
     <!-- ===================== FEATURES (What you can do) ===================== -->
     <section class="section-padding relative z-10 reveal" id="features">
       <div class="max-w-6xl mx-auto">
-        <div class="text-center max-w-3xl mx-auto mb-16">
+        <div class="text-center max-w-3xl mx-auto mb-14">
           <span class="text-brand text-xs font-bold tracking-widest uppercase mb-4 block">// What you can do</span>
           <h2 class="text-3xl md:text-5xl font-bold mb-6 text-white">Everything you need to build.</h2>
         </div>
-        
+
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           <div class="card-glass p-6 flex flex-col gap-3">
             <div class="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-brand"><svg class="icon"><use href="#i-users"/></svg></div>
@@ -518,7 +483,7 @@ button{cursor:pointer;background:none;border:none}
     <!-- ===================== HOW IT WORKS ===================== -->
     <section class="section-padding relative z-10 reveal" id="howitworks">
       <div class="max-w-6xl mx-auto">
-        <div class="text-center max-w-3xl mx-auto mb-16">
+        <div class="text-center max-w-3xl mx-auto mb-14">
           <span class="text-brand text-xs font-bold tracking-widest uppercase mb-4 block">// How IKAZE CONNECT works</span>
           <h2 class="text-3xl md:text-5xl font-bold mb-6 text-white">Simple to start. Powerful to grow.</h2>
         </div>
@@ -550,23 +515,23 @@ button{cursor:pointer;background:none;border:none}
     <!-- ===================== WHO IS WELCOME ===================== -->
     <section class="section-padding relative z-10 reveal" id="welcome">
       <div class="max-w-6xl mx-auto">
-        <div class="text-center max-w-3xl mx-auto mb-16">
+        <div class="text-center max-w-3xl mx-auto mb-14">
           <span class="text-brand text-xs font-bold tracking-widest uppercase mb-4 block">// Who is welcome here</span>
           <h2 class="text-3xl md:text-5xl font-bold mb-6 text-white">You don't need to be an expert.</h2>
           <p class="text-gray-300 text-lg">Curiosity, creativity, willingness to learn, and a passion for technology are enough to get started.</p>
         </div>
         <div class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-          <div class="flex items-center gap-3 p-4 rounded-xl bg-white/5 border border-white/10"><svg class="icon text-brand"><use href="#i-book"/></svg> <span class="text-sm font-medium">Students & Learners</span></div>
+          <div class="flex items-center gap-3 p-4 rounded-xl bg-white/5 border border-white/10"><svg class="icon text-brand"><use href="#i-book"/></svg> <span class="text-sm font-medium">Students &amp; Learners</span></div>
           <div class="flex items-center gap-3 p-4 rounded-xl bg-white/5 border border-white/10"><svg class="icon text-brand"><use href="#i-compass"/></svg> <span class="text-sm font-medium">Beginners in Tech</span></div>
           <div class="flex items-center gap-3 p-4 rounded-xl bg-white/5 border border-white/10"><svg class="icon text-brand"><use href="#i-code"/></svg> <span class="text-sm font-medium">Web Developers</span></div>
           <div class="flex items-center gap-3 p-4 rounded-xl bg-white/5 border border-white/10"><svg class="icon text-brand"><use href="#i-layers"/></svg> <span class="text-sm font-medium">Software Engineers</span></div>
           <div class="flex items-center gap-3 p-4 rounded-xl bg-white/5 border border-white/10"><svg class="icon text-brand"><use href="#i-briefcase"/></svg> <span class="text-sm font-medium">ICT Professionals</span></div>
           <div class="flex items-center gap-3 p-4 rounded-xl bg-white/5 border border-white/10"><svg class="icon text-brand"><use href="#i-cpu"/></svg> <span class="text-sm font-medium">Robotics Enthusiasts</span></div>
-          <div class="flex items-center gap-3 p-4 rounded-xl bg-white/5 border border-white/10"><svg class="icon text-brand"><use href="#i-pen"/></svg> <span class="text-sm font-medium">Educators & Trainers</span></div>
-          <div class="flex items-center gap-3 p-4 rounded-xl bg-white/5 border border-white/10"><svg class="icon text-brand"><use href="#i-zap"/></svg> <span class="text-sm font-medium">Researchers & Innovators</span></div>
-          <div class="flex items-center gap-3 p-4 rounded-xl bg-white/5 border border-white/10"><svg class="icon text-brand"><use href="#i-image"/></svg> <span class="text-sm font-medium">Designers & Creators</span></div>
+          <div class="flex items-center gap-3 p-4 rounded-xl bg-white/5 border border-white/10"><svg class="icon text-brand"><use href="#i-pen"/></svg> <span class="text-sm font-medium">Educators &amp; Trainers</span></div>
+          <div class="flex items-center gap-3 p-4 rounded-xl bg-white/5 border border-white/10"><svg class="icon text-brand"><use href="#i-zap"/></svg> <span class="text-sm font-medium">Researchers &amp; Innovators</span></div>
+          <div class="flex items-center gap-3 p-4 rounded-xl bg-white/5 border border-white/10"><svg class="icon text-brand"><use href="#i-image"/></svg> <span class="text-sm font-medium">Designers &amp; Creators</span></div>
           <div class="flex items-center gap-3 p-4 rounded-xl bg-white/5 border border-white/10"><svg class="icon text-brand"><use href="#i-trending"/></svg> <span class="text-sm font-medium">Entrepreneurs</span></div>
-          <div class="flex items-center gap-3 p-4 rounded-xl bg-white/5 border border-white/10"><svg class="icon text-brand"><use href="#i-globe"/></svg> <span class="text-sm font-medium">Organizations & Partners</span></div>
+          <div class="flex items-center gap-3 p-4 rounded-xl bg-white/5 border border-white/10"><svg class="icon text-brand"><use href="#i-globe"/></svg> <span class="text-sm font-medium">Organizations &amp; Partners</span></div>
           <div class="flex items-center gap-3 p-4 rounded-xl bg-white/5 border border-white/10"><svg class="icon text-brand"><use href="#i-lightbulb"/></svg> <span class="text-sm font-medium">Curious Minds</span></div>
         </div>
       </div>
@@ -602,31 +567,31 @@ button{cursor:pointer;background:none;border:none}
     <!-- ===================== COMMUNITIES PREVIEW ===================== -->
     <section class="section-padding relative z-10 reveal" id="communities">
       <div class="max-w-6xl mx-auto">
-        <div class="text-center max-w-3xl mx-auto mb-16">
+        <div class="text-center max-w-3xl mx-auto mb-14">
           <span class="text-brand text-xs font-bold tracking-widest uppercase mb-4 block">// Communities</span>
           <h2 class="text-3xl md:text-5xl font-bold mb-6 text-white">Find the groups that match your interests.</h2>
         </div>
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           <div class="card-glass p-6 flex flex-col h-full">
             <div class="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-brand mb-4"><svg class="icon"><use href="#i-globe"/></svg></div>
-            <h3 class="text-xl font-bold mb-2">Robotics & Automation</h3>
+            <h3 class="text-xl font-bold mb-2">Robotics &amp; Automation</h3>
             <p class="text-sm text-gray-400 flex-1 mb-4">Build, share and debug robots, controllers and automation systems.</p>
             <div class="text-xs text-brand font-bold tracking-wider mb-4">142 OPERATIVES</div>
-            <a href="community.html" class="restricted-link btn btn--ghost w-full text-xs">View Community</a>
+            <a href="dashboard.html?section=comms" class="restricted-link btn btn--ghost w-full text-xs">View Community</a>
           </div>
           <div class="card-glass p-6 flex flex-col h-full">
             <div class="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-brand mb-4"><svg class="icon"><use href="#i-code"/></svg></div>
             <h3 class="text-xl font-bold mb-2">Web Development</h3>
             <p class="text-sm text-gray-400 flex-1 mb-4">Modern frontend and backend engineering, performance and accessibility.</p>
             <div class="text-xs text-brand font-bold tracking-wider mb-4">320 OPERATIVES</div>
-            <a href="community.html" class="restricted-link btn btn--ghost w-full text-xs">View Community</a>
+            <a href="dashboard.html?section=comms" class="restricted-link btn btn--ghost w-full text-xs">View Community</a>
           </div>
           <div class="card-glass p-6 flex flex-col h-full">
             <div class="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-brand mb-4"><svg class="icon"><use href="#i-zap"/></svg></div>
             <h3 class="text-xl font-bold mb-2">Artificial Intelligence</h3>
             <p class="text-sm text-gray-400 flex-1 mb-4">Machine learning, NLP, computer vision and applied AI research.</p>
             <div class="text-xs text-brand font-bold tracking-wider mb-4">215 OPERATIVES</div>
-            <a href="community.html" class="restricted-link btn btn--ghost w-full text-xs">View Community</a>
+            <a href="dashboard.html?section=comms" class="restricted-link btn btn--ghost w-full text-xs">View Community</a>
           </div>
         </div>
       </div>
@@ -635,8 +600,8 @@ button{cursor:pointer;background:none;border:none}
     <!-- ===================== EVENTS PREVIEW ===================== -->
     <section class="section-padding relative z-10 reveal" id="events">
       <div class="max-w-6xl mx-auto">
-        <div class="text-center max-w-3xl mx-auto mb-16">
-          <span class="text-brand text-xs font-bold tracking-widest uppercase mb-4 block">// Opportunities & Events</span>
+        <div class="text-center max-w-3xl mx-auto mb-14">
+          <span class="text-brand text-xs font-bold tracking-widest uppercase mb-4 block">// Opportunities &amp; Events</span>
           <h2 class="text-3xl md:text-5xl font-bold mb-6 text-white">Learn, build and grow.</h2>
         </div>
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -674,7 +639,7 @@ button{cursor:pointer;background:none;border:none}
     <!-- ===================== WHY CHOOSE / VALUES ===================== -->
     <section class="section-padding relative z-10 reveal" id="values">
       <div class="max-w-6xl mx-auto">
-        <div class="text-center max-w-3xl mx-auto mb-16">
+        <div class="text-center max-w-3xl mx-auto mb-14">
           <span class="text-brand text-xs font-bold tracking-widest uppercase mb-4 block">// Why choose IKAZE</span>
           <h2 class="text-3xl md:text-5xl font-bold mb-6 text-white">Values that shape our community.</h2>
         </div>
@@ -699,7 +664,7 @@ button{cursor:pointer;background:none;border:none}
     <!-- ===================== FAQ ===================== -->
     <section class="section-padding relative z-10 reveal" id="faq">
       <div class="max-w-4xl mx-auto">
-        <div class="text-center max-w-3xl mx-auto mb-16">
+        <div class="text-center max-w-3xl mx-auto mb-14">
           <span class="text-brand text-xs font-bold tracking-widest uppercase mb-4 block">// FAQ</span>
           <h2 class="text-3xl md:text-5xl font-bold mb-6 text-white">Answers to common questions.</h2>
         </div>
@@ -737,7 +702,7 @@ button{cursor:pointer;background:none;border:none}
               <svg class="icon text-brand group-open:rotate-180 transition-transform"><use href="#i-chevron-down"/></svg>
             </summary>
             <div class="px-6 pb-6 text-gray-400 leading-relaxed">
-              Yes. Collaboration is the heart of the platform. You can connect with other members, join communities, create or join projects, share files and resources, and participate in online meetings.
+              Yes. Collaboration is the heart of the platform. You can connect with other members, join communities, create or join projects, share files and resources, and participate in online meetings inside the dashboard.
             </div>
           </details>
           <details class="card-glass group">
@@ -746,7 +711,7 @@ button{cursor:pointer;background:none;border:none}
               <svg class="icon text-brand group-open:rotate-180 transition-transform"><use href="#i-chevron-down"/></svg>
             </summary>
             <div class="px-6 pb-6 text-gray-400 leading-relaxed">
-              Yes. In the current demo build, registration is free and everything runs locally in your browser.
+              Yes. Creating an account and joining IKAZE CONNECT is completely free.
             </div>
           </details>
         </div>
@@ -755,34 +720,36 @@ button{cursor:pointer;background:none;border:none}
 
     <!-- ===================== FINAL INVITATION ===================== -->
     <section class="section-padding relative z-10 reveal text-center" id="join">
-      <div class="max-w-4xl mx-auto p-12 rounded-3xl bg-gradient-to-b from-blue-500/10 to-transparent border border-blue-500/20">
+      <div class="max-w-4xl mx-auto p-10 sm:p-12 rounded-3xl bg-gradient-to-b from-blue-500/10 to-transparent border border-blue-500/20">
         <h2 class="text-3xl md:text-5xl font-bold mb-6 text-white">Your ideas deserve connection.<br>Your skills deserve opportunity.</h2>
         <p class="text-gray-300 text-lg mb-10 max-w-2xl mx-auto">
           Be part of a growing community of people exploring technology, sharing knowledge, creating solutions, and building the future together.
         </p>
         <div class="flex flex-wrap justify-center gap-4 logged-out">
-          <a href="sign-in.html" class="btn btn--primary px-10 py-4 text-base">Join IKAZE CONNECT</a>
-          <a href="sign-in.html" class="btn btn--ghost px-10 py-4 text-base">Sign In</a>
+          <a href="dashboard.html" class="btn btn--primary px-10 py-4 text-sm sm:text-base">Join IKAZE CONNECT</a>
+          <a href="dashboard.html" class="btn btn--ghost px-10 py-4 text-sm sm:text-base">Sign In</a>
         </div>
         <div class="flex flex-wrap justify-center gap-4 logged-in auth-required">
-          <a href="my-groups.html" class="btn btn--primary px-10 py-4 text-base">Go to Dashboard</a>
+          <a href="dashboard.html" class="btn btn--primary px-10 py-4 text-sm sm:text-base">Go to Dashboard</a>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- FOOTER -->
+  <!-- CLEAN RESPONSIVE FOOTER -->
   <footer class="border-t border-white/10 relative z-10 bg-[#020617] pt-16 pb-8">
-    <div class="max-w-6xl mx-auto px-6 grid gap-10 md:grid-cols-2 lg:grid-cols-4 mb-12">
+    <div class="max-w-6xl mx-auto px-6 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 mb-12">
       <div>
-        <div class="flex items-center gap-3 mb-6">
-          <svg width="32" height="32" viewBox="0 0 64 64">
+        <div class="flex items-center gap-3 mb-5">
+          <svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true">
             <rect width="64" height="64" rx="16" fill="rgba(10,108,255,0.1)" stroke="rgba(10,108,255,0.3)" stroke-width="2"/>
             <path d="M22 18v28M44 18 27 32l17 14" stroke="#0a6cff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
           </svg>
           <span class="text-lg font-bold tracking-widest uppercase">IKAZE CONNECT</span>
         </div>
-        <p class="text-sm text-gray-400 leading-relaxed mb-6">A collaborative digital community bringing together technology enthusiasts, developers, ICT professionals, innovators, educators, engineers, students and creative minds.</p>
+        <p class="text-sm text-gray-400 leading-relaxed mb-6">
+          A collaborative digital community bringing together technology enthusiasts, developers, ICT professionals, innovators, educators, engineers, students and creative minds.
+        </p>
         <div class="flex flex-col gap-3">
           <a href="mailto:ikazedigital@gmail.com" class="flex items-center gap-2 text-sm text-gray-400 hover:text-brand transition-colors">
             <svg class="icon icon--sm"><use href="#i-mail"/></svg> ikazedigital@gmail.com
@@ -792,10 +759,10 @@ button{cursor:pointer;background:none;border:none}
           </a>
         </div>
       </div>
-      
+
       <div>
         <h4 class="text-xs font-bold tracking-widest text-brand uppercase mb-4">Navigate</h4>
-        <ul class="flex flex-col gap-2 text-sm text-gray-400">
+        <ul class="flex flex-col gap-2.5 text-sm text-gray-400">
           <li><a href="#about" class="hover:text-white transition-colors">About Us</a></li>
           <li><a href="#explore" class="hover:text-white transition-colors">Explore Fields</a></li>
           <li><a href="#features" class="hover:text-white transition-colors">Features</a></li>
@@ -804,44 +771,41 @@ button{cursor:pointer;background:none;border:none}
       </div>
 
       <div>
-        <h4 class="text-xs font-bold tracking-widest text-brand uppercase mb-4">Community</h4>
-        <ul class="flex flex-col gap-2 text-sm text-gray-400">
-          <li><a href="community.html" class="restricted-link hover:text-white transition-colors">Communities</a></li>
-          <li><a href="my-groups.html" class="restricted-link hover:text-white transition-colors">My Groups</a></li>
-          <li><a href="discover.html" class="restricted-link hover:text-white transition-colors">Discover</a></li>
-          <li><a href="#events" class="hover:text-white transition-colors">Events</a></li>
+        <h4 class="text-xs font-bold tracking-widest text-brand uppercase mb-4">Workspace</h4>
+        <ul class="flex flex-col gap-2.5 text-sm text-gray-400">
+          <li><a href="dashboard.html?section=discover" class="restricted-link hover:text-white transition-colors">Discover</a></li>
+          <li><a href="dashboard.html?section=comms" class="restricted-link hover:text-white transition-colors">Communities</a></li>
+          <li><a href="dashboard.html?section=groups" class="restricted-link hover:text-white transition-colors">My Groups</a></li>
+          <li><a href="dashboard.html?section=meet" class="restricted-link hover:text-white transition-colors">Meetings &amp; Events</a></li>
+          <li><a href="dashboard.html?section=projects" class="restricted-link hover:text-white transition-colors">Projects</a></li>
         </ul>
       </div>
 
       <div>
-        <h4 class="text-xs font-bold tracking-widest text-brand uppercase mb-4">System</h4>
-        <ul class="flex flex-col gap-2 text-sm text-gray-400 logged-out">
-          <li><a href="sign-in.html" class="hover:text-white transition-colors">Sign In</a></li>
-          <li><a href="sign-in.html" class="hover:text-white transition-colors">Register</a></li>
+        <h4 class="text-xs font-bold tracking-widest text-brand uppercase mb-4">Account</h4>
+        <ul class="flex flex-col gap-2.5 text-sm text-gray-400 logged-out">
+          <li><a href="dashboard.html" class="hover:text-white transition-colors">Sign In</a></li>
+          <li><a href="dashboard.html" class="hover:text-white transition-colors">Register</a></li>
         </ul>
-        <ul class="flex flex-col gap-2 text-sm text-gray-400 logged-in auth-required">
-          <li><a href="my-groups.html" class="hover:text-white transition-colors">Dashboard</a></li>
-          <li><button id="footBtnLogout" class="hover:text-white transition-colors">Sign Out</button></li>
+        <ul class="flex flex-col gap-2.5 text-sm text-gray-400 logged-in auth-required">
+          <li><a href="dashboard.html" class="hover:text-white transition-colors">Open Dashboard</a></li>
+          <li><button type="button" id="footBtnLogout" class="hover:text-white transition-colors text-left">Sign Out</button></li>
         </ul>
       </div>
     </div>
-    
+
     <div class="max-w-6xl mx-auto px-6 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-gray-500">
       <span>© <span class="js-year"></span> IKAZE CONNECT. ALL SYSTEMS OPERATIONAL.</span>
-      <span>Designed by <a href="https://ikaze-digital.vercel.app/" target="_blank" class="text-brand hover:underline">Ikaze Digital</a> · Powered with <a href="https://imena-hub.vercel.app/" target="_blank" class="text-brand hover:underline">iMena Hub</a></span>
+      <span>Designed by <a href="https://ikaze-digital.vercel.app/" target="_blank" rel="noopener noreferrer" class="text-brand hover:underline">Ikaze Digital</a> · Powered with <a href="https://imena-hub.vercel.app/" target="_blank" rel="noopener noreferrer" class="text-brand hover:underline">iMena Hub</a></span>
     </div>
   </footer>
 </div>
 
-<!-- ===================== SCRIPTS ===================== -->
+<!-- ===================== FIREBASE AUTH & INTERACTIVITY ===================== -->
 <script type="module">
-  // =========================================================================
-  // 1. Firebase Integration & Auth State
-  // =========================================================================
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-  import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-  import { getFirestore } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
-  import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-analytics.js";
+  import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getAuth, onAuthStateChanged, signOut, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
 
   const firebaseConfig = {
     apiKey: "AIzaSyC8Jufh5-E714z6pEhAVfXU-IVKYJBAljE",
@@ -853,50 +817,35 @@ button{cursor:pointer;background:none;border:none}
     measurementId: "G-NECD5KHXWW"
   };
 
-  let app, auth, db;
+  let auth;
   try {
-    app = initializeApp(firebaseConfig);
+    const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
     auth = getAuth(app);
-    db = getFirestore(app);
-    const analytics = getAnalytics(app);
+    await setPersistence(auth, browserLocalPersistence).catch(() => {});
+    try { getAnalytics(app); } catch {}
 
-    // Listen for Auth State Changes
     onAuthStateChanged(auth, (user) => {
-      const loggedOutElements = document.querySelectorAll('.logged-out');
-      const loggedInElements = document.querySelectorAll('.logged-in');
+      const loggedOutEls = document.querySelectorAll('.logged-out');
+      const loggedInEls = document.querySelectorAll('.logged-in');
 
       if (user) {
-        // User is signed in
-        console.log("User is signed in:", user.email);
-        loggedOutElements.forEach(el => el.style.display = 'none');
-        loggedInElements.forEach(el => el.classList.add('auth-visible'));
-        
-        // Expose auth status globally for the click interceptor
+        loggedOutEls.forEach(el => el.style.display = 'none');
+        loggedInEls.forEach(el => el.classList.add('auth-visible'));
         window.isUserSignedIn = true;
       } else {
-        // User is signed out
-        console.log("User is signed out.");
-        loggedOutElements.forEach(el => el.style.display = 'flex');
-        loggedInElements.forEach(el => el.classList.remove('auth-visible'));
-        
+        loggedOutEls.forEach(el => el.style.display = 'flex');
+        loggedInEls.forEach(el => el.classList.remove('auth-visible'));
         window.isUserSignedIn = false;
       }
     });
 
-    // Global Logout Function
     window.handleLogout = () => {
-      signOut(auth).then(() => {
-        window.location.reload();
-      }).catch((error) => {
-        console.error("Logout Error:", error);
-      });
+      signOut(auth).then(() => window.location.reload()).catch((err) => console.error("Logout Error:", err));
     };
 
-    // Attach logout to buttons
     document.getElementById('btnLogout')?.addEventListener('click', window.handleLogout);
     document.getElementById('mobBtnLogout')?.addEventListener('click', window.handleLogout);
     document.getElementById('footBtnLogout')?.addEventListener('click', window.handleLogout);
-
   } catch (error) {
     console.warn("Firebase initialization failed:", error);
     window.isUserSignedIn = false;
@@ -905,38 +854,25 @@ button{cursor:pointer;background:none;border:none}
 
 <script>
 document.addEventListener('DOMContentLoaded', () => {
-  // Set Year
+  // Dynamic Year
   document.querySelectorAll('.js-year').forEach(el => el.textContent = new Date().getFullYear());
 
-  // =========================================================================
-  // 1. Authentication Gate (Click Interceptor)
-  // =========================================================================
+  // 1. Auth Gate for Workspace Links -> routes into dashboard.html
   document.addEventListener('click', (e) => {
     const link = e.target.closest('a.restricted-link');
     if (!link) return;
-
-    const href = link.getAttribute('href');
-    
-    // Check if user is NOT signed in
+    const href = link.getAttribute('href') || 'dashboard.html';
     if (!window.isUserSignedIn) {
-      e.preventDefault(); // Stop navigation
-      
-      // Show a brief alert/toast (optional, but good for UX)
-      // Then redirect to sign-in with the intended destination
-      const redirectUrl = `sign-in.html?redirect=${encodeURIComponent(href)}`;
-      window.location.href = redirectUrl;
+      e.preventDefault();
+      window.location.href = `dashboard.html?redirect=${encodeURIComponent(href)}`;
     }
   });
 
-  // =========================================================================
   // 2. Matrix Digital Rain Engine
-  // =========================================================================
   const canvas = document.getElementById('matrix-canvas');
   const ctx = canvas.getContext('2d');
-  let width = window.innerWidth;
-  let height = window.innerHeight;
-  let columns = Math.floor(width / 16);
-  let drops = [];
+  let width = window.innerWidth, height = window.innerHeight;
+  let columns = Math.floor(width / 16), drops = [];
   const chars = 'アァカサタナハマヤャラワガザダバパイィキシチニヒミリヰギジヂビピウゥクスツヌフムユュルグズブヅプエェケセテネヘメレヱゲゼデベペオォコソトノホモヨョロヲゴゾドボポヴッン0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
   function initMatrix() {
@@ -945,146 +881,89 @@ document.addEventListener('DOMContentLoaded', () => {
     canvas.width = width;
     canvas.height = height;
     columns = Math.floor(width / 16);
-    drops = [];
-    for (let i = 0; i < columns; i++) {
-      drops[i] = Math.random() * -100;
-    }
+    drops = Array.from({ length: columns }, () => Math.random() * -100);
   }
 
   let lastTime = 0;
-  const fps = 30;
-  const interval = 1000 / fps;
-
+  const interval = 1000 / 30;
   function drawMatrix(time) {
     requestAnimationFrame(drawMatrix);
-    const deltaTime = time - lastTime;
-    if (deltaTime < interval) return;
-    lastTime = time - (deltaTime % interval);
+    if (time - lastTime < interval) return;
+    lastTime = time - ((time - lastTime) % interval);
 
     ctx.fillStyle = 'rgba(2, 6, 23, 0.08)';
     ctx.fillRect(0, 0, width, height);
-
     ctx.fillStyle = '#0a6cff';
     ctx.font = '16px monospace';
 
     for (let i = 0; i < drops.length; i++) {
       const text = chars[Math.floor(Math.random() * chars.length)];
-      const x = i * 16;
-      const y = drops[i] * 16;
-      ctx.fillText(text, x, y);
-      if (y > height && Math.random() > 0.975) {
-        drops[i] = 0;
-      } else {
-        drops[i]++;
-      }
+      ctx.fillText(text, i * 16, drops[i] * 16);
+      drops[i] = (drops[i] * 16 > height && Math.random() > 0.975) ? 0 : drops[i] + 1;
     }
   }
-
   window.addEventListener('resize', initMatrix);
   initMatrix();
   requestAnimationFrame(drawMatrix);
 
-  // =========================================================================
   // 3. NaturaVista Dual-Video Crossfade Engine
-  // =========================================================================
   const video1 = document.getElementById('natureVideo1');
   const video2 = document.getElementById('natureVideo2');
   const naturaContainer = document.getElementById('natura-bg-container');
-  
-  let currentVideo = video1;
-  let nextVideo = video2;
-  let isTransitioning = false;
+  let currentVideo = video1, nextVideo = video2, isTransitioning = false;
   const playbackRate = 0.5;
 
-  // Initialize videos
-  [video1, video2].forEach(v => {
-    v.muted = true;
-    v.playbackRate = playbackRate;
-    v.style.opacity = '0';
-  });
+  [video1, video2].forEach(v => { v.muted = true; v.playbackRate = playbackRate; v.style.opacity = '0'; });
   video1.style.opacity = '1';
-  video1.play().catch(e => console.log("Autoplay blocked:", e));
+  video1.play().catch(() => {});
 
   function checkVideoLoop() {
     requestAnimationFrame(checkVideoLoop);
-
     if (!currentVideo.duration || isTransitioning) return;
-
-    const remainingTime = (currentVideo.duration - currentVideo.currentTime) / currentVideo.playbackRate;
-
-    if (remainingTime <= 2.0) {
+    const remaining = (currentVideo.duration - currentVideo.currentTime) / currentVideo.playbackRate;
+    if (remaining <= 2.0) {
       isTransitioning = true;
-      
-      // Setup next video
       nextVideo.currentTime = 0;
       nextVideo.playbackRate = playbackRate;
-      nextVideo.play().catch(e => console.log("Play blocked:", e));
-      
-      // Crossfade
+      nextVideo.play().catch(() => {});
       nextVideo.style.opacity = '1';
       currentVideo.style.opacity = '0';
-
-      // Swap after transition
       setTimeout(() => {
         currentVideo.pause();
         currentVideo.currentTime = 0;
-        const temp = currentVideo;
-        currentVideo = nextVideo;
-        nextVideo = temp;
+        [currentVideo, nextVideo] = [nextVideo, currentVideo];
         isTransitioning = false;
       }, 2000);
     }
   }
   checkVideoLoop();
 
-  // =========================================================================
-  // 4. Scroll Effects for Backgrounds & Reveal Animations
-  // =========================================================================
+  // 4. Scroll Effects & Reveal Animations
   const heroVideo = document.getElementById('heroVideo');
   const heroSlider = document.querySelector('.hero-slider');
-
-  window.addEventListener('scroll', () => {
+  const onScroll = () => {
     const scrollY = window.scrollY;
-    const windowHeight = window.innerHeight;
-    const scrollRatio = Math.min(1, scrollY / (windowHeight * 0.5));
+    const wh = window.innerHeight;
+    const ratio = Math.min(1, scrollY / (wh * 0.5));
+    if (heroVideo) heroVideo.style.opacity = Math.max(0, 0.3 - (ratio * 0.3));
+    if (heroSlider) heroSlider.style.opacity = Math.max(0, 1 - (ratio * 1.5));
+    naturaContainer.classList.toggle('active', scrollY > wh * 0.3);
 
-    // Fade out Hero elements
-    if (heroVideo) heroVideo.style.opacity = Math.max(0, 0.3 - (scrollRatio * 0.3));
-    if (heroSlider) heroSlider.style.opacity = Math.max(0, 1 - (scrollRatio * 1.5));
-
-    // Activate NaturaVista background
-    if (scrollY > windowHeight * 0.3) {
-      naturaContainer.classList.add('active');
-    } else {
-      naturaContainer.classList.remove('active');
-    }
-
-    // Reveal animations
     document.querySelectorAll('.reveal').forEach(el => {
-      const rect = el.getBoundingClientRect();
-      const windowHeight = window.innerHeight;
-      if (rect.top < windowHeight - 100) {
-        el.classList.add('active');
-      }
+      if (el.getBoundingClientRect().top < wh - 90) el.classList.add('active');
     });
-  });
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
-  // Trigger scroll once to set initial states
-  window.dispatchEvent(new Event('scroll'));
-
-  // =========================================================================
-  // 5. Double-Click Admin Secret
-  // =========================================================================
-  const publicSite = document.getElementById('publicSite');
-  publicSite.addEventListener('dblclick', (e) => {
+  // 5. Hidden Admin Portal Shortcut (Double-click empty background)
+  document.getElementById('publicSite').addEventListener('dblclick', (e) => {
     if (!e.target.closest('a, button, input, textarea, select, .card-glass, .mob-drawer, summary')) {
       window.open('admin.html', '_blank');
     }
   });
 
-  // =========================================================================
-  // 6. Mobile Menu Logic
-  // =========================================================================
+  // 6. Mobile Drawer Navigation
   const mobMenuBtn = document.getElementById('mobMenuBtn');
   const mobCloseBtn = document.getElementById('mobCloseBtn');
   const mobDrawer = document.getElementById('mobDrawer');
@@ -1093,25 +972,27 @@ document.addEventListener('DOMContentLoaded', () => {
   function openMobDrawer() {
     mobDrawer.classList.add('open');
     mobBackdrop.classList.add('open');
+    mobDrawer.setAttribute('aria-hidden', 'false');
+    mobBackdrop.setAttribute('aria-hidden', 'false');
+    mobMenuBtn?.setAttribute('aria-expanded', 'true');
     document.body.classList.add('no-scroll');
   }
   function closeMobDrawer() {
     mobDrawer.classList.remove('open');
     mobBackdrop.classList.remove('open');
+    mobDrawer.setAttribute('aria-hidden', 'true');
+    mobBackdrop.setAttribute('aria-hidden', 'true');
+    mobMenuBtn?.setAttribute('aria-expanded', 'false');
     document.body.classList.remove('no-scroll');
   }
 
-  if (mobMenuBtn) mobMenuBtn.addEventListener('click', openMobDrawer);
-  if (mobCloseBtn) mobCloseBtn.addEventListener('click', closeMobDrawer);
-  if (mobBackdrop) mobBackdrop.addEventListener('click', closeMobDrawer);
-  
-  document.querySelectorAll('.mob-drawer a').forEach(a => {
-    a.addEventListener('click', closeMobDrawer);
-  });
+  mobMenuBtn?.addEventListener('click', openMobDrawer);
+  mobCloseBtn?.addEventListener('click', closeMobDrawer);
+  mobBackdrop?.addEventListener('click', closeMobDrawer);
+  mobDrawer?.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMobDrawer));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMobDrawer(); });
 
-  // =========================================================================
-  // 7. Fix Live Server WebSocket BFCache Error
-  // =========================================================================
+  // 7. Pause background videos on unload
   window.addEventListener('unload', () => {
     document.querySelectorAll('video').forEach(v => v.pause());
   });
