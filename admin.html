@@ -1,177 +1,409 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>IKAZE CONNECT — Super Admin</title>
-<meta name="theme-color" content="#050a18">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23020617'/%3E%3Cpath d='M22 18v28M44 18 27 32l17 14' stroke='%230a6cff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
-<script>
-  if (location.search.includes('embed=1') || window.self !== window.top) {
-    document.documentElement.classList.add('embed');
-  }
-</script>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>IKAZE CONNECT — Admin Studio</title>
 <style>
 :root{
-  --bg:#050a18;
-  --pn:rgba(12,18,38,.78);
-  --ln:rgba(255,255,255,.1);
-  --mu:#8fa2c8;
-  --bl:#6a9eff;
-  --pu:#b07aff;
-  --rd:#ff6b6b;
-  --gr:#3ddc97;
-  --am:#ffb432;
+  --bg:#050a14;--bg2:#0a1324;--card:rgba(14,24,44,.82);--card2:rgba(20,34,60,.88);
+  --line:rgba(148,163,184,.16);--txt:#f1f5f9;--mut:#94a3b8;
+  --teal:#14b8a6;--sky:#38bdf8;--ind:#818cf8;--red:#f43f5e;--amber:#f59e0b;--green:#22c55e;
+  --r:14px;--navH:62px;--sideW:248px;
 }
-*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,-apple-system,Segoe UI,Roboto,sans-serif}
-html,body{height:100%;width:100%;background:var(--bg);color:#fff;font-size:14px;overflow:hidden}
-body{background:radial-gradient(ellipse at 15% 0,#152042,#050a18 65%);display:flex;flex-direction:column}
-.h{display:none!important}
-.ic{width:17px;height:17px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
-::-webkit-scrollbar{width:7px;height:7px}::-webkit-scrollbar-thumb{background:rgba(106,158,255,.35);border-radius:8px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:radial-gradient(circle at 12% 10%,rgba(20,184,166,.12),transparent 42%),radial-gradient(circle at 88% 12%,rgba(56,189,248,.11),transparent 40%),var(--bg);color:var(--txt);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit;text-decoration:none}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-thumb{background:rgba(148,163,184,.28);border-radius:99px}
 
-/* Mobile-first Navigation (horizontal scrollable bar on mobile, left sidebar on >=900px) */
-nav#nav{
-  display:flex;align-items:center;gap:4px;overflow-x:auto;overflow-y:hidden;
-  background:rgba(8,13,28,.9);backdrop-filter:blur(16px);
-  border-bottom:1px solid var(--ln);padding:8px 10px;flex-shrink:0;scrollbar-width:none;
+/* Layout */
+.app{display:flex;height:100dvh;width:100%}
+.side{width:var(--sideW);flex-shrink:0;background:rgba(8,15,29,.94);border-right:1px solid var(--line);display:flex;flex-direction:column;backdrop-filter:blur(16px);z-index:30}
+.brand{padding:18px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
+.brand-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--teal),var(--sky));display:grid;place-items:center;font-weight:800;color:#04111d}
+.brand h1{margin:0;font-size:15px;letter-spacing:.2px}
+.brand small{display:block;font-size:11px;color:var(--teal);font-weight:600}
+.snav{flex:1;overflow-y:auto;padding:10px}
+.sgrp{font-size:10px;text-transform:uppercase;letter-spacing:1.1px;color:var(--mut);padding:12px 10px 5px;font-weight:700}
+.nb{width:100%;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:11px;color:var(--mut);font-weight:500;transition:.15s;text-align:left;margin-bottom:2px}
+.nb:hover{background:rgba(255,255,255,.05);color:var(--txt)}
+.nb.on{background:linear-gradient(90deg,rgba(20,184,166,.18),rgba(56,189,248,.08));color:var(--txt);box-shadow:inset 2px 0 0 var(--teal)}
+.nb svg{width:17px;height:17px;flex-shrink:0;opacity:.9}
+.nb .pill{margin-left:auto;padding:2px 7px;border-radius:99px;font-size:11px;font-weight:700;background:rgba(244,63,94,.2);color:#fda4af}
+.nb .pill.live{background:rgba(34,197,94,.2);color:#86efac}
+.sfoot{padding:12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+
+.main{flex:1;min-width:0;display:flex;flex-direction:column;height:100dvh}
+.top{height:var(--navH);flex-shrink:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 18px;border-bottom:1px solid var(--line);background:rgba(8,15,29,.78);backdrop-filter:blur(14px);z-index:25}
+.top-l{display:flex;align-items:center;gap:10px;min-width:0}
+.top-title{font-size:17px;font-weight:700;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-r{display:flex;align-items:center;gap:8px;position:relative}
+.icon-btn{width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.05);border:1px solid var(--line);display:grid;place-items:center;position:relative;transition:.15s}
+.icon-btn:hover{background:rgba(255,255,255,.1)}
+.icon-btn svg{width:18px;height:18px}
+.badge-dot{position:absolute;top:-4px;right:-4px;min-width:17px;height:17px;padding:0 4px;border-radius:99px;background:var(--red);color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center}
+@keyframes ring{0%,100%{transform:rotate(0)}20%{transform:rotate(18deg)}40%{transform:rotate(-16deg)}60%{transform:rotate(12deg)}80%{transform:rotate(-8deg)}}
+.bell.ringing svg{animation:ring .7s ease 2;color:var(--amber)}
+
+.content{flex:1;overflow-y:auto;padding:18px}
+.view{display:none;max-width:1320px;margin:0 auto}
+.view.on{display:block}
+
+/* Mobile bottom bar + drawer */
+.mnav{display:none;position:fixed;left:0;right:0;bottom:0;height:calc(62px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:rgba(8,15,29,.96);border-top:1px solid var(--line);backdrop-filter:blur(16px);z-index:40;justify-content:space-around;align-items:center}
+.mb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--mut);font-size:11px;font-weight:600;padding:6px 2px;position:relative}
+.mb svg{width:19px;height:19px}
+.mb.on{color:var(--teal)}
+.mb .dot{position:absolute;top:4px;right:calc(50% - 16px);width:8px;height:8px;border-radius:99px;background:var(--red)}
+.drawer-bg{display:none;position:fixed;inset:0;background:rgba(2,6,18,.68);z-index:55;align-items:flex-end}
+.drawer-bg.on{display:flex}
+.drawer{width:100%;background:#0b1426;border-top:1px solid var(--line);border-radius:18px 18px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom));max-height:78vh;overflow-y:auto}
+.dgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+.dcard{padding:14px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line);display:flex;align-items:center;gap:10px;font-weight:600;text-align:left}
+
+/* Components */
+.grid{display:grid;gap:14px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;backdrop-filter:blur(12px)}
+.kpi h4{margin:0;font-size:12px;color:var(--mut);font-weight:600}
+.kpi .val{font-size:26px;font-weight:800;margin-top:6px;letter-spacing:-.5px}
+.kpi .sub{font-size:11px;color:var(--teal);margin-top:3px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.inp,select,textarea{background:rgba(7,13,26,.85);border:1px solid var(--line);border-radius:10px;padding:9px 12px;outline:none;transition:.15s}
+.inp:focus,select:focus,textarea:focus{border-color:var(--teal)}
+.btn{padding:8px 13px;border-radius:10px;font-weight:600;display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.07);border:1px solid var(--line);transition:.15s;white-space:nowrap}
+.btn:hover{background:rgba(255,255,255,.12)}
+.btn.p{background:linear-gradient(135deg,var(--teal),#0ea5e9);color:#04111d;border:0}
+.btn.d{background:rgba(244,63,94,.16);color:#fda4af;border-color:rgba(244,63,94,.3)}
+.btn.ok{background:rgba(34,197,94,.16);color:#86efac;border-color:rgba(34,197,94,.3)}
+.btn.sm{padding:5px 9px;font-size:12px;border-radius:8px}
+.tag{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:600;background:rgba(56,189,248,.14);color:#7dd3fc}
+.tag.ok{background:rgba(34,197,94,.16);color:#86efac}
+.tag.warn{background:rgba(245,158,11,.16);color:#fcd34d}
+.tag.bad{background:rgba(244,63,94,.16);color:#fda4af}
+.tag.live{background:rgba(34,197,94,.22);color:#86efac;border:1px solid rgba(34,197,94,.4)}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+table{width:100%;border-collapse:collapse;min-width:720px}
+th,td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.7px;color:var(--mut);background:rgba(255,255,255,.02)}
+tr:last-child td{border-bottom:0}
+.av{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--teal),var(--ind));display:grid;place-items:center;font-weight:700;color:#04111d;flex-shrink:0;overflow:hidden}
+.av img{width:100%;height:100%;object-fit:cover}
+.prog{height:7px;background:rgba(255,255,255,.07);border-radius:99px;overflow:hidden;margin-top:5px}
+.prog>i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--sky));border-radius:99px}
+
+/* Split Chat (DMs & Groups) */
+.split{display:grid;grid-template-columns:290px 1fr;gap:14px;height:calc(100dvh - 110px);min-height:480px}
+.pane{background:var(--card);border:1px solid var(--line);border-radius:var(--r);display:flex;flex-direction:column;overflow:hidden}
+.pane-h{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:700}
+.pane-list{flex:1;overflow-y:auto;padding:8px}
+.titem{width:100%;display:flex;align-items:center;gap:10px;padding:10px;border-radius:11px;text-align:left;margin-bottom:3px;transition:.12s}
+.titem:hover{background:rgba(255,255,255,.05)}
+.titem.on{background:rgba(20,184,166,.16);border:1px solid rgba(20,184,166,.3)}
+.msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:78%;padding:10px 12px;border-radius:13px;background:rgba(255,255,255,.06);border:1px solid var(--line);position:relative}
+.msg.me{align-self:flex-end;background:rgba(20,184,166,.15);border-color:rgba(20,184,166,.3)}
+.msg-meta{font-size:11px;color:var(--mut);display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.msg-reply{font-size:11px;padding:5px 8px;border-left:2px solid var(--teal);background:rgba(0,0,0,.22);border-radius:6px;margin-bottom:6px;color:var(--mut)}
+.msg-acts{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;opacity:.85}
+.msg-acts button{font-size:11px;padding:2px 6px;border-radius:6px;background:rgba(255,255,255,.06)}
+.msg-acts button:hover{background:rgba(255,255,255,.15)}
+.reacts{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.react{font-size:11px;padding:2px 7px;border-radius:99px;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.25)}
+.comp{padding:10px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:7px;background:rgba(6,11,22,.6)}
+.comp-row{display:flex;align-items:center;gap:6px}
+.comp-row input[type=text]{flex:1;min-width:0}
+.att-img{max-width:240px;max-height:190px;border-radius:9px;display:block;margin-top:6px;cursor:pointer;border:1px solid var(--line)}
+.att-file{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border-radius:9px;background:rgba(0,0,0,.28);border:1px solid var(--line);margin-top:6px;font-size:12px}
+.vnote{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:10px;background:rgba(0,0,0,.25);margin-top:6px}
+.vnote audio{height:28px;max-width:210px}
+.back-m{display:none}
+
+/* Dropdown & Modal & Auth */
+.notif-pop{display:none;position:absolute;top:46px;right:0;width:330px;max-width:92vw;max-height:420px;overflow-y:auto;background:#0b1426;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.6);z-index:60;padding:10px}
+.notif-pop.on{display:block}
+.nitem{padding:10px;border-radius:10px;border-bottom:1px solid var(--line);cursor:pointer}
+.nitem:hover{background:rgba(255,255,255,.04)}
+.nitem.unread{background:rgba(20,184,166,.08)}
+.mbg{display:none;position:fixed;inset:0;background:rgba(2,6,18,.75);backdrop-filter:blur(6px);z-index:80;align-items:center;justify-content:center;padding:14px}
+.mbg.on{display:flex}
+.modal{width:100%;max-width:560px;max-height:90vh;overflow-y:auto;background:#0b1426;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 24px 70px rgba(0,0,0,.7)}
+.modal.wide{max-width:900px}
+.auth{position:fixed;inset:0;background:var(--bg);z-index:100;display:grid;place-items:center;padding:16px}
+.auth.hide{display:none}
+.acard{width:100%;max-width:410px;background:var(--card2);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.toast{position:fixed;right:16px;bottom:80px;background:#0f172a;border:1px solid var(--teal);padding:10px 14px;border-radius:11px;z-index:120;font-weight:600;display:none}
+.toast.on{display:block}
+.mut{color:var(--mut);font-size:12px}
+.hide{display:none!important}
+
+@media(max-width:900px){
+  .side{display:none}
+  .mnav{display:flex}
+  .content{padding:14px 12px 86px}
+  .split{grid-template-columns:1fr;height:calc(100dvh - 150px)}
+  .split.chat-open .pane-list-wrap{display:none}
+  .split:not(.chat-open) .pane-chat-wrap{display:none}
+  .back-m{display:inline-flex}
+  .msg{max-width:90%}
 }
-nav#nav::-webkit-scrollbar{display:none}
-.logo{font-size:15px;font-weight:800;padding:4px 8px;background:linear-gradient(135deg,var(--bl),var(--pu));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;white-space:nowrap}
-.tag{font-size:10px;color:var(--am);font-weight:700;letter-spacing:.6px;text-transform:uppercase;padding:0 8px 0 2px;white-space:nowrap}
-nav button{
-  display:inline-flex;align-items:center;gap:7px;background:none;border:1px solid transparent;
-  color:var(--mu);padding:8px 11px;border-radius:11px;cursor:pointer;font-size:12.5px;
-  font-weight:600;white-space:nowrap;transition:all .18s;flex-shrink:0;
-}
-nav button:hover{background:rgba(255,255,255,.06);color:#d6e4ff}
-nav button.on{background:rgba(70,130,255,.18);border-color:rgba(106,158,255,.4);color:#fff}
-.sp{flex:1}
-
-main{flex:1;overflow-y:auto;padding:16px 12px calc(48px + env(safe-area-inset-bottom));min-width:0}
-h1{font-size:clamp(1.35rem,4vw,1.75rem);font-weight:700}
-.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
-
-.card{background:var(--pn);border:1px solid var(--ln);border-radius:18px;padding:15px;backdrop-filter:blur(14px);margin-bottom:14px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
-.st b{display:block;font-size:24px;margin-top:4px}.st span,.mu{color:var(--mu);font-size:12px}
-
-.wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
-table{width:100%;border-collapse:collapse;min-width:560px}
-th{font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:.5px;text-align:left;padding:8px 10px}
-td{padding:10px;border-top:1px solid var(--ln);font-size:13px;vertical-align:middle}
-
-.b{display:inline-flex;align-items:center;justify-content:center;gap:5px;background:rgba(70,130,255,.16);border:1px solid rgba(70,130,255,.32);color:#c0d0ff;padding:6px 11px;border-radius:10px;cursor:pointer;font-size:12px;font-weight:600;margin:2px;transition:all .18s;white-space:nowrap}
-.b:hover{background:rgba(70,130,255,.3);color:#fff}
-.b.d{background:rgba(255,80,80,.12);border-color:rgba(255,80,80,.32);color:var(--rd)}
-.b.p{background:linear-gradient(135deg,#3a6aee,#7c4dff);border:0;color:#fff}
-.b.s{padding:4px 9px;font-size:11px}
-
-.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:600;background:rgba(255,255,255,.08)}
-.g{color:var(--gr);background:rgba(61,220,151,.14)}.r{color:var(--rd);background:rgba(255,80,80,.14)}.a{color:var(--am);background:rgba(255,180,50,.14)}
-
-.in,input,select,textarea{width:100%;background:rgba(255,255,255,.06);border:1px solid var(--ln);color:#fff;border-radius:10px;padding:9px 12px;font-size:13.5px;outline:none;margin:4px 0 10px}
-select option{background:#0f172a;color:#fff}
-input:focus,select:focus,textarea:focus{border-color:var(--bl)}
-label{display:block;font-size:12px;color:var(--mu);margin-top:6px;font-weight:600}
-
-.av{width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;margin-right:8px;vertical-align:middle;background:rgba(106,158,255,.22);color:var(--bl)}
-.row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--ln);flex-wrap:wrap}
-.row:last-child{border-bottom:0}
-
-.two{display:grid;grid-template-columns:1fr;gap:14px}
-.chat-pane{max-height:58vh;overflow-y:auto}
-.ci{padding:10px;border-radius:12px;cursor:pointer;border:1px solid transparent}.ci:hover,.ci.on{background:rgba(70,130,255,.16);border-color:rgba(106,158,255,.3)}
-.msg{padding:9px 12px;margin:6px 0;border-radius:12px;background:rgba(255,255,255,.06);max-width:86%;word-break:break-word}
-.msg.ad{margin-left:auto;background:rgba(106,158,255,.2);border:1px solid rgba(106,158,255,.35)}
-
-.bars{display:flex;align-items:flex-end;gap:8px;height:110px}
-.bars div{flex:1;text-align:center;font-size:11px;color:var(--mu)}
-.bars i{display:block;background:linear-gradient(var(--bl),var(--pu));border-radius:6px 6px 0 0;margin-bottom:4px;min-height:3px}
-
-.notice{background:rgba(255,180,50,.12);border:1px solid rgba(255,180,50,.4);color:#fde68a;padding:10px 14px;border-radius:12px;margin-bottom:14px;font-size:12.5px;line-height:1.5}
-.notice code{background:rgba(0,0,0,.35);padding:2px 6px;border-radius:6px;color:#fff}
-
-.ov{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center;z-index:50;padding:0}
-.md{background:#0d1428;border:1px solid var(--ln);border-radius:20px 20px 0 0;padding:20px;width:100%;max-height:90vh;overflow-y:auto}
-.md h2{margin-bottom:12px;font-size:18px}
-
-#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#131d3b;border:1px solid var(--bl);padding:10px 18px;border-radius:999px;z-index:99;font-size:13px;max-width:calc(100vw - 24px);text-align:center}
-#gate{position:fixed;inset:0;background:rgba(5,10,24,.88);backdrop-filter:blur(12px);z-index:80;display:flex;align-items:center;justify-content:center;padding:16px}
-.spin{width:30px;height:30px;border:3px solid var(--ln);border-top-color:var(--bl);border-radius:50%;animation:sp .8s linear infinite;margin:0 auto}@keyframes sp{to{transform:rotate(360deg)}}
-
-/* Tablet & Desktop breakpoints */
-@media(min-width:640px){
-  body{font-size:15px}
-  .grid{grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
-  .ov{align-items:center;padding:16px}
-  .md{max-width:500px;border-radius:20px}
-}
-@media(min-width:860px){
-  .two{grid-template-columns:300px 1fr}
-  .two>div{max-height:calc(100vh - 180px);overflow-y:auto}
-}
-@media(min-width:900px){
-  body{flex-direction:row}
-  nav#nav{
-    width:224px;flex-direction:column;align-items:stretch;overflow-y:auto;overflow-x:hidden;
-    border-bottom:0;border-right:1px solid var(--ln);padding:16px 10px;gap:4px;
-  }
-  .tag{margin:0 8px 12px;padding:0}
-  nav button{justify-content:flex-start;padding:10px 12px;font-size:13.5px}
-  main{padding:24px 28px 60px}
-}
-
-/* Embed overrides inside sign-in.html */
-html.embed,html.embed body{background:transparent!important;flex-direction:column!important}
-html.embed nav#nav{
-  width:100%!important;flex-direction:row!important;align-items:center!important;
-  overflow-x:auto!important;border-right:0!important;border-bottom:1px solid var(--ln)!important;
-  padding:8px 12px!important;background:rgba(6,12,26,.65)!important;
-}
-html.embed nav#nav .logo,html.embed nav#nav .tag,html.embed nav#nav .sp{display:none!important}
-html.embed main{padding:16px 14px 48px!important}
 </style>
 </head>
 <body>
 
-<!-- AUTH GATE (starts in loading state until authStateReady resolves) -->
-<div id="gate">
-  <div class="md" style="text-align:center;border-radius:20px;max-width:420px;">
-    <div id="gateSpin" class="spin" style="margin-bottom:12px;"></div>
-    <h2 id="gateTitle">Verifying Super Admin…</h2>
-    <p class="mu" id="gateDesc" style="margin-bottom:18px;">Checking your active Firebase session.</p>
-    <button id="googleSignIn" class="b p h" style="width:100%;padding:12px;font-size:14px;">
-      Sign in with Admin Google Account
-    </button>
-    <p id="gateError" style="color:var(--rd);font-size:13px;margin-top:14px;font-weight:600;"></p>
+<!-- Auth Gate -->
+<div id="authGate" class="auth">
+  <div class="acard">
+    <div class="row" style="margin-bottom:14px">
+      <div class="brand-mark">IK</div>
+      <div><h2 style="margin:0;font-size:18px">IKAZE CONNECT Admin</h2><div class="mut">Nursery PhET Collaboration Hub • Africa</div></div>
+    </div>
+    <p id="authMsg" class="mut" style="margin-bottom:14px">Sign in with an authorized administrator account to moderate users, live rooms, simulations, and chats.</p>
+    <form id="loginForm" class="grid" style="gap:10px">
+      <input id="aEmail" class="inp" type="email" placeholder="Admin Email" required/>
+      <input id="aPass" class="inp" type="password" placeholder="Password" required/>
+      <button class="btn p" type="submit" style="justify-content:center;padding:11px">Sign In to Admin Studio</button>
+    </form>
+    <button id="gBtn" class="btn" style="width:100%;justify-content:center;margin-top:10px;padding:10px">Continue with Google</button>
+    <div id="authErr" class="mut" style="color:#fda4af;margin-top:10px"></div>
+    <div style="margin-top:14px;text-align:center"><a href="dashboard.html" class="mut" style="color:var(--teal)">← Open Member Dashboard</a></div>
   </div>
 </div>
 
-<nav id="nav"></nav>
-<main id="main"></main>
-<div class="ov h" id="md"><div class="md"><h2 id="mt"></h2><div id="mb"></div><div style="display:flex;gap:8px;margin-top:12px;justify-content:flex-end"><button class="b" data-a="close">Close</button><button class="b p" id="mok">OK</button></div></div></div>
+<!-- App Shell -->
+<div class="app">
+  <!-- PC Sidebar -->
+  <aside class="side">
+    <div class="brand">
+      <div class="brand-mark">IK</div>
+      <div><h1>IKAZE Admin</h1><small>Nursery PhET Africa</small></div>
+    </div>
+    <nav class="snav" id="pcNav">
+      <div class="sgrp">Workspace</div>
+      <button class="nb on" data-v="dash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Overview</button>
+      <div class="sgrp">People & Comms</div>
+      <button class="nb" data-v="users"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Experts & Users</button>
+      <button class="nb" data-v="chats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Private Inbox</button>
+      <button class="nb" data-v="groups"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>Working Groups</button>
+      <div class="sgrp">Collaboration</div>
+      <button class="nb" data-v="meets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>Live Meets<span id="liveBadge" class="pill live hide">0</span></button>
+      <button class="nb" data-v="simlab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6l1 7 4 7a2 2 0 0 1-1.7 3H5.7A2 2 0 0 1 4 17l4-7 1-7z"/></svg>Sim Lab</button>
+      <button class="nb" data-v="comms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>Communities</button>
+      <div class="sgrp">Moderation</div>
+      <button class="nb" data-v="mod"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Safety & System<span id="repBadge" class="pill hide">0</span></button>
+    </nav>
+    <div class="sfoot">
+      <a class="btn sm" href="dashboard.html" style="justify-content:center">Open Member App ↗</a>
+      <button id="signOutBtn" class="btn sm d" style="justify-content:center">Sign Out</button>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="main">
+    <header class="top">
+      <div class="top-l">
+        <h2 id="viewTitle" class="top-title">Overview</h2>
+        <span id="adminRoleTag" class="tag ok hide">Super Admin</span>
+      </div>
+      <div class="top-r">
+        <button id="soundBtn" class="icon-btn" title="Notification Chime On/Off">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+        </button>
+        <button id="bellBtn" class="icon-btn bell" title="Notifications">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span id="bellCount" class="badge-dot hide">0</span>
+        </button>
+        <div id="notifPop" class="notif-pop">
+          <div class="row" style="justify-content:space-between;padding:4px 6px 8px;border-bottom:1px solid var(--line)">
+            <b>Notifications</b>
+            <button id="markAllRead" class="btn sm">Mark Read</button>
+          </div>
+          <div id="notifList" style="margin-top:6px"></div>
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- 1. Overview -->
+      <section id="v-dash" class="view on">
+        <div id="ruleWarn" class="card hide" style="border-color:rgba(245,158,11,.5);margin-bottom:14px">
+          <b>Firestore Admin Record Missing (`admins/{uid}`):</b> <span class="mut">Your email is allowlisted in UI, so create an empty document at <code>admins/<span id="myUidSpan"></span></code> in Firebase Console for full security-rule write privileges.</span>
+        </div>
+        <div class="grid g4" id="kpiGrid"></div>
+        <div class="grid g2" style="margin-top:14px">
+          <div class="card">
+            <div class="bar" style="margin-bottom:8px"><b>Domain & Role Breakdown</b><span class="mut">Nursery PhET Experts</span></div>
+            <div id="domainBars"></div>
+          </div>
+          <div class="card">
+            <div class="bar" style="margin-bottom:8px"><b>Recent Live & Moderation Activity</b><button class="btn sm" onclick="go('mod')">Open Safety</button></div>
+            <div id="actFeed" class="grid" style="gap:8px"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Experts & Users -->
+      <section id="v-users" class="view">
+        <div class="bar">
+          <div class="row">
+            <input id="uSearch" class="inp" placeholder="Search name, email, org, language..." style="width:240px;max-width:100%"/>
+            <select id="uDomFilter"><option value="">All Domains</option></select>
+            <select id="uStatFilter"><option value="">All Status</option><option value="active">Active</option><option value="suspended">Suspended</option><option value="verified">Verified Experts</option></select>
+          </div>
+          <span id="uCount" class="mut"></span>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Expert</th><th>Role & Domain</th><th>Org & Languages</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="uBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 3. Private Inbox (Admin <-> User DMs) -->
+      <section id="v-chats" class="view">
+        <div class="split" id="dmSplit">
+          <div class="pane pane-list-wrap">
+            <div class="pane-h"><span>Direct Messages</span><button class="btn sm p" onclick="openNewDmModal()">+ New DM</button></div>
+            <div style="padding:8px;border-bottom:1px solid var(--line)"><input id="dmSearch" class="inp" placeholder="Filter conversations..." style="width:100%"/></div>
+            <div id="dmThreads" class="pane-list"></div>
+          </div>
+          <div class="pane pane-chat-wrap">
+            <div class="pane-h">
+              <div class="row"><button class="btn sm back-m" onclick="closeChatPane('dmSplit')">←</button><span id="dmPeerTitle">Select a conversation</span></div>
+              <span id="dmPeerMeta" class="mut"></span>
+            </div>
+            <div id="dmMsgs" class="msgs"><div class="mut" style="margin:auto">Select a user thread or click DM from Experts & Users.</div></div>
+            <div id="dmComp" class="comp hide"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Working Groups -->
+      <section id="v-groups" class="view">
+        <div class="split" id="grpSplit">
+          <div class="pane pane-list-wrap">
+            <div class="pane-h"><span>Working Groups</span><button class="btn sm p" onclick="openGroupModal()">+ Group</button></div>
+            <div id="grpList" class="pane-list"></div>
+          </div>
+          <div class="pane pane-chat-wrap">
+            <div class="pane-h">
+              <div class="row"><button class="btn sm back-m" onclick="closeChatPane('grpSplit')">←</button><span id="grpTitle">Select a group</span></div>
+              <div class="row" id="grpHeadActs"></div>
+            </div>
+            <div id="grpMsgs" class="msgs"><div class="mut" style="margin:auto">Choose a working group to view or moderate chat.</div></div>
+            <div id="grpComp" class="comp hide"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Live Meets -->
+      <section id="v-meets" class="view">
+        <div class="bar">
+          <div class="row">
+            <select id="mFilter"><option value="">All Meetings</option><option value="live">LIVE NOW</option><option value="scheduled">Scheduled</option><option value="ended">Ended</option></select>
+          </div>
+          <button class="btn p" onclick="openMeetModal()">+ Start / Schedule Meet</button>
+        </div>
+        <div id="meetGrid" class="grid g3"></div>
+      </section>
+
+      <!-- 6. Sim Lab (Nursery PhET Projects) -->
+      <section id="v-simlab" class="view">
+        <div class="bar">
+          <div class="row">
+            <select id="sDomFilter"><option value="">All Domains</option></select>
+            <select id="sStageFilter"><option value="">All Stages</option><option value="Prototype">Prototype</option><option value="Classroom Pilot">Classroom Pilot</option><option value="Published">Published</option></select>
+          </div>
+          <button class="btn p" onclick="openSimModal()">+ Add Simulation</button>
+        </div>
+        <div id="simGrid" class="grid g3"></div>
+      </section>
+
+      <!-- 7. Communities & Posts -->
+      <section id="v-comms" class="view">
+        <div class="bar">
+          <b>Domain Communities & Join Requests</b>
+          <button class="btn p" onclick="openCommModal()">+ New Community</button>
+        </div>
+        <div id="commGrid" class="grid g3"></div>
+        <h3 style="margin:20px 0 10px">Recent Community Posts & Polls</h3>
+        <div id="postGrid" class="grid g2"></div>
+      </section>
+
+      <!-- 8. Safety & System -->
+      <section id="v-mod" class="view">
+        <div class="bar">
+          <div class="row">
+            <button id="tabRepBtn" class="btn p" onclick="setModTab('rep')">Reports Queue</button>
+            <button id="tabSysBtn" class="btn" onclick="setModTab('sys')">System Maintenance</button>
+          </div>
+        </div>
+        <div id="modRep" class="grid g2"></div>
+        <div id="modSys" class="grid g2 hide">
+          <div class="card">
+            <h3 style="margin-top:0">Platform Snapshot & Admin Check</h3>
+            <p class="mut">Export current users, simulations, meetings, and reports as JSON, or verify your <code>admins/{uid}</code> document.</p>
+            <div class="row" style="margin-top:12px">
+              <button class="btn p" onclick="exportJson()">Export JSON Backup</button>
+              <a class="btn" href="dashboard.html?section=meet">Open Live Meet Hub ↗</a>
+            </div>
+          </div>
+          <div class="card" style="border-color:rgba(244,63,94,.35)">
+            <h3 style="margin-top:0;color:#fda4af">Danger Zone — Wipe DM Chats</h3>
+            <p class="mut">Deletes all documents in the <code>messages</code> collection. Type <b>WIPE</b> below to confirm.</p>
+            <div class="row" style="margin-top:10px">
+              <input id="wipeConfirm" class="inp" placeholder="Type WIPE to confirm" style="width:180px"/>
+              <button class="btn d" onclick="wipeDms()">Wipe All DMs</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- Phone Bottom Nav -->
+<nav class="mnav" id="mobNav">
+  <button class="mb on" data-v="dash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Home</button>
+  <button class="mb" data-v="users"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Users</button>
+  <button class="mb" data-v="chats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Chats</button>
+  <button class="mb" data-v="meets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>Meets<i id="mobLiveDot" class="dot hide"></i></button>
+  <button class="mb" id="moreBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>More<i id="mobRepDot" class="dot hide"></i></button>
+</nav>
+
+<!-- Mobile "More" Drawer -->
+<div id="moreDrawer" class="drawer-bg" onclick="if(event.target===this)this.classList.remove('on')">
+  <div class="drawer">
+    <div class="row" style="justify-content:space-between"><b>More Admin Views</b><button class="btn sm" onclick="$('moreDrawer').classList.remove('on')">Close</button></div>
+    <div class="dgrid">
+      <button class="dcard" onclick="go('groups');$('moreDrawer').classList.remove('on')">Working Groups</button>
+      <button class="dcard" onclick="go('simlab');$('moreDrawer').classList.remove('on')">Sim Lab (PhET)</button>
+      <button class="dcard" onclick="go('comms');$('moreDrawer').classList.remove('on')">Communities & Polls</button>
+      <button class="dcard" onclick="go('mod');$('moreDrawer').classList.remove('on')">Safety & System</button>
+      <a class="dcard" href="dashboard.html">Member App ↗</a>
+      <button class="dcard" style="color:#fda4af" onclick="doSignOut()">Sign Out</button>
+    </div>
+  </div>
+</div>
+
+<!-- Universal Modal -->
+<div id="mbg" class="mbg" onclick="if(event.target===this)closeModal()">
+  <div id="modal" class="modal"></div>
+</div>
+<div id="toast" class="toast"></div>
 
 <script type="module">
-/* ==========================================================================
-   IKAZE CONNECT — Platform Super Admin (Real Firebase Live Management)
-   ========================================================================== */
-const isEmbed = document.documentElement.classList.contains('embed');
-const safeOrigin = () => (window.location.origin && window.location.origin !== 'null') ? window.location.origin : '*';
-
-const B = "https://www.gstatic.com/firebasejs/10.12.2/";
-const [appMod, authMod, fsMod] = await Promise.all([
-  import(B + "firebase-app.js"),
-  import(B + "firebase-auth.js"),
-  import(B + "firebase-firestore.js")
-]);
-const { initializeApp, getApps, getApp } = appMod;
-const { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged, signOut, setPersistence, browserLocalPersistence } = authMod;
-const {
-  initializeFirestore, getFirestore, collection, collectionGroup, onSnapshot,
-  doc, updateDoc, deleteDoc, addDoc, setDoc, getDoc, getDocs, writeBatch,
-  query, orderBy, limit, serverTimestamp
-} = fsMod;
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, signOut, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { initializeFirestore, collection, doc, getDoc, getDocs, addDoc, setDoc, updateDoc, deleteDoc, query, orderBy, limit, onSnapshot, serverTimestamp, arrayUnion, arrayRemove, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getStorage, ref as sRef, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyC8Jufh5-E714z6pEhAVfXU-IVKYJBAljE",
@@ -182,939 +414,705 @@ const firebaseConfig = {
   appId: "1:22476064598:web:44edeef1688e7d64a1b8f7",
   measurementId: "G-NECD5KHXWW"
 };
+const ADMIN_EMAILS = ['ikazedigital@gmail.com','theonesteniyibigira4@gmail.com','tuyisengejeanchrisostom@gmail.com','tuyisengejeanchrisostome@gmail.com','admin@ikazeconnect.com','imenahub@gmail.com'];
+const DOMAINS = {
+  'early-math':'Early Numeracy & Counting','kinyarwanda':'Kinyarwanda & Literacy','sensory-science':'Sensory & Nature Science',
+  'phet-dev':'HTML5 / PhET Sim Dev','animation-audio':'Illustration & Voiceover','ecd-pedagogy':'ECD Pedagogy & Curriculum','offline-tech':'Low-Bandwidth & Offline Tech'
+};
+const EXPERT_ROLES = ['Nursery Teacher / ECD Educator','Curriculum & Pedagogy Specialist','PhET / HTML5 Sim Developer','2D/3D Animator & UI Designer','Language Localizer & Translator','Voiceover & Audio Artist','Child Inclusion Specialist','Offline & EdTech Engineer'];
+const EMOJIS = ['👍','❤️','😂','🎉','👏','💡','🧒','🎨','🔬','🌍'];
 
-const ADMIN_EMAILS = ['ikazedigital@gmail.com', 'theonesteniyibigira4@gmail.com', 'tuyisengejeanchrisostom@gmail.com'];
-
-const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
-let db;
-try { db = initializeFirestore(app, { experimentalAutoDetectLongPolling: true }); }
-catch { db = getFirestore(app); }
-await setPersistence(auth, browserLocalPersistence).catch(() => {});
+setPersistence(auth, browserLocalPersistence).catch(()=>{});
+const db = initializeFirestore(app, { experimentalAutoDetectLongPolling: true });
+const storage = getStorage(app);
 
-const $ = s => document.querySelector(s);
-const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
-const toMs = t => !t ? 0 : (typeof t.toMillis === 'function' ? t.toMillis() : (t.seconds ? t.seconds * 1000 : +new Date(t) || 0));
-const dt = t => { const ms = toMs(t); return ms ? new Date(ms).toLocaleString([], { month:'short', day:'numeric', hour:'2-digit', minute:'2-digit' }) : '—'; };
-const ini = n => String(n || '?').split(' ').map(p => p[0] || '').join('').toUpperCase().slice(0, 2) || '?';
-const toast = m => { const old = $('#toast'); if (old) old.remove(); const t = document.createElement('div'); t.id = 'toast'; t.textContent = m; document.body.append(t); setTimeout(() => t.remove(), 3200); };
+const $ = id => document.getElementById(id);
+const esc = s => String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const safeUrl = u => { try{ const p = new URL(String(u||''), location.href); return ['http:','https:'].includes(p.protocol)?p.href:''; }catch{return '';} };
+const safeMedia = u => { const s=String(u||''); return (/^(https?:|blob:|data:(image|audio|video|application\/pdf)[/;])/i.test(s))?s:''; };
+const fmtTime = ts => { if(!ts)return ''; const d=ts.toDate?ts.toDate():new Date(ts); return isNaN(d)?'':d.toLocaleString([],{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}); };
+const fmtKigali = ts => { if(!ts)return 'TBD'; const d=ts.toDate?ts.toDate():new Date(ts); if(isNaN(d))return 'TBD'; return d.toLocaleString('en-GB',{timeZone:'Africa/Kigali',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})+' CAT'; };
+const toast = m => { const t=$('toast'); t.textContent=m; t.classList.add('on'); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('on'),2800); };
 
-// Inline SVG icon helper (zero external CDN dependencies)
-const ICONS = {
-  dash: '<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>',
-  users: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
-  comms: '<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
-  groups: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><circle cx="19" cy="8" r="3"/><path d="M22 21v-2a4 4 0 0 0-2-3.46"/>',
-  projects: '<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>',
-  meets: '<polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/>',
-  chats: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
-  mod: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
-  ann: '<path d="M3 11l18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
-  sys: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
-  out: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>'
-};
-const ic = k => `<svg class="ic" viewBox="0 0 24 24">${ICONS[k] || ''}</svg>`;
+let ME = null, IS_RULE_ADMIN = false, SOUND_ON = localStorage.getItem('ik_sound') !== '0';
+let USERS = [], GROUPS = [], MEETS = [], COMMS = [], SIMS = [], POSTS = [], REPORTS = [], NOTIFS = [], ALL_DMS = [];
+let curView = 'dash', curDmPeer = null, curGrpId = null, unsubDm = null, unsubGrp = null;
+let replyCtx = { dm: null, grp: null }, editCtx = { dm: null, grp: null }, recState = { rec: null, chunks: [], target: null };
+let initialLoad = true, lastBellIds = new Set();
 
-/* ---------- State ---------- */
-const state = {
-  view: 'dash',
-  search: '',
-  hasAdminDoc: false,
-  users: [],
-  communities: [],
-  groups: [],
-  groupMsgs: {}, // groupId -> []
-  activeGroupId: null,
-  dmChatId: null,
-  messages: [],
-  meetings: [],
-  items: [],     // projects/resources/events across communities
-  reports: [],
-  requests: [],
-  feedbacks: []
-};
-
-let unsubs = [];
-let unsubActiveGroupMsgs = null;
-
-/* ---------- Auth ---------- */
-const provider = new GoogleAuthProvider();
-provider.setCustomParameters({ prompt: 'select_account' });
-
-async function isAuthorizedAdmin(user) {
-  if (!user) return { ok: false, hasDoc: false };
-  let hasDoc = false;
-  try {
-    hasDoc = (await getDoc(doc(db, 'admins', user.uid))).exists();
-  } catch {}
-  const byEmail = ADMIN_EMAILS.includes((user.email || '').toLowerCase());
-  return { ok: hasDoc || byEmail, hasDoc };
+/* Sound Bell */
+let audioCtx = null;
+function playBellRing(){
+  if(!SOUND_ON) return;
+  const bell = $('bellBtn'); bell.classList.remove('ringing'); void bell.offsetWidth; bell.classList.add('ringing');
+  try{
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if(audioCtx.state==='suspended') audioCtx.resume();
+    [880, 1174.66].forEach((freq, i) => {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = 'sine'; o.frequency.value = freq;
+      g.gain.setValueAtTime(0.001, audioCtx.currentTime + i*0.12);
+      g.gain.exponentialRampToValueAtTime(0.14, audioCtx.currentTime + i*0.12 + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + i*0.12 + 0.42);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(audioCtx.currentTime + i*0.12); o.stop(audioCtx.currentTime + i*0.12 + 0.45);
+    });
+  }catch{}
 }
-
-$('#googleSignIn').onclick = async () => {
-  try {
-    const result = await signInWithPopup(auth, provider);
-    const check = await isAuthorizedAdmin(result.user);
-    if (!check.ok) {
-      await signOut(auth);
-      $('#gateError').textContent = 'Access Denied: ' + (result.user.email || result.user.uid) + ' is not a Super Admin.';
-      return;
-    }
-    $('#gateError').textContent = '';
-  } catch (err) {
-    $('#gateError').textContent = err.message || 'Sign-in failed.';
-  }
+$('soundBtn').onclick = () => {
+  SOUND_ON = !SOUND_ON; localStorage.setItem('ik_sound', SOUND_ON ? '1' : '0');
+  $('soundBtn').style.opacity = SOUND_ON ? '1' : '.45';
+  toast(SOUND_ON ? 'Notification bell sound ON' : 'Notification bell muted');
+  if(SOUND_ON) playBellRing();
 };
+if(!SOUND_ON) $('soundBtn').style.opacity = '.45';
+$('bellBtn').onclick = e => { e.stopPropagation(); $('notifPop').classList.toggle('on'); };
+document.addEventListener('click', e => { if(!$('notifPop').contains(e.target) && e.target!==$('bellBtn')) $('notifPop').classList.remove('on'); });
 
-await auth.authStateReady().catch(() => {});
-
-onAuthStateChanged(auth, async (user) => {
-  if (!user) {
-    stopListeners();
-    $('#nav').innerHTML = '';
-    $('#main').innerHTML = '';
-    $('#gateSpin').classList.add('h');
-    $('#googleSignIn').classList.remove('h');
-    $('#gateTitle').textContent = 'Super Admin Access';
-    $('#gateDesc').textContent = 'Sign in with your Super Admin Google account to manage IKAZE CONNECT.';
-    $('#gate').classList.remove('h');
-    return;
-  }
-
-  const check = await isAuthorizedAdmin(user);
-  if (!check.ok) {
-    stopListeners();
-    $('#nav').innerHTML = '';
-    $('#main').innerHTML = '';
-    $('#gateSpin').classList.add('h');
-    $('#googleSignIn').classList.remove('h');
-    $('#gateTitle').textContent = 'Access Denied';
-    $('#gateDesc').textContent = `${user.email || user.uid} is not authorized as Super Admin.`;
-    $('#gate').classList.remove('h');
-    return;
-  }
-
-  state.hasAdminDoc = check.hasDoc;
-  $('#gate').classList.add('h');
-  startListeners();
-  render();
+/* Populate Domain Filters */
+Object.entries(DOMAINS).forEach(([k,v]) => {
+  $('uDomFilter').innerHTML += `<option value="${k}">${esc(v)}</option>`;
+  $('sDomFilter').innerHTML += `<option value="${k}">${esc(v)}</option>`;
 });
 
-/* ---------- Live Firestore Listeners ---------- */
-function stopListeners() {
-  unsubs.forEach(u => { try { u(); } catch {} });
-  unsubs = [];
-  if (unsubActiveGroupMsgs) { try { unsubActiveGroupMsgs(); } catch {} unsubActiveGroupMsgs = null; }
+/* Navigation */
+const TITLES = {dash:'Overview',users:'Experts & Users',chats:'Private Inbox',groups:'Working Groups',meets:'Live Meets',simlab:'Sim Lab (PhET)',comms:'Communities & Polls',mod:'Safety & System'};
+window.go = v => {
+  curView = v;
+  document.querySelectorAll('.view').forEach(el => el.classList.toggle('on', el.id === 'v-'+v));
+  document.querySelectorAll('#pcNav .nb, #mobNav .mb').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  $('viewTitle').textContent = TITLES[v] || 'Admin';
+};
+document.querySelectorAll('#pcNav .nb, #mobNav .mb[data-v]').forEach(b => b.onclick = () => go(b.dataset.v));
+$('moreBtn').onclick = () => $('moreDrawer').classList.add('on');
+window.closeChatPane = id => $(id).classList.remove('chat-open');
+
+/* Auth */
+$('loginForm').onsubmit = async e => {
+  e.preventDefault(); $('authErr').textContent = '';
+  try{ await signInWithEmailAndPassword(auth, $('aEmail').value.trim(), $('aPass').value); }
+  catch(err){ $('authErr').textContent = err.message; }
+};
+$('gBtn').onclick = async () => {
+  $('authErr').textContent = '';
+  try{ await signInWithPopup(auth, new GoogleAuthProvider()); }
+  catch(err){ $('authErr').textContent = err.message; }
+};
+window.doSignOut = () => signOut(auth);
+$('signOutBtn').onclick = doSignOut;
+
+onAuthStateChanged(auth, async user => {
+  if(!user){ ME = null; $('authGate').classList.remove('hide'); return; }
+  const mail = (user.email||'').toLowerCase();
+  const admDoc = await getDoc(doc(db,'admins',user.uid)).catch(()=>null);
+  IS_RULE_ADMIN = !!(admDoc && admDoc.exists());
+  if(!IS_RULE_ADMIN && !ADMIN_EMAILS.includes(mail)){
+    $('authErr').textContent = 'Access restricted to IKAZE CONNECT administrators.';
+    await signOut(auth); return;
+  }
+  ME = user;
+  $('authGate').classList.add('hide');
+  $('myUidSpan').textContent = user.uid;
+  $('ruleWarn').classList.toggle('hide', IS_RULE_ADMIN);
+  $('adminRoleTag').classList.toggle('hide', !IS_RULE_ADMIN);
+  startStreams();
+});
+
+/* Real-time Streams */
+function startStreams(){
+  onSnapshot(collection(db,'users'), s => { USERS = s.docs.map(d=>({id:d.id,...d.data()})); renderDash(); renderUsers(); renderDmThreads(); });
+  onSnapshot(collection(db,'groups'), s => { GROUPS = s.docs.map(d=>({id:d.id,...d.data()})); renderGroups(); });
+  onSnapshot(query(collection(db,'meetings'), orderBy('scheduledAt','desc')), s => {
+    MEETS = s.docs.map(d=>({id:d.id,...d.data()}));
+    const liveN = MEETS.filter(m=>m.status==='live').length;
+    $('liveBadge').textContent = liveN; $('liveBadge').classList.toggle('hide', !liveN);
+    $('mobLiveDot').classList.toggle('hide', !liveN);
+    if(!initialLoad && MEETS.some(m=>m.status==='live' && !lastBellIds.has('m_'+m.id))){ lastBellIds.add('m_'+MEETS.find(m=>m.status==='live').id); playBellRing(); }
+    renderMeets(); renderDash();
+  });
+  onSnapshot(collection(db,'communities'), async s => {
+    COMMS = s.docs.map(d=>({id:d.id,...d.data()}));
+    const sims=[], posts=[];
+    await Promise.all(COMMS.map(async c => {
+      const is = await getDocs(collection(db,'communities',c.id,'items')).catch(()=>({docs:[]}));
+      is.docs.forEach(d=>sims.push({id:d.id,cid:c.id,cname:c.name,...d.data()}));
+      const ps = await getDocs(query(collection(db,'communities',c.id,'posts'),orderBy('createdAt','desc'),limit(15))).catch(()=>({docs:[]}));
+      ps.docs.forEach(d=>posts.push({id:d.id,cid:c.id,cname:c.name,...d.data()}));
+    }));
+    SIMS = sims; POSTS = posts.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+    renderComms(); renderSims(); renderDash();
+  });
+  onSnapshot(query(collection(db,'reports'), orderBy('createdAt','desc')), s => {
+    REPORTS = s.docs.map(d=>({id:d.id,...d.data()}));
+    const open = REPORTS.filter(r=>(r.status||'open')==='open');
+    $('repBadge').textContent = open.length; $('repBadge').classList.toggle('hide', !open.length);
+    $('mobRepDot').classList.toggle('hide', !open.length);
+    if(!initialLoad && open.some(r=>!lastBellIds.has('r_'+r.id))){ open.forEach(r=>lastBellIds.add('r_'+r.id)); playBellRing(); }
+    renderReports(); renderDash();
+  });
+  onSnapshot(query(collection(db,'messages'), orderBy('createdAt','desc'), limit(200)), s => {
+    ALL_DMS = s.docs.map(d=>({id:d.id,...d.data()}));
+    renderDmThreads();
+  });
+  onSnapshot(query(collection(db,'users',ME.uid,'notifications'), orderBy('createdAt','desc'), limit(30)), s => {
+    NOTIFS = s.docs.map(d=>({id:d.id,...d.data()}));
+    const unread = NOTIFS.filter(n=>!n.read);
+    $('bellCount').textContent = unread.length; $('bellCount').classList.toggle('hide', !unread.length);
+    if(!initialLoad && unread.some(n=>!lastBellIds.has('n_'+n.id))){ unread.forEach(n=>lastBellIds.add('n_'+n.id)); playBellRing(); }
+    renderNotifs();
+    setTimeout(()=>{ initialLoad = false; }, 1200);
+  });
 }
 
-function startListeners() {
-  stopListeners();
+function renderNotifs(){
+  $('notifList').innerHTML = NOTIFS.length ? NOTIFS.map(n=>`
+    <div class="nitem ${n.read?'':'unread'}" onclick="openNotif('${n.id}','${esc(n.section||'dash')}')">
+      <div style="font-weight:600;font-size:13px">${esc(n.title||'Alert')}</div>
+      <div class="mut">${esc(n.body||'')}</div>
+      <div class="mut" style="font-size:10px;margin-top:3px">${fmtTime(n.createdAt)}</div>
+    </div>`).join('') : '<div class="mut" style="padding:14px;text-align:center">No notifications yet.</div>';
+}
+window.openNotif = async (id, sec) => {
+  await updateDoc(doc(db,'users',ME.uid,'notifications',id),{read:true}).catch(()=>{});
+  $('notifPop').classList.remove('on');
+  if(TITLES[sec]) go(sec);
+};
+$('markAllRead').onclick = async () => {
+  await Promise.all(NOTIFS.filter(n=>!n.read).map(n=>updateDoc(doc(db,'users',ME.uid,'notifications',n.id),{read:true}).catch(()=>{})));
+};
 
-  const listen = (q, cb) => {
-    try {
-      unsubs.push(onSnapshot(q, cb, err => console.warn('Listener warning:', err?.code || err?.message)));
-    } catch {}
-  };
-
-  listen(collection(db, 'users'), snap => {
-    state.users = snap.docs.map(d => ({ uid: d.id, ...d.data() }));
-    if (['dash','users','chats'].includes(state.view)) render();
-  });
-
-  listen(collection(db, 'communities'), async snap => {
-    state.communities = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    await refreshCommunitySubcollections();
-    if (['dash','comms','projects','mod'].includes(state.view)) render();
-  });
-
-  listen(collection(db, 'groups'), snap => {
-    state.groups = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    if (['dash','groups'].includes(state.view)) render();
-  });
-
-  listen(query(collection(db, 'messages'), orderBy('createdAt', 'desc'), limit(250)), snap => {
-    state.messages = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    if (['dash','chats'].includes(state.view)) render();
-  });
-
-  listen(collection(db, 'meetings'), snap => {
-    state.meetings = snap.docs.map(d => {
-      const data = d.data();
-      return { id: d.id, ...data, startsAt: data.startsAt || (data.date ? new Date(data.date).getTime() : 0) };
-    }).sort((a, b) => (b.startsAt || 0) - (a.startsAt || 0));
-    if (['dash','meets'].includes(state.view)) render();
-  });
-
-  listen(collection(db, 'feedbacks'), snap => {
-    state.feedbacks = snap.docs.map(d => ({ id: d.id, ...d.data() }))
-      .sort((a, b) => toMs(b.createdAt) - toMs(a.createdAt));
-    if (['dash','ann'].includes(state.view)) render();
-  });
+async function notifyUser(uid, title, body, section='chats'){
+  if(!uid || uid===ME?.uid) return;
+  await addDoc(collection(db,'users',uid,'notifications'),{title,body,section,read:false,createdAt:serverTimestamp()}).catch(()=>{});
 }
 
-async function refreshCommunitySubcollections() {
-  const items = [];
-  const reports = [];
-  const requests = [];
+/* 1. Overview */
+function renderDash(){
+  const verified = USERS.filter(u=>u.verified).length;
+  const suspended = USERS.filter(u=>u.status==='suspended').length;
+  const liveMeets = MEETS.filter(m=>m.status==='live').length;
+  const openRep = REPORTS.filter(r=>(r.status||'open')==='open').length;
+  $('kpiGrid').innerHTML = [
+    ['Experts & Users', USERS.length, `${verified} verified • ${suspended} suspended`],
+    ['Live Meetings', liveMeets, `${MEETS.length} total scheduled/hosted`],
+    ['Simulation Lab', SIMS.length, `${COMMS.length} domain communities`],
+    ['Open Reports', openRep, `${REPORTS.length} total moderation items`]
+  ].map(([t,v,s])=>`<div class="card kpi"><h4>${t}</h4><div class="val">${v}</div><div class="sub">${s}</div></div>`).join('');
 
-  await Promise.all(state.communities.map(async c => {
-    try {
-      const itSnap = await getDocs(query(collection(db, 'communities', c.id, 'items'), limit(50)));
-      itSnap.forEach(d => items.push({ id: d.id, communityId: c.id, communityName: c.name, ...d.data() }));
-    } catch {}
-    try {
-      const rpSnap = await getDocs(query(collection(db, 'communities', c.id, 'reports'), limit(30)));
-      rpSnap.forEach(d => reports.push({ id: d.id, communityId: c.id, communityName: c.name, ...d.data() }));
-    } catch {}
-    try {
-      const rqSnap = await getDocs(query(collection(db, 'communities', c.id, 'requests'), limit(30)));
-      rqSnap.forEach(d => requests.push({ id: d.id, communityId: c.id, communityName: c.name, communityCategory: c.category || '', ...d.data() }));
-    } catch {}
-  }));
-
-  state.items = items.sort((a, b) => toMs(b.createdAt) - toMs(a.createdAt));
-  state.reports = reports;
-  state.requests = requests;
-}
-
-function openGroupMessagesListener(groupId) {
-  if (unsubActiveGroupMsgs) { try { unsubActiveGroupMsgs(); } catch {} unsubActiveGroupMsgs = null; }
-  if (!groupId) return;
-  try {
-    const q = query(collection(db, 'groups', groupId, 'messages'), orderBy('createdAt', 'desc'), limit(80));
-    unsubActiveGroupMsgs = onSnapshot(q, snap => {
-      state.groupMsgs[groupId] = snap.docs.map(d => ({ id: d.id, ...d.data() })).reverse();
-      if (state.view === 'groups') render();
-    }, () => {});
-  } catch {}
-}
-
-/* ---------- UI Helpers ---------- */
-const closeM = () => $('#md').classList.add('h');
-function modal(t, h, ok, lb = 'Save') {
-  $('#mt').textContent = t;
-  $('#mb').innerHTML = h;
-  const b = $('#mok');
-  b.textContent = lb;
-  b.classList.toggle('h', !ok);
-  b.onclick = async () => {
-    if (ok && (await ok()) !== false) closeM();
-  };
-  $('#md').classList.remove('h');
-}
-
-function form(t, fs, ok, lb = 'Save') {
-  const html = fs.map(f => {
-    const val = f.v !== undefined ? f.v : '';
-    if (f.t === 'select') {
-      return `<label>${f.l}</label><select id="f_${f.k}">${f.o.map(o => `<option value="${esc(o[0])}" ${o[0] == val ? 'selected' : ''}>${esc(o[1])}</option>`).join('')}</select>`;
-    } else if (f.t === 'area') {
-      return `<label>${f.l}</label><textarea id="f_${f.k}" rows="3">${esc(val)}</textarea>`;
-    }
-    return `<label>${f.l}</label><input id="f_${f.k}" type="${f.t || 'text'}" value="${esc(val)}">`;
+  const counts = {}; Object.keys(DOMAINS).forEach(k=>counts[k]=0);
+  USERS.forEach(u=>{ const k=u.domain||'ecd-pedagogy'; counts[k]=(counts[k]||0)+1; });
+  const max = Math.max(1,...Object.values(counts));
+  $('domainBars').innerHTML = Object.entries(DOMAINS).map(([k,lbl])=>{
+    const c = counts[k]||0, pct = Math.round((c/max)*100);
+    return `<div style="margin-bottom:9px"><div class="row" style="justify-content:space-between;font-size:12px"><span>${esc(lbl)}</span><b>${c}</b></div><div class="prog"><i style="width:${pct}%"></i></div></div>`;
   }).join('');
 
-  modal(t, html, async () => {
-    const d = {};
-    fs.forEach(f => d[f.k] = ($('#f_' + f.k)?.value || '').trim());
-    return ok(d);
-  }, lb);
+  const feed = [
+    ...MEETS.filter(m=>m.status==='live').slice(0,3).map(m=>`<div class="row" style="justify-content:space-between;padding:8px;background:rgba(34,197,94,.09);border-radius:10px"><span><span class="tag live">LIVE</span> <b>${esc(m.title)}</b></span><a class="btn sm ok" href="dashboard.html?section=meet&join=${m.id}">Enter</a></div>`),
+    ...REPORTS.filter(r=>(r.status||'open')==='open').slice(0,3).map(r=>`<div class="row" style="justify-content:space-between;padding:8px;background:rgba(244,63,94,.08);border-radius:10px"><span><span class="tag bad">Report</span> ${esc(r.reason)}</span><button class="btn sm" onclick="go('mod')">Review</button></div>`),
+    ...USERS.slice(0,3).map(u=>`<div class="row" style="justify-content:space-between;padding:7px"><span><b>${esc(u.name||u.email)}</b> <span class="mut">${esc(u.role||'Expert')}</span></span><button class="btn sm" onclick="startDm('${u.id}')">DM</button></div>`)
+  ];
+  $('actFeed').innerHTML = feed.length ? feed.join('') : '<div class="mut">No recent activity.</div>';
 }
 
-const ask = (m, fn) => modal('Confirm', `<p style="line-height:1.6">${m}</p>`, fn, 'Confirm');
-const tbl = (h, r) => `<div class="card wrap"><table><tr>${h.map(x => `<th>${x}</th>`).join('')}</tr>${r.map(x => `<tr>${x.map(c => `<td>${c}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="${h.length}" class="mu">Nothing here yet.</td></tr>`}</table></div>`;
-const hd = (t, a = '') => `<div class="top"><h1>${t}</h1><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">${a}</div></div>`;
-const btn = (a, id, l, c = '') => `<button type="button" class="b s ${c}" data-a="${a}" data-id="${esc(id)}">${l}</button>`;
-const searchBox = (ph) => `<input id="admSearch" placeholder="${ph}" value="${esc(state.search)}" style="max-width:340px">`;
-
-/* ---------- Navigation ---------- */
-const NAV = [
-  ['dash', 'dash', 'Dashboard'],
-  ['users', 'users', 'Users'],
-  ['comms', 'comms', 'Communities'],
-  ['groups', 'groups', 'Groups'],
-  ['projects', 'projects', 'Projects & Items'],
-  ['meets', 'meets', 'Meetings'],
-  ['chats', 'chats', 'DM Chats'],
-  ['mod', 'mod', 'Moderation'],
-  ['ann', 'ann', 'Announce'],
-  ['sys', 'sys', 'System']
-];
-
-function render() {
-  const nav = $('#nav');
-  if (nav) {
-    nav.innerHTML = `<div class="logo">IKAZE CONNECT</div><div class="tag">★ Super Admin</div>` +
-      NAV.map(n => `<button type="button" class="${state.view === n[0] ? 'on' : ''}" data-a="go" data-id="${n[0]}">${ic(n[1])}<span>${n[2]}</span></button>`).join('') +
-      `<div class="sp"></div>` +
-      (!isEmbed ? `<button type="button" data-a="out">${ic('out')}<span>Sign out</span></button>` : '');
-  }
-
-  const main = $('#main');
-  if (!main || !V[state.view]) return;
-  const focused = document.activeElement?.id === 'admSearch';
-  const pos = focused ? document.activeElement.selectionStart : 0;
-
-  main.innerHTML = V[state.view]();
-
-  const s = $('#admSearch');
-  if (s) {
-    s.oninput = () => { state.search = s.value; render(); };
-    if (focused) { s.focus(); try { s.setSelectionRange(pos, pos); } catch {} }
-  }
+/* 2. Users */
+$('uSearch').oninput = $('uDomFilter').onchange = $('uStatFilter').onchange = () => renderUsers();
+function renderUsers(){
+  const q = $('uSearch').value.toLowerCase().trim(), d = $('uDomFilter').value, st = $('uStatFilter').value;
+  const list = USERS.filter(u => {
+    const txt = `${u.name||''} ${u.email||''} ${u.organization||''} ${u.role||''} ${Array.isArray(u.languages)?u.languages.join(' '):(u.languages||'')}`.toLowerCase();
+    if(q && !txt.includes(q)) return false;
+    if(d && u.domain !== d) return false;
+    if(st==='active' && u.status==='suspended') return false;
+    if(st==='suspended' && u.status!=='suspended') return false;
+    if(st==='verified' && !u.verified) return false;
+    return true;
+  });
+  $('uCount').textContent = `${list.length} of ${USERS.length} experts`;
+  $('uBody').innerHTML = list.map(u=>{
+    const susp = u.status==='suspended';
+    const langs = Array.isArray(u.languages) ? u.languages.join(', ') : (u.languages||'—');
+    return `<tr>
+      <td><div class="row"><div class="av">${u.photoURL?`<img src="${esc(safeUrl(u.photoURL))}">`:esc((u.name||u.email||'U')[0].toUpperCase())}</div>
+        <div><b>${esc(u.name||'Unnamed')}</b> ${u.verified?'<span class="tag ok">✓ Verified</span>':''}<div class="mut">${esc(u.email||'')}</div></div></div></td>
+      <td><div>${esc(u.role||'Expert')}</div><div class="mut">${esc(DOMAINS[u.domain]||u.domain||'—')}</div></td>
+      <td><div>${esc(u.organization||'Independent')}</div><div class="mut">${esc(langs)} • ${esc(u.country||'Africa')}</div></td>
+      <td><span class="tag ${susp?'bad':'ok'}">${susp?'Suspended':'Active'}</span></td>
+      <td><div class="row">
+        <button class="btn sm p" onclick="startDm('${u.id}')">DM</button>
+        <button class="btn sm" onclick="openUserEdit('${u.id}')">Edit</button>
+        <button class="btn sm ${susp?'ok':'warn'}" onclick="toggleSuspend('${u.id}',${susp})">${susp?'Reinstate':'Suspend'}</button>
+        <button class="btn sm d" onclick="deleteUser('${u.id}')">Delete</button>
+      </div></td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="5" class="mut" style="text-align:center;padding:24px">No matching users.</td></tr>';
 }
 
-/* ---------- Views ---------- */
-const V = {
-  dash() {
-    const users = state.users, msgs = state.messages, comms = state.communities;
-    const groups = state.groups, meetings = state.meetings, items = state.items;
-    const days = [...Array(7)].map((_, i) => {
-      const d = new Date(Date.now() - (6 - i) * 864e5);
-      const n = msgs.filter(m => new Date(toMs(m.createdAt)).toDateString() === d.toDateString()).length;
-      return { l: d.toLocaleDateString([], { weekday: 'short' }), n };
+window.openUserEdit = uid => {
+  const u = USERS.find(x=>x.id===uid); if(!u) return;
+  openModal(`
+    <h3 style="margin-top:0">Edit & Verify Expert</h3>
+    <form id="uEditForm" class="grid" style="gap:10px">
+      <input id="ueName" class="inp" value="${esc(u.name||'')}" placeholder="Full Name" required/>
+      <select id="ueRole">${EXPERT_ROLES.map(r=>`<option ${u.role===r?'selected':''}>${esc(r)}</option>`).join('')}</select>
+      <select id="ueDom">${Object.entries(DOMAINS).map(([k,v])=>`<option value="${k}" ${u.domain===k?'selected':''}>${esc(v)}</option>`).join('')}</select>
+      <input id="ueOrg" class="inp" value="${esc(u.organization||'')}" placeholder="School / Organization"/>
+      <input id="ueLang" class="inp" value="${esc(Array.isArray(u.languages)?u.languages.join(', '):(u.languages||''))}" placeholder="Languages (e.g. Kinyarwanda, English)"/>
+      <input id="ueCountry" class="inp" value="${esc(u.country||'Rwanda')}" placeholder="Country"/>
+      <label class="row"><input id="ueVer" type="checkbox" ${u.verified?'checked':''}/> <b>Verified Nursery PhET Expert Badge</b></label>
+      <div class="row" style="justify-content:flex-end;margin-top:6px">
+        <button type="button" class="btn" onclick="closeModal()">Cancel</button>
+        <button class="btn p" type="submit">Save Changes</button>
+      </div>
+    </form>`);
+  $('uEditForm').onsubmit = async e => {
+    e.preventDefault();
+    const langs = $('ueLang').value.split(',').map(s=>s.trim()).filter(Boolean);
+    await updateDoc(doc(db,'users',uid),{
+      name:$('ueName').value.trim(), role:$('ueRole').value, domain:$('ueDom').value,
+      organization:$('ueOrg').value.trim(), languages:langs, country:$('ueCountry').value.trim(), verified:$('ueVer').checked
     });
-    const mx = Math.max(1, ...days.map(d => d.n));
-    const st = (l, v, go) => `<div class="card st" style="cursor:pointer" data-a="go" data-id="${go}"><span>${l}</span><b>${v}</b></div>`;
+    if($('ueVer').checked && !u.verified) notifyUser(uid,'Expert Badge Verified','Your IKAZE CONNECT expert profile has been verified by Admin.','profile');
+    closeModal(); toast('Expert profile updated');
+  };
+};
 
-    const ruleBanner = !state.hasAdminDoc && auth.currentUser ? `
-      <div class="notice">
-        <b>Setup Tip for Full Super Admin Firestore Rules:</b> Your account (<code>${esc(auth.currentUser.email)}</code>) is authorized in UI,
-        but <code>firestore.rules</code> checks <code>admins/${esc(auth.currentUser.uid)}</code> for cross-user writes/deletes.
-        Create an empty document at <code>admins/${esc(auth.currentUser.uid)}</code> in Firebase Console → Firestore to unlock full Super Admin permissions.
-      </div>
-    ` : '';
+window.toggleSuspend = async (uid, isSusp) => {
+  await updateDoc(doc(db,'users',uid),{status: isSusp?'active':'suspended'});
+  notifyUser(uid, isSusp?'Account Reinstated':'Account Suspended', isSusp?'Your access has been restored.':'Your account was suspended by an administrator.','overview');
+  toast(isSusp?'User reinstated':'User suspended');
+};
 
-    const recentMsgs = msgs.slice(0, 6).map(m => {
-      const u = users.find(x => x.uid === m.senderId) || { name: m.senderName || 'Member' };
-      return `<div class="row"><span><b>${esc(u.name)}:</b> ${esc((m.text || '').slice(0, 48))}${(m.text || '').length > 48 ? '…' : ''}</span><span class="mu">${dt(m.createdAt)}</span></div>`;
-    }).join('') || '<p class="mu">No DM messages yet.</p>';
+window.deleteUser = uid => {
+  const u = USERS.find(x=>x.id===uid);
+  openModal(`
+    <h3 style="margin-top:0;color:#fda4af">Remove Expert Account</h3>
+    <p>Delete <b>${esc(u?.name||u?.email||uid)}</b> from the platform directory and working groups?</p>
+    <div class="row" style="justify-content:flex-end;margin-top:14px">
+      <button class="btn" onclick="closeModal()">Cancel</button>
+      <button class="btn d" id="cfDelUser">Delete Permanently</button>
+    </div>`);
+  $('cfDelUser').onclick = async () => {
+    await Promise.all(GROUPS.filter(g=>(g.members||[]).includes(uid)).map(g=>updateDoc(doc(db,'groups',g.id),{members:arrayRemove(uid)}).catch(()=>{})));
+    await deleteDoc(doc(db,'users',uid));
+    closeModal(); toast('User removed');
+  };
+};
 
-    const recentUsers = users.slice().sort((a, b) => toMs(b.createdAt) - toMs(a.createdAt)).slice(0, 6).map(u => `
-      <div class="row">
-        <span><span class="av">${esc(ini(u.name))}</span>${esc(u.name)} <span class="mu">(${esc(u.profession || 'Member')})</span></span>
-        <span class="mu">${dt(u.createdAt)}</span>
-      </div>
-    `).join('') || '<p class="mu">No users yet.</p>';
+/* 3 & 4. Shared Rich Chat Renderer (Attachments, Voice Notes, Emojis, Reactions, Reply, Edit, Delete) */
+function buildComposer(kind){
+  const p = kind==='dm'?'dm':'grp';
+  const rep = replyCtx[kind], edt = editCtx[kind];
+  return `
+    ${rep?`<div class="row" style="justify-content:space-between;background:rgba(56,189,248,.1);padding:5px 9px;border-radius:8px;font-size:12px"><span>Replying to <b>${esc(rep.senderName)}</b>: ${esc((rep.text||'Attachment').slice(0,45))}</span><button onclick="clearCtx('${kind}')">✕</button></div>`:''}
+    ${edt?`<div class="row" style="justify-content:space-between;background:rgba(245,158,11,.14);padding:5px 9px;border-radius:8px;font-size:12px"><span>Editing message...</span><button onclick="clearCtx('${kind}')">Cancel</button></div>`:''}
+    <div class="comp-row">
+      <input type="file" id="${p}File" class="hide" onchange="sendChatFile('${kind}',this)"/>
+      <button class="btn sm" title="Attach any file" onclick="$('${p}File').click()">📎</button>
+      <button class="btn sm" id="${p}Mic" title="Record Voice Note" onclick="toggleVoice('${kind}')">🎙️</button>
+      <button class="btn sm" title="Emoji" onclick="openEmojiPop('${kind}')">😊</button>
+      <input type="text" id="${p}Text" class="inp" placeholder="${edt?'Edit message...':'Write a message...'}" value="${edt?esc(edt.text||''):''}" onkeydown="if(event.key==='Enter')sendChat('${kind}')"/>
+      <button class="btn sm p" onclick="sendChat('${kind}')">${edt?'Save':'Send'}</button>
+    </div>`;
+}
 
-    return hd('Platform Daily Activity', btn('reload', '', '↻ Sync')) +
-      ruleBanner +
-      `<div class="grid">
-        ${st('Total Users', users.length, 'users')}
-        ${st('Online Now', users.filter(u => u.online && Date.now() - (u.lastSeen || 0) < 180000).length, 'users')}
-        ${st('Communities', comms.length, 'comms')}
-        ${st('Groups', groups.length, 'groups')}
-        ${st('Projects & Items', items.length, 'projects')}
-        ${st('Meetings', meetings.length, 'meets')}
-        ${st('Direct Messages', msgs.length, 'chats')}
-        ${st('Pending Moderation', state.reports.length + state.requests.length, 'mod')}
-      </div>
-      <div class="card">
-        <span class="mu">Direct Message Activity (Last 7 Days)</span>
-        <div class="bars" style="margin-top:12px">
-          ${days.map(d => `<div><i style="height:${Math.round(d.n / mx * 88)}px"></i>${d.n}<br>${d.l}</div>`).join('')}
-        </div>
-      </div>
-      <div class="two" style="height:auto">
-        <div class="card"><h3 style="margin-bottom:10px;font-size:15px;">💬 Latest Direct Messages</h3>${recentMsgs}</div>
-        <div class="card"><h3 style="margin-bottom:10px;font-size:15px;">🆕 Latest Members</h3>${recentUsers}</div>
-      </div>`;
-  },
+function renderMsgHtml(m, kind, targetId){
+  const mine = m.senderId === ME?.uid;
+  const rHtml = m.replyTo ? `<div class="msg-reply"><b>${esc(m.replyTo.senderName)}:</b> ${esc((m.replyTo.text||'Attachment').slice(0,60))}</div>` : '';
+  let attHtml = '';
+  if(m.attachment){
+    const u = safeMedia(m.attachment.url || m.attachment.fallbackData);
+    if(u && (m.attachment.type||'').startsWith('image/')) attHtml = `<img class="att-img" src="${esc(u)}" onclick="previewMedia('${esc(u)}','image','${esc(m.attachment.name||'Image')}')"/>`;
+    else if(u && (m.attachment.type||'').startsWith('video/')) attHtml = `<video class="att-img" controls src="${esc(u)}"></video>`;
+    else if(u) attHtml = `<a class="att-file" href="${esc(u)}" target="_blank" rel="noopener">📄 ${esc(m.attachment.name||'Attachment')}</a>`;
+  }
+  let audHtml = '';
+  if(m.audio?.url){
+    const au = safeMedia(m.audio.url);
+    if(au) audHtml = `<div class="vnote"><span>🎙️</span><audio controls src="${esc(au)}"></audio><button class="btn sm" onclick="const a=this.previousSibling;a.playbackRate=a.playbackRate===1?1.5:1;this.textContent=a.playbackRate+'x'">1x</button></div>`;
+  }
+  const reacts = m.reactions ? Object.entries(m.reactions).filter(([,arr])=>arr?.length).map(([em,arr])=>
+    `<button class="react" onclick="toggleReact('${kind}','${targetId}','${m.id}','${em}')">${em} ${arr.length}</button>`).join('') : '';
+  return `<div class="msg ${mine?'me':''}">
+    <div class="msg-meta"><b>${esc(m.senderName||'User')}</b><span>${fmtTime(m.createdAt)}</span>${m.edited?'<span>(edited)</span>':''}</div>
+    ${rHtml}
+    ${m.text?`<div>${esc(m.text)}</div>`:''}
+    ${attHtml}${audHtml}
+    ${reacts?`<div class="reacts">${reacts}</div>`:''}
+    <div class="msg-acts">
+      <button onclick="setReply('${kind}','${m.id}','${esc(m.senderName||'User')}','${esc((m.text||'').slice(0,50))}')">Reply</button>
+      <button onclick="pickReact('${kind}','${targetId}','${m.id}')">+😊</button>
+      ${mine?`<button onclick="setEdit('${kind}','${m.id}','${esc(m.text||'')}')">Edit</button>`:''}
+      <button onclick="delMsg('${kind}','${targetId}','${m.id}')">Delete</button>
+    </div>
+  </div>`;
+}
 
-  users() {
-    const q = state.search.toLowerCase();
-    const list = state.users.filter(u => !q || `${u.name} ${u.email} ${u.profession} ${u.country}`.toLowerCase().includes(q));
-    return hd('Users (' + list.length + ')', searchBox('Search users by name, email, role…')) + tbl(
-      ['Member', 'Email', 'Role / Domain', 'Status', 'Actions'],
-      list.map(u => [
-        `<span class="av">${esc(ini(u.name))}</span><b>${esc(u.name)}</b>${u.country ? `<br><span class="mu">${esc(u.country)}</span>` : ''}`,
-        esc(u.email || '—'),
-        `${esc(u.profession || 'Member')}${u.domain ? `<br><span class="mu">${esc(u.domain)}</span>` : ''}`,
-        u.status === 'suspended' ? '<span class="pill r">Suspended</span>' : (u.online ? '<span class="pill g">Online</span>' : '<span class="pill">Offline</span>'),
-        btn('uEdit', u.uid, 'Edit') +
-        btn('uMsg', u.uid, 'DM') +
-        btn('uSus', u.uid, u.status === 'suspended' ? 'Reinstate' : 'Suspend') +
-        btn('uDel', u.uid, 'Delete', 'd')
-      ])
-    );
-  },
+window.clearCtx = k => { replyCtx[k]=null; editCtx[k]=null; $(k==='dm'?'dmComp':'grpComp').innerHTML = buildComposer(k); };
+window.setReply = (k,id,senderName,text) => { replyCtx[k]={id,senderName,text}; editCtx[k]=null; $(k==='dm'?'dmComp':'grpComp').innerHTML = buildComposer(k); };
+window.setEdit = (k,id,text) => { editCtx[k]={id,text}; replyCtx[k]=null; $(k==='dm'?'dmComp':'grpComp').innerHTML = buildComposer(k); };
+window.openEmojiPop = k => {
+  openModal(`<h4>Insert Emoji</h4><div class="row">${EMOJIS.map(e=>`<button class="btn" style="font-size:20px" onclick="const inp=$(('${k}'==='dm'?'dm':'grp')+'Text');inp.value+='${e}';closeModal();inp.focus()">${e}</button>`).join('')}</div>`);
+};
+window.pickReact = (k, tid, mid) => {
+  openModal(`<h4>React to Message</h4><div class="row">${EMOJIS.slice(0,6).map(e=>`<button class="btn" style="font-size:20px" onclick="toggleReact('${k}','${tid}','${mid}','${e}');closeModal()">${e}</button>`).join('')}</div>`);
+};
+window.previewMedia = (u, type, name) => openModal(`<h4>${esc(name)}</h4><img src="${esc(u)}" style="width:100%;border-radius:10px"/>`);
 
-  comms() {
-    const q = state.search.toLowerCase();
-    const list = state.communities.filter(c => !q || `${c.name} ${c.category} ${c.ownerName}`.toLowerCase().includes(q));
-    return hd('Communities (' + list.length + ')', searchBox('Search communities…') + btn('cNew', '', '+ Community', 'p')) + tbl(
-      ['Community', 'Category', 'Visibility', 'Members', 'Status', 'Actions'],
-      list.map(c => [
-        `<b>${esc(c.name)}</b><br><span class="mu">by ${esc(c.ownerName || 'Owner')}</span>`,
-        esc(c.category || '—'),
-        `<span class="pill">${esc(c.visibility || 'public')}</span>`,
-        c.memberCount || 0,
-        c.status === 'archived' ? '<span class="pill a">Archived</span>' : '<span class="pill g">Active</span>',
-        btn('cmPost', c.id, 'Announce') +
-        btn('cmEdit', c.id, 'Edit') +
-        btn('cmArc', c.id, c.status === 'archived' ? 'Restore' : 'Archive') +
-        btn('cmDel', c.id, 'Delete', 'd')
-      ])
-    );
-  },
+function chatDocRef(k, tid, mid){
+  return k==='dm' ? doc(db,'messages',mid) : doc(db,'groups',tid,'messages',mid);
+}
+function chatColRef(k, tid){
+  return k==='dm' ? collection(db,'messages') : collection(db,'groups',tid,'messages');
+}
 
-  groups() {
-    const q = state.search.toLowerCase();
-    const list = state.groups.filter(g => !q || `${g.name} ${g.category} ${g.description}`.toLowerCase().includes(q));
-    const activeGroup = state.groups.find(g => g.id === state.activeGroupId);
-    const activeMsgs = activeGroup ? (state.groupMsgs[activeGroup.id] || []) : [];
+window.toggleReact = async (k, tid, mid, em) => {
+  const ref = chatDocRef(k, tid, mid);
+  const snap = await getDoc(ref); if(!snap.exists()) return;
+  const r = snap.data().reactions || {}; const arr = r[em] || [];
+  const next = arr.includes(ME.uid) ? arr.filter(x=>x!==ME.uid) : [...arr, ME.uid];
+  await updateDoc(ref, { [`reactions.${em}`]: next });
+};
+window.delMsg = async (k, tid, mid) => { await deleteDoc(chatDocRef(k, tid, mid)); toast('Message deleted'); };
 
-    return hd('Groups (' + list.length + ')', searchBox('Search groups…') + btn('gBc', '', '📣 Broadcast to All Groups', 'p')) +
-      tbl(
-        ['Group', 'Category', 'Members', 'Actions'],
-        list.map(g => [
-          `<b>${esc(g.name)}</b><br><span class="mu">${esc((g.description || '').slice(0, 65))}</span>`,
-          esc(g.category || '—'),
-          (g.members || []).length,
-          btn('gChat', g.id, 'Chat') + btn('gMem', g.id, 'Members') + btn('gEdit', g.id, 'Edit') + btn('gDel', g.id, 'Delete', 'd')
-        ])
-      ) +
-      (activeGroup ? `
-        <div class="card">
-          <div class="top">
-            <h3>💬 Group Chat: ${esc(activeGroup.name)}</h3>
-            ${btn('gCloseChat', '', 'Close')}
-          </div>
-          <div class="chat-pane">
-            ${activeMsgs.map(m => `
-              <div class="msg ${m.senderId === auth.currentUser?.uid ? 'ad' : ''}">
-                <span class="mu">${esc(m.senderName || 'Member')} · ${dt(m.createdAt)}</span><br>
-                ${esc(m.text)}<br>
-                ${btn('gmDel', `${activeGroup.id}::${m.id}`, 'Delete', 'd')}
-              </div>
-            `).join('') || '<p class="mu">No messages in this group yet.</p>'}
-          </div>
-          <div style="display:flex;gap:8px;margin-top:10px">
-            <input id="gAdmMsg" placeholder="Send message to ${esc(activeGroup.name)} as Super Admin…" style="margin:0">
-            <button type="button" class="b p" data-a="gSend">Send</button>
-          </div>
-        </div>
-      ` : '');
-  },
-
-  projects() {
-    const q = state.search.toLowerCase();
-    const list = state.items.filter(i => !q || `${i.title} ${i.kind} ${i.communityName} ${i.byName}`.toLowerCase().includes(q));
-    return hd('Projects, Resources & Events (' + list.length + ')', searchBox('Search projects, resources, events…') + btn('itNew', '', '+ Add Item', 'p')) + tbl(
-      ['Title', 'Type', 'Community', 'Creator', 'Actions'],
-      list.map(i => [
-        `<b>${esc(i.title)}</b>${i.url ? `<br><span class="mu">${esc(i.url.slice(0, 50))}</span>` : ''}`,
-        `<span class="pill">${esc(i.kind || 'project')}</span>`,
-        esc(i.communityName || i.communityId),
-        esc(i.byName || 'Member'),
-        btn('itDel', `${i.communityId}::${i.id}`, 'Delete', 'd')
-      ])
-    );
-  },
-
-  meets() {
-    const q = state.search.toLowerCase();
-    const list = state.meetings.filter(m => !q || `${m.title} ${m.hostName} ${m.type}`.toLowerCase().includes(q));
-    return hd('Meetings (' + list.length + ')', searchBox('Search meetings…') + btn('meNew', '', '+ Schedule Meeting', 'p')) + tbl(
-      ['Title', 'Host', 'Starts At', 'Type / Attendees', 'Status', 'Actions'],
-      list.map(m => [
-        `<b>${esc(m.title)}</b>`,
-        esc(m.hostName || m.hostId || 'Admin'),
-        dt(m.startsAt),
-        `${esc(m.type || 'online')} · ${(m.attendees || []).length}/${m.capacity || 100}`,
-        m.status === 'cancelled' ? '<span class="pill r">Cancelled</span>' : '<span class="pill g">Scheduled</span>',
-        btn('meCancel', m.id, m.status === 'cancelled' ? 'Restore' : 'Cancel') + btn('meDel', m.id, 'Delete', 'd')
-      ])
-    );
-  },
-
-  chats() {
-    const byChat = {};
-    state.messages.forEach(m => {
-      if (!byChat[m.chatId]) byChat[m.chatId] = [];
-      byChat[m.chatId].push(m);
-    });
-    if (state.dmChatId && !byChat[state.dmChatId]) byChat[state.dmChatId] = [];
-
-    Object.values(byChat).forEach(a => a.sort((x, y) => toMs(x.createdAt) - toMs(y.createdAt)));
-    const ids = Object.keys(byChat).sort((a, b) => {
-      const la = byChat[a].at(-1)?.createdAt || 0;
-      const lb = byChat[b].at(-1)?.createdAt || 0;
-      return toMs(lb) - toMs(la);
-    });
-
-    const chatTitle = cid => {
-      const parts = cid.split('__');
-      if (parts.length === 2) {
-        const u1 = state.users.find(u => u.uid === parts[0])?.name || parts[0].slice(0, 6);
-        const u2 = state.users.find(u => u.uid === parts[1])?.name || parts[1].slice(0, 6);
-        return `${u1} ↔ ${u2}`;
-      }
-      return cid;
+window.sendChat = async k => {
+  const inp = $((k==='dm'?'dm':'grp')+'Text');
+  const text = inp.value.trim(); if(!text) return;
+  const tid = k==='dm' ? curDmPeer : curGrpId; if(!tid) return;
+  if(editCtx[k]){
+    await updateDoc(chatDocRef(k, tid, editCtx[k].id), { text, edited:true });
+    editCtx[k] = null;
+  } else {
+    const payload = {
+      senderId: ME.uid, senderName: ME.displayName || ME.email, text, createdAt: serverTimestamp(),
+      ...(replyCtx[k] ? { replyTo: replyCtx[k] } : {})
     };
-
-    const activeMsgs = state.dmChatId ? (byChat[state.dmChatId] || []) : [];
-    return hd('Direct Message Monitor') + `
-      <div class="two">
-        <div class="card">
-          <input placeholder="Filter conversations…" oninput="document.querySelectorAll('.ci').forEach(e=>e.style.display=e.textContent.toLowerCase().includes(this.value.toLowerCase())?'':'none')">
-          ${ids.map(c => `<div class="ci ${c === state.dmChatId ? 'on' : ''}" data-a="cOpen" data-id="${esc(c)}">
-            <b>${esc(chatTitle(c))}</b><br>
-            <span class="mu">${byChat[c].length ? esc((byChat[c].at(-1).text || '').slice(0, 36)) : 'No messages'} · ${byChat[c].length} msgs</span>
-          </div>`).join('') || '<p class="mu">No direct conversations yet.</p>'}
-        </div>
-        <div class="card">
-          ${state.dmChatId ? `
-            <div class="top"><b>${esc(chatTitle(state.dmChatId))}</b>${btn('cClr', state.dmChatId, 'Clear Chat', 'd')}</div>
-            <div class="chat-pane">
-              ${activeMsgs.map(m => `
-                <div class="msg ${m.senderId === auth.currentUser?.uid ? 'ad' : ''}">
-                  <span class="mu">${esc(m.senderName || 'User')} · ${dt(m.createdAt)}</span><br>
-                  ${esc(m.text)}<br>
-                  ${btn('mDel', m.id, 'Delete', 'd')}
-                </div>
-              `).join('') || '<p class="mu">Empty conversation.</p>'}
-            </div>
-            <div style="display:flex;gap:8px;margin-top:10px">
-              <input id="adm" placeholder="Reply as Super Admin…" style="margin:0">
-              <button type="button" class="b p" data-a="cSend">Send</button>
-            </div>
-          ` : '<p class="mu">Select a conversation to read or moderate.</p>'}
-        </div>
-      </div>`;
-  },
-
-  mod() {
-    return hd('Moderation & Requests') + `
-      <h3 style="margin:8px 0;font-size:15px;">🚩 Reported Community Posts (${state.reports.length})</h3>
-      ${tbl(
-        ['Community', 'Post ID', 'Reported By', 'Date', 'Actions'],
-        state.reports.map(r => [
-          esc(r.communityName || r.communityId),
-          esc(r.postId || r.id),
-          esc(state.users.find(u => u.uid === r.by)?.name || r.by || 'Member'),
-          dt(r.at),
-          btn('rpDelPost', `${r.communityId}::${r.postId}::${r.id}`, 'Delete Post', 'd') +
-          btn('rpDismiss', `${r.communityId}::${r.id}`, 'Dismiss')
-        ])
-      )}
-      <h3 style="margin:14px 0 8px;font-size:15px;">⏳ Pending Community Join Requests (${state.requests.length})</h3>
-      ${tbl(
-        ['User', 'Community', 'Requested', 'Actions'],
-        state.requests.map(rq => [
-          esc(rq.name || rq.uid),
-          esc(rq.communityName || rq.communityId),
-          dt(rq.createdAt),
-          btn('rqOk', `${rq.communityId}::${rq.uid}::${rq.name || 'Member'}`, 'Approve', 'p') +
-          btn('rqNo', `${rq.communityId}::${rq.uid}`, 'Reject', 'd')
-        ])
-      )}
-    `;
-  },
-
-  ann() {
-    return hd('Platform Announcements', btn('aNew', '', '+ Publish Announcement', 'p')) + tbl(
-      ['Subject', 'Message', 'Target', 'Published', 'Actions'],
-      state.feedbacks.map(f => [
-        `<b>${esc(f.subject || 'Notice')}</b>`,
-        `<span class="mu">${esc((f.body || '').slice(0, 90))}</span>`,
-        `<span class="pill">${esc(f.target || 'Platform')}</span>`,
-        dt(f.createdAt),
-        btn('aDel', f.id, 'Delete', 'd')
-      ])
-    );
-  },
-
-  sys() {
-    return hd('System & Database Tools') + `
-      <div class="card">
-        <div class="row"><span>Export full live database JSON backup</span><span>${btn('exp', '', 'Export JSON', 'p')}</span></div>
-        <div class="row"><span>Force refresh all community subcollections</span><span>${btn('reload', '', '↻ Sync Now')}</span></div>
-        <div class="row"><span>Wipe all direct messages (Danger)</span><span>${btn('wipe', 'msgs', 'Wipe DM Chats', 'd')}</span></div>
-      </div>
-      <div class="card">
-        <h3 style="margin-bottom:8px;font-size:15px;">Signed-In Admin Session</h3>
-        <p class="mu">Email: <b style="color:#fff">${esc(auth.currentUser?.email || '')}</b></p>
-        <p class="mu">UID: <code>${esc(auth.currentUser?.uid || '')}</code></p>
-        <p class="mu" style="margin-top:6px;">Firestore <code>admins/{uid}</code> doc: <b style="color:${state.hasAdminDoc ? 'var(--gr)' : 'var(--am)'}">${state.hasAdminDoc ? 'Present ✓' : 'Not detected'}</b></p>
-      </div>
-    `;
+    if(k==='dm'){
+      payload.participants = [ME.uid, tid];
+      payload.participantsKey = [ME.uid, tid].sort().join('_');
+      notifyUser(tid, `Admin Message from ${payload.senderName}`, text.slice(0,80), 'chats');
+    }
+    await addDoc(chatColRef(k, tid), payload);
+    replyCtx[k] = null;
   }
+  $(k==='dm'?'dmComp':'grpComp').innerHTML = buildComposer(k);
 };
 
-/* ---------- Actions ---------- */
-const safeRun = async (fn, msg) => {
-  try { await fn(); if (msg) toast(msg); }
-  catch (err) {
-    console.error(err);
-    toast(err?.code === 'permission-denied'
-      ? 'Permission denied — make sure admins/' + (auth.currentUser?.uid || '') + ' exists in Firestore.'
-      : (err?.message || 'Action failed.'));
+async function uploadOrFallback(file){
+  try{
+    const r = sRef(storage, `chat_attachments/${ME.uid}/${Date.now()}_${file.name}`);
+    await uploadBytes(r, file);
+    return { url: await getDownloadURL(r), name: file.name, type: file.type, size: file.size };
+  }catch{
+    if(file.size > 900000) throw new Error('File too large without Storage permissions');
+    const url = await new Promise((res,rej)=>{ const fr=new FileReader(); fr.onload=()=>res(fr.result); fr.onerror=rej; fr.readAsDataURL(file); });
+    return { url, name: file.name, type: file.type, size: file.size };
   }
+}
+
+window.sendChatFile = async (k, input) => {
+  const file = input.files?.[0]; if(!file) return;
+  const tid = k==='dm' ? curDmPeer : curGrpId; if(!tid) return;
+  toast('Uploading attachment...');
+  try{
+    const attachment = await uploadOrFallback(file);
+    const payload = { senderId:ME.uid, senderName:ME.displayName||ME.email, text:'', attachment, createdAt:serverTimestamp() };
+    if(k==='dm'){ payload.participants=[ME.uid,tid]; payload.participantsKey=[ME.uid,tid].sort().join('_'); notifyUser(tid,'Admin sent an attachment',file.name,'chats'); }
+    await addDoc(chatColRef(k, tid), payload);
+    toast('Attachment sent');
+  }catch(err){ toast(err.message); }
+  input.value = '';
 };
 
-const A = {
-  close: closeM,
-  go: id => { state.view = id; state.search = ''; render(); },
-  reload: async () => { await refreshCommunitySubcollections(); toast('Synced live data.'); render(); },
-  out: async () => { await signOut(auth); window.location.href = 'index.html'; },
+window.toggleVoice = async k => {
+  const btn = $((k==='dm'?'dm':'grp')+'Mic');
+  if(recState.rec && recState.rec.state==='recording'){
+    recState.rec.stop(); btn.textContent = '🎙️'; return;
+  }
+  try{
+    const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+    const rec = new MediaRecorder(stream);
+    recState = { rec, chunks: [], target: k };
+    rec.ondataavailable = e => { if(e.data.size) recState.chunks.push(e.data); };
+    rec.onstop = async () => {
+      stream.getTracks().forEach(t=>t.stop());
+      const blob = new Blob(recState.chunks, {type:'audio/webm'});
+      const tid = k==='dm' ? curDmPeer : curGrpId; if(!tid) return;
+      const file = new File([blob], `voice_${Date.now()}.webm`, {type:'audio/webm'});
+      try{
+        const up = await uploadOrFallback(file);
+        const payload = { senderId:ME.uid, senderName:ME.displayName||ME.email, text:'', audio:{url:up.url}, createdAt:serverTimestamp() };
+        if(k==='dm'){ payload.participants=[ME.uid,tid]; payload.participantsKey=[ME.uid,tid].sort().join('_'); notifyUser(tid,'Admin Voice Message','New voice note','chats'); }
+        await addDoc(chatColRef(k, tid), payload);
+      }catch(e){ toast(e.message); }
+    };
+    rec.start(); btn.textContent = '⏹️'; toast('Recording voice note...');
+  }catch{ toast('Microphone permission denied'); }
+};
 
-  // Users
-  uEdit(id) {
-    const u = state.users.find(x => x.uid === id); if (!u) return;
-    form('Edit Member', [
-      { k: 'name', l: 'Full Name', v: u.name || '' },
-      { k: 'profession', l: 'Profession', v: u.profession || '' },
-      { k: 'domain', l: 'Domain', v: u.domain || '' },
-      { k: 'role', l: 'Role', t: 'select', o: [['member', 'Member'], ['admin', 'Admin']], v: u.role || 'member' }
-    ], async d => {
-      if (!d.name) return false;
-      await safeRun(() => updateDoc(doc(db, 'users', id), { name: d.name, profession: d.profession, domain: d.domain, role: d.role }), 'User updated.');
-    });
-  },
-  uMsg(id) {
-    const adminId = auth.currentUser.uid;
-    state.dmChatId = [adminId, id].sort().join('__');
-    state.view = 'chats';
-    render();
-  },
-  uSus(id) {
-    const u = state.users.find(x => x.uid === id); if (!u) return;
-    const next = u.status === 'suspended' ? 'active' : 'suspended';
-    ask(`${next === 'suspended' ? 'Suspend' : 'Reinstate'} <b>${esc(u.name)}</b>?`, () =>
-      safeRun(() => updateDoc(doc(db, 'users', id), { status: next }), `User ${next}.`)
-    );
-  },
-  uDel(id) {
-    const u = state.users.find(x => x.uid === id); if (!u) return;
-    ask(`Delete user document for <b>${esc(u.name)}</b>?`, () =>
-      safeRun(() => deleteDoc(doc(db, 'users', id)), 'User deleted.')
-    );
-  },
+/* 3. DM Threads */
+$('dmSearch').oninput = () => renderDmThreads();
+function renderDmThreads(){
+  const q = $('dmSearch').value.toLowerCase().trim();
+  const map = new Map();
+  ALL_DMS.forEach(m => {
+    const peer = (m.participants||[]).find(id=>id!==ME?.uid) || m.participants?.[0];
+    if(!peer || map.has(peer)) return;
+    map.set(peer, m);
+  });
+  let html = '';
+  map.forEach((last, peerId) => {
+    const u = USERS.find(x=>x.id===peerId);
+    const name = u?.name || u?.email || peerId.slice(0,8);
+    if(q && !name.toLowerCase().includes(q)) return;
+    html += `<button class="titem ${curDmPeer===peerId?'on':''}" onclick="startDm('${peerId}')">
+      <div class="av">${esc(name[0].toUpperCase())}</div>
+      <div style="min-width:0;flex:1"><div style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(name)}</div>
+      <div class="mut" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(last.text||(last.attachment?'📎 Attachment':'🎙️ Voice'))}</div></div>
+    </button>`;
+  });
+  $('dmThreads').innerHTML = html || '<div class="mut" style="padding:14px">No DM threads yet. Click + New DM.</div>';
+}
 
-  // Communities
-  cNew() {
-    form('Create Community', [
-      { k: 'name', l: 'Name *' },
-      { k: 'id', l: 'Slug ID (a-z, 0-9, -) *' },
-      { k: 'category', l: 'Category', v: 'Robotics & Automation' },
-      { k: 'visibility', l: 'Visibility', t: 'select', o: [['public', 'Public'], ['private', 'Private']], v: 'public' },
-      { k: 'description', l: 'Description *', t: 'area' }
-    ], async d => {
-      if (!d.name || !/^[a-z0-9-]{3,30}$/.test(d.id) || !d.description) { toast('Fill name, valid slug ID, and description.'); return false; }
-      await safeRun(async () => {
-        await setDoc(doc(db, 'communities', d.id), {
-          id: d.id, name: d.name, category: d.category || 'Technology',
-          visibility: d.visibility, approval: d.visibility === 'private' ? 'manual' : 'auto',
-          description: d.description, tags: [], rules: [],
-          ownerId: auth.currentUser.uid, ownerName: 'Super Admin',
-          memberCount: 1, status: 'active', createdAt: serverTimestamp()
-        });
-        await setDoc(doc(db, 'communities', d.id, 'members', auth.currentUser.uid), {
-          uid: auth.currentUser.uid, name: 'Super Admin', role: 'owner', joinedAt: serverTimestamp()
-        });
-      }, 'Community created.');
-    });
-  },
-  cmEdit(id) {
-    const c = state.communities.find(x => x.id === id); if (!c) return;
-    form('Edit Community', [
-      { k: 'name', l: 'Name', v: c.name || '' },
-      { k: 'category', l: 'Category', v: c.category || '' },
-      { k: 'visibility', l: 'Visibility', t: 'select', o: [['public', 'Public'], ['private', 'Private']], v: c.visibility || 'public' },
-      { k: 'description', l: 'Description', t: 'area', v: c.description || '' }
-    ], async d => {
-      if (!d.name) return false;
-      await safeRun(() => updateDoc(doc(db, 'communities', id), { name: d.name, category: d.category, visibility: d.visibility, description: d.description }), 'Community updated.');
-    });
-  },
-  cmPost(id) {
-    const c = state.communities.find(x => x.id === id); if (!c) return;
-    form(`Post Announcement to ${c.name}`, [{ k: 'text', l: 'Announcement', t: 'area' }], async d => {
-      if (!d.text) return false;
-      await safeRun(() => addDoc(collection(db, 'communities', id, 'posts'), {
-        authorId: auth.currentUser.uid, authorName: 'Super Admin', authorRole: 'owner',
-        text: d.text, announcement: true, likeCount: 0, commentCount: 0, createdAt: serverTimestamp()
-      }), 'Announcement posted to community.');
-    }, 'Post');
-  },
-  cmArc(id) {
-    const c = state.communities.find(x => x.id === id); if (!c) return;
-    const next = c.status === 'archived' ? 'active' : 'archived';
-    ask(`${next === 'archived' ? 'Archive' : 'Restore'} <b>${esc(c.name)}</b>?`, () =>
-      safeRun(() => updateDoc(doc(db, 'communities', id), { status: next }), `Community ${next}.`)
-    );
-  },
-  cmDel(id) {
-    const c = state.communities.find(x => x.id === id); if (!c) return;
-    ask(`Delete community <b>${esc(c.name)}</b> permanently?`, () =>
-      safeRun(() => deleteDoc(doc(db, 'communities', id)), 'Community deleted.')
-    );
-  },
+window.openNewDmModal = () => {
+  openModal(`<h3>Start Private Message</h3><div class="grid" style="gap:6px;max-height:55vh;overflow-y:auto">${USERS.filter(u=>u.id!==ME.uid).map(u=>`
+    <button class="titem" onclick="closeModal();startDm('${u.id}')"><div class="av">${esc((u.name||u.email||'U')[0].toUpperCase())}</div><div><b>${esc(u.name||u.email)}</b><div class="mut">${esc(u.role||'Expert')}</div></div></button>`).join('')}</div>`);
+};
 
-  // Groups (fixed to use `members` & `groups/{id}/messages`)
-  gChat(id) { state.activeGroupId = id; openGroupMessagesListener(id); render(); },
-  gCloseChat() { state.activeGroupId = null; if (unsubActiveGroupMsgs) unsubActiveGroupMsgs(); render(); },
-  async gSend() {
-    const inp = $('#gAdmMsg'); const text = inp?.value.trim();
-    if (!text || !state.activeGroupId) return;
-    inp.value = '';
-    await safeRun(() => addDoc(collection(db, 'groups', state.activeGroupId, 'messages'), {
-      senderId: auth.currentUser.uid, senderName: 'Super Admin', text, createdAt: Date.now()
-    }), 'Sent to group.');
-  },
-  gmDel(compound) {
-    const [gid, mid] = compound.split('::');
-    ask('Delete this group message?', () => safeRun(() => deleteDoc(doc(db, 'groups', gid, 'messages', mid)), 'Message deleted.'));
-  },
-  gMem(id) {
-    const g = state.groups.find(x => x.id === id); if (!g) return;
-    const curMembers = Array.isArray(g.members) ? g.members : [];
-    const html = state.users.map(u => `
-      <div class="row" style="border:0;padding:4px 0;">
-        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;margin:0;">
-          <input type="checkbox" class="group-member-cb" value="${esc(u.uid)}" ${curMembers.includes(u.uid) ? 'checked' : ''} style="width:16px;height:16px;margin:0;">
-          ${esc(u.name)} <span class="mu">(${esc(u.email || u.uid.slice(0, 6))})</span>
-        </label>
+window.startDm = peerId => {
+  go('chats'); curDmPeer = peerId;
+  const u = USERS.find(x=>x.id===peerId);
+  $('dmPeerTitle').textContent = u?.name || u?.email || peerId;
+  $('dmPeerMeta').textContent = u ? `${u.role||'Expert'} • ${u.country||'Africa'}` : '';
+  $('dmSplit').classList.add('chat-open');
+  $('dmComp').classList.remove('hide'); $('dmComp').innerHTML = buildComposer('dm');
+  renderDmThreads();
+  if(unsubDm) unsubDm();
+  const key = [ME.uid, peerId].sort().join('_');
+  unsubDm = onSnapshot(query(collection(db,'messages'), orderBy('createdAt','asc')), s => {
+    const list = s.docs.map(d=>({id:d.id,...d.data()})).filter(m=>m.participantsKey===key || ((m.participants||[]).includes(ME.uid)&&(m.participants||[]).includes(peerId)));
+    const box = $('dmMsgs');
+    box.innerHTML = list.length ? list.map(m=>renderMsgHtml(m,'dm',peerId)).join('') : '<div class="mut" style="margin:auto">No messages yet. Say hello!</div>';
+    box.scrollTop = box.scrollHeight;
+  });
+};
+
+/* 4. Working Groups */
+function renderGroups(){
+  $('grpList').innerHTML = GROUPS.map(g=>`
+    <button class="titem ${curGrpId===g.id?'on':''}" onclick="openGroup('${g.id}')">
+      <div class="av">#</div>
+      <div style="min-width:0;flex:1"><b>${esc(g.name)}</b><div class="mut">${(g.members||[]).length} members • ${esc(DOMAINS[g.domain]||g.domain||'General')}</div></div>
+    </button>`).join('') || '<div class="mut" style="padding:14px">No groups yet.</div>';
+}
+window.openGroup = gid => {
+  curGrpId = gid; const g = GROUPS.find(x=>x.id===gid); if(!g) return;
+  $('grpTitle').textContent = g.name;
+  $('grpHeadActs').innerHTML = `<button class="btn sm d" onclick="delGroup('${gid}')">Delete</button>`;
+  $('grpSplit').classList.add('chat-open');
+  $('grpComp').classList.remove('hide'); $('grpComp').innerHTML = buildComposer('grp');
+  renderGroups();
+  if(unsubGrp) unsubGrp();
+  unsubGrp = onSnapshot(query(collection(db,'groups',gid,'messages'), orderBy('createdAt','asc')), s => {
+    const box = $('grpMsgs');
+    box.innerHTML = s.docs.length ? s.docs.map(d=>renderMsgHtml({id:d.id,...d.data()},'grp',gid)).join('') : '<div class="mut" style="margin:auto">No group messages yet.</div>';
+    box.scrollTop = box.scrollHeight;
+  });
+};
+window.openGroupModal = () => {
+  openModal(`<h3>Create Working Group</h3><form id="gForm" class="grid" style="gap:10px">
+    <input id="gName" class="inp" placeholder="Group Name (e.g. Kinyarwanda Counting Sim Team)" required/>
+    <select id="gDom">${Object.entries(DOMAINS).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join('')}</select>
+    <textarea id="gDesc" class="inp" rows="2" placeholder="Purpose..."></textarea>
+    <div class="row" style="justify-content:flex-end"><button type="button" class="btn" onclick="closeModal()">Cancel</button><button class="btn p" type="submit">Create</button></div>
+  </form>`);
+  $('gForm').onsubmit = async e => {
+    e.preventDefault();
+    await addDoc(collection(db,'groups'),{name:$('gName').value.trim(),domain:$('gDom').value,description:$('gDesc').value.trim(),members:[ME.uid],createdBy:ME.uid,createdAt:serverTimestamp()});
+    closeModal(); toast('Working group created');
+  };
+};
+window.delGroup = async gid => { await deleteDoc(doc(db,'groups',gid)); curGrpId=null; $('grpComp').classList.add('hide'); $('grpMsgs').innerHTML=''; toast('Group deleted'); };
+
+/* 5. Live Meets */
+$('mFilter').onchange = () => renderMeets();
+function renderMeets(){
+  const f = $('mFilter').value;
+  const list = MEETS.filter(m => !f || m.status === f);
+  $('meetGrid').innerHTML = list.map(m => {
+    const live = m.status === 'live';
+    return `<div class="card">
+      <div class="row" style="justify-content:space-between">
+        <span class="tag ${live?'live':(m.status==='cancelled'?'bad':'')}">${live?'● LIVE NOW':esc(m.status||'scheduled')}</span>
+        <span class="mut">${fmtKigali(m.scheduledAt)}</span>
       </div>
-    `).join('');
-    modal(`Members: ${esc(g.name)}`, `<div style="max-height:300px;overflow-y:auto;">${html}</div>`, async () => {
-      const members = Array.from(document.querySelectorAll('.group-member-cb:checked')).map(cb => cb.value);
-      await safeRun(() => updateDoc(doc(db, 'groups', id), { members }), 'Group members updated.');
+      <h3 style="margin:10px 0 4px">${esc(m.title)}</h3>
+      <div class="mut">${esc(DOMAINS[m.domain]||m.domain||'All Domains')} • Host: ${esc(m.hostName||'Admin')}</div>
+      ${m.agenda?`<p class="mut" style="margin:8px 0">${esc(m.agenda)}</p>`:''}
+      <div class="row" style="margin-top:12px">
+        ${live?`<a class="btn sm p" href="dashboard.html?section=meet&join=${m.id}">Enter Room ↗</a><button class="btn sm warn" onclick="setMeetStat('${m.id}','ended')">End Live</button>`:`<button class="btn sm ok" onclick="setMeetStat('${m.id}','live')">Go Live</button>`}
+        <button class="btn sm d" onclick="delMeet('${m.id}')">Delete</button>
+      </div>
+    </div>`;
+  }).join('') || '<div class="card mut">No meetings found.</div>';
+}
+window.setMeetStat = async (id, status) => { await updateDoc(doc(db,'meetings',id),{status}); toast(`Meeting marked ${status}`); };
+window.delMeet = async id => { await deleteDoc(doc(db,'meetings',id)); toast('Meeting deleted'); };
+window.openMeetModal = () => {
+  openModal(`<h3>Start or Schedule Meeting</h3><form id="mForm" class="grid" style="gap:10px">
+    <input id="mTitle" class="inp" placeholder="Meeting Title" required/>
+    <select id="mDom">${Object.entries(DOMAINS).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join('')}</select>
+    <input id="mWhen" class="inp" type="datetime-local"/>
+    <textarea id="mAgenda" class="inp" rows="2" placeholder="Agenda / PhET Nursery Simulation focus"></textarea>
+    <label class="row"><input id="mLiveNow" type="checkbox" checked/> <b>Start LIVE NOW immediately</b></label>
+    <div class="row" style="justify-content:flex-end"><button type="button" class="btn" onclick="closeModal()">Cancel</button><button class="btn p" type="submit">Create Meet</button></div>
+  </form>`);
+  $('mForm').onsubmit = async e => {
+    e.preventDefault();
+    const live = $('mLiveNow').checked;
+    const when = $('mWhen').value ? new Date($('mWhen').value) : new Date();
+    await addDoc(collection(db,'meetings'),{
+      title:$('mTitle').value.trim(), domain:$('mDom').value, agenda:$('mAgenda').value.trim(),
+      scheduledAt:when, status:live?'live':'scheduled', hostId:ME.uid, hostName:ME.displayName||ME.email, createdAt:serverTimestamp()
     });
-  },
-  gEdit(id) {
-    const g = state.groups.find(x => x.id === id); if (!g) return;
-    form('Edit Group', [
-      { k: 'name', l: 'Group Name', v: g.name || '' },
-      { k: 'category', l: 'Category', v: g.category || 'Technology' },
-      { k: 'description', l: 'Description', t: 'area', v: g.description || '' }
-    ], async d => {
-      if (!d.name) return false;
-      await safeRun(() => updateDoc(doc(db, 'groups', id), { name: d.name, category: d.category, description: d.description }), 'Group updated.');
-    });
-  },
-  gDel(id) {
-    const g = state.groups.find(x => x.id === id); if (!g) return;
-    ask(`Delete group <b>${esc(g.name)}</b>?`, () =>
-      safeRun(() => deleteDoc(doc(db, 'groups', id)), 'Group deleted.')
-    );
-  },
-  gBc() {
-    form('Broadcast to All Groups', [{ k: 't', l: 'Message', t: 'area' }], async d => {
-      if (!d.t) return false;
-      await safeRun(async () => {
-        for (const g of state.groups) {
-          await addDoc(collection(db, 'groups', g.id, 'messages'), {
-            senderId: auth.currentUser.uid, senderName: 'Super Admin', text: d.t, createdAt: Date.now()
-          });
-        }
-      }, `Broadcast sent to ${state.groups.length} group(s).`);
-    }, 'Send Broadcast');
-  },
-
-  // Projects / Items
-  itNew() {
-    if (!state.communities.length) return toast('Create a community first.');
-    form('Add Project / Resource / Event', [
-      { k: 'cid', l: 'Community', t: 'select', o: state.communities.map(c => [c.id, c.name]) },
-      { k: 'kind', l: 'Type', t: 'select', o: [['project', 'Project'], ['resource', 'Resource'], ['event', 'Event']], v: 'project' },
-      { k: 'title', l: 'Title *' },
-      { k: 'url', l: 'Link (https://…) or Event Date' },
-      { k: 'description', l: 'Description', t: 'area' }
-    ], async d => {
-      if (!d.title) return false;
-      await safeRun(async () => {
-        await addDoc(collection(db, 'communities', d.cid, 'items'), {
-          kind: d.kind, title: d.title, url: d.url, description: d.description,
-          by: auth.currentUser.uid, byName: 'Super Admin', createdAt: serverTimestamp()
-        });
-        await refreshCommunitySubcollections();
-      }, 'Item added.');
-    });
-  },
-  itDel(compound) {
-    const [cid, iid] = compound.split('::');
-    ask('Delete this item?', () => safeRun(async () => {
-      await deleteDoc(doc(db, 'communities', cid, 'items', iid));
-      await refreshCommunitySubcollections();
-    }, 'Item deleted.'));
-  },
-
-  // Meetings (compatible with meetings.html)
-  meNew() {
-    const pad = n => String(n).padStart(2, '0'), d0 = new Date(Date.now() + 36e5);
-    const dv = `${d0.getFullYear()}-${pad(d0.getMonth() + 1)}-${pad(d0.getDate())}T${pad(d0.getHours())}:00`;
-    form('Schedule Platform Meeting', [
-      { k: 'title', l: 'Title *' },
-      { k: 'startsAt', l: 'Start Date & Time *', t: 'datetime-local', v: dv },
-      { k: 'duration', l: 'Duration (minutes)', t: 'number', v: '60' },
-      { k: 'type', l: 'Type', t: 'select', o: [['online', 'Online'], ['in-person', 'In person']], v: 'online' },
-      { k: 'loc', l: 'Meeting Link (https://…) or Location *' },
-      { k: 'description', l: 'Description', t: 'area' }
-    ], async d => {
-      const ts = new Date(d.startsAt).getTime();
-      if (!d.title || !ts || !d.loc) { toast('Title, date, and link/location are required.'); return false; }
-      await safeRun(async () => {
-        const ref = doc(collection(db, 'meetings'));
-        const batch = writeBatch(db);
-        batch.set(ref, {
-          title: d.title, description: d.description, startsAt: ts,
-          duration: +d.duration || 60, type: d.type, capacity: 200,
-          communityId: null, hostId: auth.currentUser.uid, hostName: 'Super Admin',
-          attendees: [auth.currentUser.uid], status: 'scheduled', createdAt: serverTimestamp()
-        });
-        batch.set(doc(ref, 'private', 'link'), { value: d.loc });
-        await batch.commit();
-      }, 'Meeting scheduled.');
-    });
-  },
-  meCancel(id) {
-    const m = state.meetings.find(x => x.id === id); if (!m) return;
-    const next = m.status === 'cancelled' ? 'scheduled' : 'cancelled';
-    ask(`${next === 'cancelled' ? 'Cancel' : 'Restore'} meeting <b>${esc(m.title)}</b>?`, () =>
-      safeRun(() => updateDoc(doc(db, 'meetings', id), { status: next }), `Meeting ${next}.`)
-    );
-  },
-  meDel(id) {
-    ask('Delete this meeting permanently?', () => safeRun(async () => {
-      await deleteDoc(doc(db, 'meetings', id, 'private', 'link')).catch(() => {});
-      await deleteDoc(doc(db, 'meetings', id));
-    }, 'Meeting deleted.'));
-  },
-
-  // DM Chats
-  cOpen(id) { state.dmChatId = id; render(); },
-  async cSend() {
-    const inp = $('#adm'); const text = inp?.value.trim();
-    if (!text || !state.dmChatId) return;
-    inp.value = '';
-    const members = Array.from(new Set([...state.dmChatId.split('__'), auth.currentUser.uid]));
-    await safeRun(() => addDoc(collection(db, 'messages'), {
-      chatId: state.dmChatId, members, senderId: auth.currentUser.uid, senderName: 'Super Admin',
-      text, createdAt: Date.now(), edited: false
-    }), 'Message sent.');
-  },
-  cClr(id) {
-    ask('Delete every message in this conversation?', () => safeRun(async () => {
-      for (const m of state.messages.filter(x => x.chatId === id)) {
-        await deleteDoc(doc(db, 'messages', m.id));
-      }
-      state.dmChatId = null;
-    }, 'Chat cleared.'));
-  },
-  mDel(id) {
-    ask('Delete this message?', () => safeRun(() => deleteDoc(doc(db, 'messages', id)), 'Message deleted.'));
-  },
-
-  // Moderation
-  rpDelPost(compound) {
-    const [cid, pid, rid] = compound.split('::');
-    ask('Delete reported post and close report?', () => safeRun(async () => {
-      await deleteDoc(doc(db, 'communities', cid, 'posts', pid)).catch(() => {});
-      await deleteDoc(doc(db, 'communities', cid, 'reports', rid));
-      await refreshCommunitySubcollections();
-    }, 'Post removed & report resolved.'));
-  },
-  rpDismiss(compound) {
-    const [cid, rid] = compound.split('::');
-    safeRun(async () => {
-      await deleteDoc(doc(db, 'communities', cid, 'reports', rid));
-      await refreshCommunitySubcollections();
-    }, 'Report dismissed.');
-  },
-  rqOk(compound) {
-    const [cid, uid, name] = compound.split('::');
-    const c = state.communities.find(x => x.id === cid) || { name: cid, category: '' };
-    safeRun(async () => {
-      const batch = writeBatch(db);
-      batch.delete(doc(db, 'communities', cid, 'requests', uid));
-      batch.set(doc(db, 'communities', cid, 'members', uid), { uid, name, role: 'member', joinedAt: serverTimestamp() });
-      batch.set(doc(db, 'users', uid, 'communityMemberships', cid), { name: c.name, category: c.category || '', status: 'member', role: 'member', at: serverTimestamp() });
-      await batch.commit();
-      await refreshCommunitySubcollections();
-    }, 'Request approved.');
-  },
-  rqNo(compound) {
-    const [cid, uid] = compound.split('::');
-    safeRun(async () => {
-      const batch = writeBatch(db);
-      batch.delete(doc(db, 'communities', cid, 'requests', uid));
-      batch.delete(doc(db, 'users', uid, 'communityMemberships', cid));
-      await batch.commit();
-      await refreshCommunitySubcollections();
-    }, 'Request rejected.');
-  },
-
-  // Platform Announcements
-  aNew() {
-    form('Publish Platform Announcement', [
-      { k: 'subject', l: 'Subject *' },
-      { k: 'target', l: 'Deliver To', t: 'select', o: [['all', 'Users Notifications + All Communities'], ['notifs', 'Users Notifications Only'], ['log', 'Admin Log Only']], v: 'all' },
-      { k: 'body', l: 'Message *', t: 'area' }
-    ], async d => {
-      if (!d.subject || !d.body) return false;
-      await safeRun(async () => {
-        await addDoc(collection(db, 'feedbacks'), {
-          subject: d.subject, body: d.body, target: d.target,
-          senderName: 'Super Admin', createdAt: new Date().toISOString()
-        });
-        if (d.target === 'all' || d.target === 'notifs') {
-          await Promise.all(state.users.map(u =>
-            addDoc(collection(db, 'users', u.uid, 'notifications'), {
-              type: 'announcement', title: d.subject, body: d.body,
-              link: 'community.html', fromUid: auth.currentUser.uid, read: false, createdAt: serverTimestamp()
-            }).catch(() => {})
-          ));
-        }
-        if (d.target === 'all') {
-          await Promise.all(state.communities.map(c =>
-            addDoc(collection(db, 'communities', c.id, 'posts'), {
-              authorId: auth.currentUser.uid, authorName: 'Super Admin', authorRole: 'owner',
-              text: `📢 ${d.subject}\n\n${d.body}`, announcement: true,
-              likeCount: 0, commentCount: 0, createdAt: serverTimestamp()
-            }).catch(() => {})
-          ));
-        }
-      }, 'Announcement published!');
-    }, 'Publish');
-  },
-  aDel(id) {
-    ask('Delete this announcement record?', () => safeRun(() => deleteDoc(doc(db, 'feedbacks', id)), 'Deleted.'));
-  },
-
-  // System
-  exp() {
-    const json = JSON.stringify({
-      exportedAt: new Date().toISOString(),
-      data: {
-        users: state.users, communities: state.communities, groups: state.groups,
-        items: state.items, meetings: state.meetings, messages: state.messages, feedbacks: state.feedbacks
-      }
-    }, null, 2);
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
-    a.download = 'ikaze-backup-' + new Date().toISOString().slice(0, 10) + '.json';
-    a.click();
-    toast('Backup exported.');
-  },
-  wipe(w) {
-    if (w !== 'msgs') return;
-    ask('Permanently delete ALL direct messages?', () => safeRun(async () => {
-      for (const m of state.messages) await deleteDoc(doc(db, 'messages', m.id));
-    }, 'All direct messages wiped.'));
-  }
+    closeModal(); toast(live?'Meeting is LIVE NOW':'Meeting scheduled');
+  };
 };
 
-document.addEventListener('click', e => {
-  const b = e.target.closest('[data-a]');
-  if (b && A[b.dataset.a]) A[b.dataset.a](b.dataset.id, b);
-});
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') closeM();
-  if (e.key === 'Enter' && e.target.id === 'adm') { e.preventDefault(); A.cSend(); }
-  if (e.key === 'Enter' && e.target.id === 'gAdmMsg') { e.preventDefault(); A.gSend(); }
-});
+/* 6. Sim Lab (Projects) */
+$('sDomFilter').onchange = $('sStageFilter').onchange = () => renderSims();
+function renderSims(){
+  const d = $('sDomFilter').value, st = $('sStageFilter').value;
+  const list = SIMS.filter(s => (!d || s.domain===d) && (!st || s.stage===st));
+  $('simGrid').innerHTML = list.map(s => `
+    <div class="card">
+      <div class="row" style="justify-content:space-between">
+        <span class="tag">${esc(s.stage||'Prototype')}</span>
+        <span class="tag ok">${esc(s.ageGroup||'Nursery')}</span>
+      </div>
+      <h3 style="margin:10px 0 4px">${esc(s.title)}</h3>
+      <div class="mut">${esc(s.lang||'Kinyarwanda / EN')} • ${s.offlineReady?'Offline-Ready':'Online'} • ${esc(s.cname||'Community')}</div>
+      <p class="mut" style="margin:8px 0">${esc(s.summary||'')}</p>
+      <div class="row" style="margin-top:10px">
+        ${safeUrl(s.simUrl)?`<button class="btn sm p" onclick="previewSim('${esc(safeUrl(s.simUrl))}','${esc(s.title)}')">Test Sandbox</button>`:''}
+        <button class="btn sm" onclick="viewReviews('${s.cid}','${s.id}')">Reviews (${(s.reviews||[]).length})</button>
+        <button class="btn sm d" onclick="delSim('${s.cid}','${s.id}')">Delete</button>
+      </div>
+    </div>`).join('') || '<div class="card mut">No simulations in Sim Lab yet.</div>';
+}
+window.previewSim = (url, title) => openModal(`<h3>${esc(title)} — Sandbox</h3><iframe src="${esc(url)}" style="width:100%;height:65vh;border:1px solid var(--line);border-radius:10px;background:#fff" sandbox="allow-scripts allow-same-origin"></iframe>`, true);
+window.viewReviews = (cid, id) => {
+  const s = SIMS.find(x=>x.id===id && x.cid===cid);
+  const revs = s?.reviews || [];
+  openModal(`<h3>Educator Reviews — ${esc(s?.title||'')}</h3>${revs.length?revs.map(r=>`<div class="card" style="margin-bottom:8px"><b>${esc(r.name)}</b> (${'★'.repeat(r.rating||5)})<div class="mut">${esc(r.comment)}</div></div>`).join(''):'<div class="mut">No educator reviews yet.</div>'}`);
+};
+window.delSim = async (cid, id) => { await deleteDoc(doc(db,'communities',cid,'items',id)); SIMS=SIMS.filter(x=>x.id!==id); renderSims(); toast('Simulation deleted'); };
+window.openSimModal = () => {
+  if(!COMMS.length) return toast('Create a community first');
+  openModal(`<h3>Add Nursery Simulation</h3><form id="simForm" class="grid" style="gap:10px">
+    <select id="siComm">${COMMS.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select>
+    <input id="siTitle" class="inp" placeholder="Simulation Title (e.g. Counting Bananas 1-10)" required/>
+    <select id="siDom">${Object.entries(DOMAINS).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join('')}</select>
+    <select id="siAge"><option>Nursery 1 (3-4y)</option><option>Nursery 2 (4-5y)</option><option>Nursery 3 (5-6y)</option><option>All Nursery</option></select>
+    <input id="siLang" class="inp" value="Kinyarwanda, English" placeholder="Languages"/>
+    <select id="siStage"><option>Prototype</option><option>Classroom Pilot</option><option>Published</option></select>
+    <input id="siUrl" class="inp" type="url" placeholder="HTML5 / PhET Embed URL (https://...)"/>
+    <textarea id="siSum" class="inp" rows="2" placeholder="Pedagogical objective..."></textarea>
+    <label class="row"><input id="siOff" type="checkbox" checked/> Offline-Ready HTML5 Bundle</label>
+    <div class="row" style="justify-content:flex-end"><button type="button" class="btn" onclick="closeModal()">Cancel</button><button class="btn p" type="submit">Add to Sim Lab</button></div>
+  </form>`);
+  $('simForm').onsubmit = async e => {
+    e.preventDefault();
+    const cid = $('siComm').value;
+    await addDoc(collection(db,'communities',cid,'items'),{
+      title:$('siTitle').value.trim(), domain:$('siDom').value, ageGroup:$('siAge').value, lang:$('siLang').value.trim(),
+      stage:$('siStage').value, simUrl:$('siUrl').value.trim(), summary:$('siSum').value.trim(), offlineReady:$('siOff').checked,
+      authorId:ME.uid, authorName:ME.displayName||ME.email, reviews:[], createdAt:serverTimestamp()
+    });
+    closeModal(); toast('Simulation added');
+  };
+};
+
+/* 7. Communities & Polls */
+function renderComms(){
+  $('commGrid').innerHTML = COMMS.map(c => {
+    const pend = c.pendingMembers || [];
+    return `<div class="card">
+      <div class="row" style="justify-content:space-between"><b>${esc(c.name)}</b><span class="tag">${(c.members||[]).length} members</span></div>
+      <div class="mut" style="margin:6px 0">${esc(c.description||'')}</div>
+      ${pend.length?`<div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--line)"><b style="font-size:12px">Pending (${pend.length}):</b>${pend.map(uid=>`<div class="row" style="justify-content:space-between;margin-top:5px"><span class="mut">${esc(USERS.find(u=>u.id===uid)?.name||uid.slice(0,8))}</span><div class="row"><button class="btn sm ok" onclick="approveJoin('${c.id}','${uid}',true)">Approve</button><button class="btn sm d" onclick="approveJoin('${c.id}','${uid}',false)">Reject</button></div></div>`).join('')}</div>`:''}
+      <div class="row" style="margin-top:10px"><button class="btn sm d" onclick="delComm('${c.id}')">Delete</button></div>
+    </div>`;
+  }).join('') || '<div class="card mut">No communities yet.</div>';
+
+  $('postGrid').innerHTML = POSTS.slice(0,12).map(p => `
+    <div class="card">
+      <div class="row" style="justify-content:space-between"><span class="tag">${esc(p.postType||'Update')}</span><span class="mut">${esc(p.cname)} • ${fmtTime(p.createdAt)}</span></div>
+      <div style="margin:8px 0"><b>${esc(p.authorName||'Member')}:</b> ${esc(p.content||'')}</div>
+      ${safeMedia(p.imageUrl)?`<img class="att-img" src="${esc(safeMedia(p.imageUrl))}"/>`:''}
+      ${p.poll?`<div style="margin-top:8px;padding:8px;background:rgba(255,255,255,.04);border-radius:9px"><b>Poll: ${esc(p.poll.question)}</b>${(p.poll.options||[]).map(o=>`<div class="mut">• ${esc(o.text)}: <b>${(o.votes||[]).length} votes</b></div>`).join('')}</div>`:''}
+      <div class="row" style="margin-top:10px"><button class="btn sm d" onclick="delPost('${p.cid}','${p.id}')">Remove Post</button></div>
+    </div>`).join('') || '<div class="card mut">No recent posts.</div>';
+}
+window.approveJoin = async (cid, uid, ok) => {
+  await updateDoc(doc(db,'communities',cid), ok ? {pendingMembers:arrayRemove(uid), members:arrayUnion(uid)} : {pendingMembers:arrayRemove(uid)});
+  if(ok) notifyUser(uid,'Community Approved','You have been accepted into a domain community.','comms');
+  toast(ok?'Approved':'Rejected');
+};
+window.delComm = async cid => { await deleteDoc(doc(db,'communities',cid)); toast('Community deleted'); };
+window.delPost = async (cid, pid) => { await deleteDoc(doc(db,'communities',cid,'posts',pid)); POSTS=POSTS.filter(x=>x.id!==pid); renderComms(); toast('Post removed'); };
+window.openCommModal = () => {
+  openModal(`<h3>New Domain Community</h3><form id="cForm" class="grid" style="gap:10px">
+    <input id="cName" class="inp" placeholder="Community Name" required/>
+    <select id="cDom">${Object.entries(DOMAINS).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join('')}</select>
+    <textarea id="cDesc" class="inp" rows="2" placeholder="Description"></textarea>
+    <div class="row" style="justify-content:flex-end"><button type="button" class="btn" onclick="closeModal()">Cancel</button><button class="btn p" type="submit">Create</button></div>
+  </form>`);
+  $('cForm').onsubmit = async e => {
+    e.preventDefault();
+    await addDoc(collection(db,'communities'),{name:$('cName').value.trim(),domain:$('cDom').value,description:$('cDesc').value.trim(),members:[ME.uid],pendingMembers:[],createdAt:serverTimestamp()});
+    closeModal(); toast('Community created');
+  };
+};
+
+/* 8. Reports & System */
+window.setModTab = t => {
+  $('modRep').classList.toggle('hide', t!=='rep');
+  $('modSys').classList.toggle('hide', t!=='sys');
+  $('tabRepBtn').className = 'btn ' + (t==='rep'?'p':'');
+  $('tabSysBtn').className = 'btn ' + (t==='sys'?'p':'');
+};
+function renderReports(){
+  $('modRep').innerHTML = REPORTS.map(r => `
+    <div class="card">
+      <div class="row" style="justify-content:space-between"><span class="tag ${r.status==='resolved'?'ok':(r.status==='dismissed'?'':'bad')}">${esc(r.status||'open')}</span><span class="mut">${fmtTime(r.createdAt)}</span></div>
+      <h4 style="margin:8px 0 4px">${esc(r.reason||'Reported Content')}</h4>
+      <div class="mut">Reporter: ${esc(r.reporterName||r.reporterId||'User')} • Target: ${esc(r.targetType||'item')}</div>
+      <div class="row" style="margin-top:10px">
+        <button class="btn sm ok" onclick="setRep('${r.id}','resolved')">Resolve</button>
+        <button class="btn sm" onclick="setRep('${r.id}','dismissed')">Dismiss</button>
+        <button class="btn sm d" onclick="delRep('${r.id}')">Delete</button>
+      </div>
+    </div>`).join('') || '<div class="card mut">Reports queue is clean.</div>';
+}
+window.setRep = async (id, status) => { await updateDoc(doc(db,'reports',id),{status}); toast(`Report ${status}`); };
+window.delRep = async id => { await deleteDoc(doc(db,'reports',id)); toast('Report deleted'); };
+
+window.exportJson = () => {
+  const blob = new Blob([JSON.stringify({exportedAt:new Date().toISOString(),users:USERS,meets:MEETS,communities:COMMS,sims:SIMS,reports:REPORTS},null,2)],{type:'application/json'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `ikaze_backup_${Date.now()}.json`; a.click();
+};
+window.wipeDms = async () => {
+  if($('wipeConfirm').value.trim() !== 'WIPE') return toast('Type WIPE exactly to confirm');
+  const snap = await getDocs(collection(db,'messages'));
+  const batch = writeBatch(db); snap.docs.forEach(d=>batch.delete(d.ref));
+  await batch.commit(); $('wipeConfirm').value = ''; toast('All DM chats wiped');
+};
+
+function openModal(html, wide=false){ $('modal').innerHTML=html; $('modal').className='modal'+(wide?' wide':''); $('mbg').classList.add('on'); }
+window.closeModal = () => { $('mbg').classList.remove('on'); $('modal').innerHTML=''; };
 </script>
 </body>
 </html>
