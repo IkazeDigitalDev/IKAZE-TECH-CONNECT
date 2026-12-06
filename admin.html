@@ -4,9 +4,10 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <title>IKAZE CONNECT — Admin Studio</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2314b8a6'/%3E%3Cstop offset='1' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='28' fill='%2304111d'%3EIK%3C/text%3E%3C/svg%3E"/>
 <style>
 :root{
-  --bg:#050a14;--bg2:#0a1324;--card:rgba(14,24,44,.82);--card2:rgba(20,34,60,.88);
+  --bg:#050a14;--card:rgba(14,24,44,.82);--card2:rgba(20,34,60,.88);
   --line:rgba(148,163,184,.16);--txt:#f1f5f9;--mut:#94a3b8;
   --teal:#14b8a6;--sky:#38bdf8;--ind:#818cf8;--red:#f43f5e;--amber:#f59e0b;--green:#22c55e;
   --r:14px;--navH:62px;--sideW:248px;
@@ -19,19 +20,18 @@ a{color:inherit;text-decoration:none}
 ::-webkit-scrollbar{width:6px;height:6px}
 ::-webkit-scrollbar-thumb{background:rgba(148,163,184,.28);border-radius:99px}
 
-/* Layout */
 .app{display:flex;height:100dvh;width:100%}
 .side{width:var(--sideW);flex-shrink:0;background:rgba(8,15,29,.94);border-right:1px solid var(--line);display:flex;flex-direction:column;backdrop-filter:blur(16px);z-index:30}
 .brand{padding:18px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
 .brand-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--teal),var(--sky));display:grid;place-items:center;font-weight:800;color:#04111d}
-.brand h1{margin:0;font-size:15px;letter-spacing:.2px}
+.brand h1{margin:0;font-size:15px}
 .brand small{display:block;font-size:11px;color:var(--teal);font-weight:600}
 .snav{flex:1;overflow-y:auto;padding:10px}
 .sgrp{font-size:10px;text-transform:uppercase;letter-spacing:1.1px;color:var(--mut);padding:12px 10px 5px;font-weight:700}
 .nb{width:100%;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:11px;color:var(--mut);font-weight:500;transition:.15s;text-align:left;margin-bottom:2px}
 .nb:hover{background:rgba(255,255,255,.05);color:var(--txt)}
 .nb.on{background:linear-gradient(90deg,rgba(20,184,166,.18),rgba(56,189,248,.08));color:var(--txt);box-shadow:inset 2px 0 0 var(--teal)}
-.nb svg{width:17px;height:17px;flex-shrink:0;opacity:.9}
+.nb svg{width:17px;height:17px;flex-shrink:0}
 .nb .pill{margin-left:auto;padding:2px 7px;border-radius:99px;font-size:11px;font-weight:700;background:rgba(244,63,94,.2);color:#fda4af}
 .nb .pill.live{background:rgba(34,197,94,.2);color:#86efac}
 .sfoot{padding:12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
@@ -41,7 +41,7 @@ a{color:inherit;text-decoration:none}
 .top-l{display:flex;align-items:center;gap:10px;min-width:0}
 .top-title{font-size:17px;font-weight:700;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .top-r{display:flex;align-items:center;gap:8px;position:relative}
-.icon-btn{width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.05);border:1px solid var(--line);display:grid;place-items:center;position:relative;transition:.15s}
+.icon-btn{width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.05);border:1px solid var(--line);display:grid;place-items:center;position:relative}
 .icon-btn:hover{background:rgba(255,255,255,.1)}
 .icon-btn svg{width:18px;height:18px}
 .badge-dot{position:absolute;top:-4px;right:-4px;min-width:17px;height:17px;padding:0 4px;border-radius:99px;background:var(--red);color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center}
@@ -52,7 +52,6 @@ a{color:inherit;text-decoration:none}
 .view{display:none;max-width:1320px;margin:0 auto}
 .view.on{display:block}
 
-/* Mobile bottom bar + drawer */
 .mnav{display:none;position:fixed;left:0;right:0;bottom:0;height:calc(62px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:rgba(8,15,29,.96);border-top:1px solid var(--line);backdrop-filter:blur(16px);z-index:40;justify-content:space-around;align-items:center}
 .mb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--mut);font-size:11px;font-weight:600;padding:6px 2px;position:relative}
 .mb svg{width:19px;height:19px}
@@ -64,18 +63,17 @@ a{color:inherit;text-decoration:none}
 .dgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
 .dcard{padding:14px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line);display:flex;align-items:center;gap:10px;font-weight:600;text-align:left}
 
-/* Components */
 .grid{display:grid;gap:14px}
 .g4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
 .g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 .g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;backdrop-filter:blur(12px)}
 .kpi h4{margin:0;font-size:12px;color:var(--mut);font-weight:600}
-.kpi .val{font-size:26px;font-weight:800;margin-top:6px;letter-spacing:-.5px}
+.kpi .val{font-size:26px;font-weight:800;margin-top:6px}
 .kpi .sub{font-size:11px;color:var(--teal);margin-top:3px}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.inp,select,textarea{background:rgba(7,13,26,.85);border:1px solid var(--line);border-radius:10px;padding:9px 12px;outline:none;transition:.15s}
+.inp,select,textarea{background:rgba(7,13,26,.85);border:1px solid var(--line);border-radius:10px;padding:9px 12px;outline:none}
 .inp:focus,select:focus,textarea:focus{border-color:var(--teal)}
 .btn{padding:8px 13px;border-radius:10px;font-weight:600;display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.07);border:1px solid var(--line);transition:.15s;white-space:nowrap}
 .btn:hover{background:rgba(255,255,255,.12)}
@@ -98,22 +96,20 @@ tr:last-child td{border-bottom:0}
 .prog{height:7px;background:rgba(255,255,255,.07);border-radius:99px;overflow:hidden;margin-top:5px}
 .prog>i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--sky));border-radius:99px}
 
-/* Split Chat (DMs & Groups) */
 .split{display:grid;grid-template-columns:290px 1fr;gap:14px;height:calc(100dvh - 110px);min-height:480px}
 .pane{background:var(--card);border:1px solid var(--line);border-radius:var(--r);display:flex;flex-direction:column;overflow:hidden}
 .pane-h{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:700}
 .pane-list{flex:1;overflow-y:auto;padding:8px}
-.titem{width:100%;display:flex;align-items:center;gap:10px;padding:10px;border-radius:11px;text-align:left;margin-bottom:3px;transition:.12s}
+.titem{width:100%;display:flex;align-items:center;gap:10px;padding:10px;border-radius:11px;text-align:left;margin-bottom:3px}
 .titem:hover{background:rgba(255,255,255,.05)}
 .titem.on{background:rgba(20,184,166,.16);border:1px solid rgba(20,184,166,.3)}
 .msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
-.msg{max-width:78%;padding:10px 12px;border-radius:13px;background:rgba(255,255,255,.06);border:1px solid var(--line);position:relative}
+.msg{max-width:78%;padding:10px 12px;border-radius:13px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
 .msg.me{align-self:flex-end;background:rgba(20,184,166,.15);border-color:rgba(20,184,166,.3)}
 .msg-meta{font-size:11px;color:var(--mut);display:flex;align-items:center;gap:6px;margin-bottom:4px}
 .msg-reply{font-size:11px;padding:5px 8px;border-left:2px solid var(--teal);background:rgba(0,0,0,.22);border-radius:6px;margin-bottom:6px;color:var(--mut)}
-.msg-acts{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;opacity:.85}
+.msg-acts{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
 .msg-acts button{font-size:11px;padding:2px 6px;border-radius:6px;background:rgba(255,255,255,.06)}
-.msg-acts button:hover{background:rgba(255,255,255,.15)}
 .reacts{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
 .react{font-size:11px;padding:2px 7px;border-radius:99px;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.25)}
 .comp{padding:10px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:7px;background:rgba(6,11,22,.6)}
@@ -125,19 +121,17 @@ tr:last-child td{border-bottom:0}
 .vnote audio{height:28px;max-width:210px}
 .back-m{display:none}
 
-/* Dropdown & Modal & Auth */
 .notif-pop{display:none;position:absolute;top:46px;right:0;width:330px;max-width:92vw;max-height:420px;overflow-y:auto;background:#0b1426;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.6);z-index:60;padding:10px}
 .notif-pop.on{display:block}
 .nitem{padding:10px;border-radius:10px;border-bottom:1px solid var(--line);cursor:pointer}
-.nitem:hover{background:rgba(255,255,255,.04)}
 .nitem.unread{background:rgba(20,184,166,.08)}
 .mbg{display:none;position:fixed;inset:0;background:rgba(2,6,18,.75);backdrop-filter:blur(6px);z-index:80;align-items:center;justify-content:center;padding:14px}
 .mbg.on{display:flex}
-.modal{width:100%;max-width:560px;max-height:90vh;overflow-y:auto;background:#0b1426;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 24px 70px rgba(0,0,0,.7)}
+.modal{width:100%;max-width:560px;max-height:90vh;overflow-y:auto;background:#0b1426;border:1px solid var(--line);border-radius:16px;padding:18px}
 .modal.wide{max-width:900px}
 .auth{position:fixed;inset:0;background:var(--bg);z-index:100;display:grid;place-items:center;padding:16px}
 .auth.hide{display:none}
-.acard{width:100%;max-width:410px;background:var(--card2);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.acard{width:100%;max-width:410px;background:var(--card2);border:1px solid var(--line);border-radius:18px;padding:24px}
 .toast{position:fixed;right:16px;bottom:80px;background:#0f172a;border:1px solid var(--teal);padding:10px 14px;border-radius:11px;z-index:120;font-weight:600;display:none}
 .toast.on{display:block}
 .mut{color:var(--mut);font-size:12px}
@@ -157,14 +151,13 @@ tr:last-child td{border-bottom:0}
 </head>
 <body>
 
-<!-- Auth Gate -->
 <div id="authGate" class="auth">
   <div class="acard">
     <div class="row" style="margin-bottom:14px">
       <div class="brand-mark">IK</div>
       <div><h2 style="margin:0;font-size:18px">IKAZE CONNECT Admin</h2><div class="mut">Nursery PhET Collaboration Hub • Africa</div></div>
     </div>
-    <p id="authMsg" class="mut" style="margin-bottom:14px">Sign in with an authorized administrator account to moderate users, live rooms, simulations, and chats.</p>
+    <p class="mut" style="margin-bottom:14px">Sign in with an authorized administrator account (recommended: Google Sign-In) to manage experts, live meets, simulations, and chats.</p>
     <form id="loginForm" class="grid" style="gap:10px">
       <input id="aEmail" class="inp" type="email" placeholder="Admin Email" required/>
       <input id="aPass" class="inp" type="password" placeholder="Password" required/>
@@ -176,9 +169,7 @@ tr:last-child td{border-bottom:0}
   </div>
 </div>
 
-<!-- App Shell -->
 <div class="app">
-  <!-- PC Sidebar -->
   <aside class="side">
     <div class="brand">
       <div class="brand-mark">IK</div>
@@ -190,11 +181,11 @@ tr:last-child td{border-bottom:0}
       <div class="sgrp">People & Comms</div>
       <button class="nb" data-v="users"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Experts & Users</button>
       <button class="nb" data-v="chats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Private Inbox</button>
-      <button class="nb" data-v="groups"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>Working Groups</button>
+      <button class="nb" data-v="groups"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/></svg>Working Groups</button>
       <div class="sgrp">Collaboration</div>
       <button class="nb" data-v="meets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>Live Meets<span id="liveBadge" class="pill live hide">0</span></button>
       <button class="nb" data-v="simlab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6l1 7 4 7a2 2 0 0 1-1.7 3H5.7A2 2 0 0 1 4 17l4-7 1-7z"/></svg>Sim Lab</button>
-      <button class="nb" data-v="comms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>Communities</button>
+      <button class="nb" data-v="comms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/></svg>Communities</button>
       <div class="sgrp">Moderation</div>
       <button class="nb" data-v="mod"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Safety & System<span id="repBadge" class="pill hide">0</span></button>
     </nav>
@@ -204,7 +195,6 @@ tr:last-child td{border-bottom:0}
     </div>
   </aside>
 
-  <!-- Main Workspace -->
   <div class="main">
     <header class="top">
       <div class="top-l">
@@ -230,10 +220,12 @@ tr:last-child td{border-bottom:0}
     </header>
 
     <main class="content">
-      <!-- 1. Overview -->
       <section id="v-dash" class="view on">
+        <div id="permWarn" class="card hide" style="border-color:rgba(244,63,94,.55);margin-bottom:14px">
+          <b>Firestore Permissions Notice:</b> <span id="permWarnTxt" class="mut"></span>
+        </div>
         <div id="ruleWarn" class="card hide" style="border-color:rgba(245,158,11,.5);margin-bottom:14px">
-          <b>Firestore Admin Record Missing (`admins/{uid}`):</b> <span class="mut">Your email is allowlisted in UI, so create an empty document at <code>admins/<span id="myUidSpan"></span></code> in Firebase Console for full security-rule write privileges.</span>
+          <b>Admin Tip:</b> <span class="mut">Publish the updated <code>firestore.rules</code>, or create an empty document at <code>admins/<span id="myUidSpan"></span></code> if signing in with an unverified Email+Password.</span>
         </div>
         <div class="grid g4" id="kpiGrid"></div>
         <div class="grid g2" style="margin-top:14px">
@@ -248,7 +240,6 @@ tr:last-child td{border-bottom:0}
         </div>
       </section>
 
-      <!-- 2. Experts & Users -->
       <section id="v-users" class="view">
         <div class="bar">
           <div class="row">
@@ -266,7 +257,6 @@ tr:last-child td{border-bottom:0}
         </div>
       </section>
 
-      <!-- 3. Private Inbox (Admin <-> User DMs) -->
       <section id="v-chats" class="view">
         <div class="split" id="dmSplit">
           <div class="pane pane-list-wrap">
@@ -285,7 +275,6 @@ tr:last-child td{border-bottom:0}
         </div>
       </section>
 
-      <!-- 4. Working Groups -->
       <section id="v-groups" class="view">
         <div class="split" id="grpSplit">
           <div class="pane pane-list-wrap">
@@ -303,7 +292,6 @@ tr:last-child td{border-bottom:0}
         </div>
       </section>
 
-      <!-- 5. Live Meets -->
       <section id="v-meets" class="view">
         <div class="bar">
           <div class="row">
@@ -314,7 +302,6 @@ tr:last-child td{border-bottom:0}
         <div id="meetGrid" class="grid g3"></div>
       </section>
 
-      <!-- 6. Sim Lab (Nursery PhET Projects) -->
       <section id="v-simlab" class="view">
         <div class="bar">
           <div class="row">
@@ -326,7 +313,6 @@ tr:last-child td{border-bottom:0}
         <div id="simGrid" class="grid g3"></div>
       </section>
 
-      <!-- 7. Communities & Posts -->
       <section id="v-comms" class="view">
         <div class="bar">
           <b>Domain Communities & Join Requests</b>
@@ -337,7 +323,6 @@ tr:last-child td{border-bottom:0}
         <div id="postGrid" class="grid g2"></div>
       </section>
 
-      <!-- 8. Safety & System -->
       <section id="v-mod" class="view">
         <div class="bar">
           <div class="row">
@@ -348,8 +333,8 @@ tr:last-child td{border-bottom:0}
         <div id="modRep" class="grid g2"></div>
         <div id="modSys" class="grid g2 hide">
           <div class="card">
-            <h3 style="margin-top:0">Platform Snapshot & Admin Check</h3>
-            <p class="mut">Export current users, simulations, meetings, and reports as JSON, or verify your <code>admins/{uid}</code> document.</p>
+            <h3 style="margin-top:0">Platform Snapshot</h3>
+            <p class="mut">Export current users, simulations, meetings, and reports as JSON.</p>
             <div class="row" style="margin-top:12px">
               <button class="btn p" onclick="exportJson()">Export JSON Backup</button>
               <a class="btn" href="dashboard.html?section=meet">Open Live Meet Hub ↗</a>
@@ -357,7 +342,7 @@ tr:last-child td{border-bottom:0}
           </div>
           <div class="card" style="border-color:rgba(244,63,94,.35)">
             <h3 style="margin-top:0;color:#fda4af">Danger Zone — Wipe DM Chats</h3>
-            <p class="mut">Deletes all documents in the <code>messages</code> collection. Type <b>WIPE</b> below to confirm.</p>
+            <p class="mut">Deletes all documents in <code>messages</code>. Type <b>WIPE</b> below to confirm.</p>
             <div class="row" style="margin-top:10px">
               <input id="wipeConfirm" class="inp" placeholder="Type WIPE to confirm" style="width:180px"/>
               <button class="btn d" onclick="wipeDms()">Wipe All DMs</button>
@@ -369,7 +354,6 @@ tr:last-child td{border-bottom:0}
   </div>
 </div>
 
-<!-- Phone Bottom Nav -->
 <nav class="mnav" id="mobNav">
   <button class="mb on" data-v="dash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Home</button>
   <button class="mb" data-v="users"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Users</button>
@@ -378,7 +362,6 @@ tr:last-child td{border-bottom:0}
   <button class="mb" id="moreBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>More<i id="mobRepDot" class="dot hide"></i></button>
 </nav>
 
-<!-- Mobile "More" Drawer -->
 <div id="moreDrawer" class="drawer-bg" onclick="if(event.target===this)this.classList.remove('on')">
   <div class="drawer">
     <div class="row" style="justify-content:space-between"><b>More Admin Views</b><button class="btn sm" onclick="$('moreDrawer').classList.remove('on')">Close</button></div>
@@ -393,16 +376,13 @@ tr:last-child td{border-bottom:0}
   </div>
 </div>
 
-<!-- Universal Modal -->
-<div id="mbg" class="mbg" onclick="if(event.target===this)closeModal()">
-  <div id="modal" class="modal"></div>
-</div>
+<div id="mbg" class="mbg" onclick="if(event.target===this)closeModal()"><div id="modal" class="modal"></div></div>
 <div id="toast" class="toast"></div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, signOut, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { initializeFirestore, collection, doc, getDoc, getDocs, addDoc, setDoc, updateDoc, deleteDoc, query, orderBy, limit, onSnapshot, serverTimestamp, arrayUnion, arrayRemove, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { initializeFirestore, collection, doc, getDoc, getDocs, addDoc, updateDoc, deleteDoc, query, orderBy, limit, onSnapshot, serverTimestamp, arrayUnion, arrayRemove, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { getStorage, ref as sRef, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
 
 const firebaseConfig = {
@@ -431,18 +411,17 @@ const storage = getStorage(app);
 const $ = id => document.getElementById(id);
 const esc = s => String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const safeUrl = u => { try{ const p = new URL(String(u||''), location.href); return ['http:','https:'].includes(p.protocol)?p.href:''; }catch{return '';} };
-const safeMedia = u => { const s=String(u||''); return (/^(https?:|blob:|data:(image|audio|video|application\/pdf)[/;])/i.test(s))?s:''; };
+const safeMedia = u => (/^(https?:|blob:|data:(image|audio|video|application\/pdf)[/;])/i.test(String(u||'')))?String(u):'';
 const fmtTime = ts => { if(!ts)return ''; const d=ts.toDate?ts.toDate():new Date(ts); return isNaN(d)?'':d.toLocaleString([],{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}); };
-const fmtKigali = ts => { if(!ts)return 'TBD'; const d=ts.toDate?ts.toDate():new Date(ts); if(isNaN(d))return 'TBD'; return d.toLocaleString('en-GB',{timeZone:'Africa/Kigali',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})+' CAT'; };
+const fmtKigali = ts => { if(!ts)return 'TBD'; const d=ts.toDate?ts.toDate():new Date(ts); return isNaN(d)?'TBD':d.toLocaleString('en-GB',{timeZone:'Africa/Kigali',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})+' CAT'; };
 const toast = m => { const t=$('toast'); t.textContent=m; t.classList.add('on'); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('on'),2800); };
 
-let ME = null, IS_RULE_ADMIN = false, SOUND_ON = localStorage.getItem('ik_sound') !== '0';
+let ME = null, ACTIVE_UID = null, SOUND_ON = localStorage.getItem('ik_sound') !== '0';
 let USERS = [], GROUPS = [], MEETS = [], COMMS = [], SIMS = [], POSTS = [], REPORTS = [], NOTIFS = [], ALL_DMS = [];
-let curView = 'dash', curDmPeer = null, curGrpId = null, unsubDm = null, unsubGrp = null;
-let replyCtx = { dm: null, grp: null }, editCtx = { dm: null, grp: null }, recState = { rec: null, chunks: [], target: null };
+let curView = 'dash', curDmPeer = null, curGrpId = null, unsubDm = null, unsubGrp = null, streamUnsubs = [], deniedCols = new Set();
+let replyCtx = { dm: null, grp: null }, editCtx = { dm: null, grp: null }, recState = { rec: null, chunks: [] };
 let initialLoad = true, lastBellIds = new Set();
 
-/* Sound Bell */
 let audioCtx = null;
 function playBellRing(){
   if(!SOUND_ON) return;
@@ -452,7 +431,7 @@ function playBellRing(){
     if(audioCtx.state==='suspended') audioCtx.resume();
     [880, 1174.66].forEach((freq, i) => {
       const o = audioCtx.createOscillator(), g = audioCtx.createGain();
-      o.type = 'sine'; o.frequency.value = freq;
+      o.frequency.value = freq;
       g.gain.setValueAtTime(0.001, audioCtx.currentTime + i*0.12);
       g.gain.exponentialRampToValueAtTime(0.14, audioCtx.currentTime + i*0.12 + 0.02);
       g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + i*0.12 + 0.42);
@@ -471,13 +450,11 @@ if(!SOUND_ON) $('soundBtn').style.opacity = '.45';
 $('bellBtn').onclick = e => { e.stopPropagation(); $('notifPop').classList.toggle('on'); };
 document.addEventListener('click', e => { if(!$('notifPop').contains(e.target) && e.target!==$('bellBtn')) $('notifPop').classList.remove('on'); });
 
-/* Populate Domain Filters */
 Object.entries(DOMAINS).forEach(([k,v]) => {
   $('uDomFilter').innerHTML += `<option value="${k}">${esc(v)}</option>`;
   $('sDomFilter').innerHTML += `<option value="${k}">${esc(v)}</option>`;
 });
 
-/* Navigation */
 const TITLES = {dash:'Overview',users:'Experts & Users',chats:'Private Inbox',groups:'Working Groups',meets:'Live Meets',simlab:'Sim Lab (PhET)',comms:'Communities & Polls',mod:'Safety & System'};
 window.go = v => {
   curView = v;
@@ -489,7 +466,13 @@ document.querySelectorAll('#pcNav .nb, #mobNav .mb[data-v]').forEach(b => b.oncl
 $('moreBtn').onclick = () => $('moreDrawer').classList.add('on');
 window.closeChatPane = id => $(id).classList.remove('chat-open');
 
-/* Auth */
+function stopStreams(){
+  streamUnsubs.forEach(u=>{try{u()}catch{}}); streamUnsubs=[];
+  if(unsubDm){unsubDm();unsubDm=null;}
+  if(unsubGrp){unsubGrp();unsubGrp=null;}
+  ACTIVE_UID = null;
+}
+
 $('loginForm').onsubmit = async e => {
   e.preventDefault(); $('authErr').textContent = '';
   try{ await signInWithEmailAndPassword(auth, $('aEmail').value.trim(), $('aPass').value); }
@@ -500,70 +483,80 @@ $('gBtn').onclick = async () => {
   try{ await signInWithPopup(auth, new GoogleAuthProvider()); }
   catch(err){ $('authErr').textContent = err.message; }
 };
-window.doSignOut = () => signOut(auth);
+window.doSignOut = () => { stopStreams(); return signOut(auth); };
 $('signOutBtn').onclick = doSignOut;
 
 onAuthStateChanged(auth, async user => {
-  if(!user){ ME = null; $('authGate').classList.remove('hide'); return; }
+  if(!user){ stopStreams(); ME = null; $('authGate').classList.remove('hide'); return; }
+  if(ACTIVE_UID === user.uid) return;
   const mail = (user.email||'').toLowerCase();
   const admDoc = await getDoc(doc(db,'admins',user.uid)).catch(()=>null);
-  IS_RULE_ADMIN = !!(admDoc && admDoc.exists());
-  if(!IS_RULE_ADMIN && !ADMIN_EMAILS.includes(mail)){
+  const hasRuleDoc = !!(admDoc && admDoc.exists());
+  const isVerifiedAdminEmail = !!(user.emailVerified && ADMIN_EMAILS.includes(mail));
+  if(!hasRuleDoc && !ADMIN_EMAILS.includes(mail)){
     $('authErr').textContent = 'Access restricted to IKAZE CONNECT administrators.';
     await signOut(auth); return;
   }
-  ME = user;
+  ME = user; ACTIVE_UID = user.uid;
   $('authGate').classList.add('hide');
   $('myUidSpan').textContent = user.uid;
-  $('ruleWarn').classList.toggle('hide', IS_RULE_ADMIN);
-  $('adminRoleTag').classList.toggle('hide', !IS_RULE_ADMIN);
+  $('ruleWarn').classList.toggle('hide', hasRuleDoc || isVerifiedAdminEmail);
+  $('adminRoleTag').classList.toggle('hide', !(hasRuleDoc || isVerifiedAdminEmail));
   startStreams();
 });
 
-/* Real-time Streams */
+const onSnapErr = label => err => {
+  if(err?.code === 'permission-denied'){
+    deniedCols.add(label);
+    $('permWarn').classList.remove('hide');
+    $('permWarnTxt').textContent = `Permission denied on: ${[...deniedCols].join(', ')}. Publish the updated firestore.rules in Firebase Console and sign in with Google (or create admins/${ME?.uid}).`;
+  }
+};
+
 function startStreams(){
-  onSnapshot(collection(db,'users'), s => { USERS = s.docs.map(d=>({id:d.id,...d.data()})); renderDash(); renderUsers(); renderDmThreads(); });
-  onSnapshot(collection(db,'groups'), s => { GROUPS = s.docs.map(d=>({id:d.id,...d.data()})); renderGroups(); });
-  onSnapshot(query(collection(db,'meetings'), orderBy('scheduledAt','desc')), s => {
-    MEETS = s.docs.map(d=>({id:d.id,...d.data()}));
+  stopStreams(); ACTIVE_UID = ME.uid; deniedCols.clear(); $('permWarn').classList.add('hide');
+  streamUnsubs.push(onSnapshot(collection(db,'users'), s => { USERS = s.docs.map(d=>({id:d.id,...d.data()})); renderDash(); renderUsers(); renderDmThreads(); }, onSnapErr('users')));
+  streamUnsubs.push(onSnapshot(collection(db,'groups'), s => { GROUPS = s.docs.map(d=>({id:d.id,...d.data()})); renderGroups(); }, onSnapErr('groups')));
+  streamUnsubs.push(onSnapshot(collection(db,'meetings'), s => {
+    MEETS = s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.scheduledAt?.seconds||0)-(a.scheduledAt?.seconds||0));
     const liveN = MEETS.filter(m=>m.status==='live').length;
     $('liveBadge').textContent = liveN; $('liveBadge').classList.toggle('hide', !liveN);
     $('mobLiveDot').classList.toggle('hide', !liveN);
     if(!initialLoad && MEETS.some(m=>m.status==='live' && !lastBellIds.has('m_'+m.id))){ lastBellIds.add('m_'+MEETS.find(m=>m.status==='live').id); playBellRing(); }
     renderMeets(); renderDash();
-  });
-  onSnapshot(collection(db,'communities'), async s => {
+  }, onSnapErr('meetings')));
+  streamUnsubs.push(onSnapshot(collection(db,'communities'), async s => {
     COMMS = s.docs.map(d=>({id:d.id,...d.data()}));
     const sims=[], posts=[];
     await Promise.all(COMMS.map(async c => {
       const is = await getDocs(collection(db,'communities',c.id,'items')).catch(()=>({docs:[]}));
       is.docs.forEach(d=>sims.push({id:d.id,cid:c.id,cname:c.name,...d.data()}));
-      const ps = await getDocs(query(collection(db,'communities',c.id,'posts'),orderBy('createdAt','desc'),limit(15))).catch(()=>({docs:[]}));
+      const ps = await getDocs(query(collection(db,'communities',c.id,'posts'),limit(15))).catch(()=>({docs:[]}));
       ps.docs.forEach(d=>posts.push({id:d.id,cid:c.id,cname:c.name,...d.data()}));
     }));
     SIMS = sims; POSTS = posts.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
     renderComms(); renderSims(); renderDash();
-  });
-  onSnapshot(query(collection(db,'reports'), orderBy('createdAt','desc')), s => {
-    REPORTS = s.docs.map(d=>({id:d.id,...d.data()}));
+  }, onSnapErr('communities')));
+  streamUnsubs.push(onSnapshot(collection(db,'reports'), s => {
+    REPORTS = s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
     const open = REPORTS.filter(r=>(r.status||'open')==='open');
     $('repBadge').textContent = open.length; $('repBadge').classList.toggle('hide', !open.length);
     $('mobRepDot').classList.toggle('hide', !open.length);
     if(!initialLoad && open.some(r=>!lastBellIds.has('r_'+r.id))){ open.forEach(r=>lastBellIds.add('r_'+r.id)); playBellRing(); }
     renderReports(); renderDash();
-  });
-  onSnapshot(query(collection(db,'messages'), orderBy('createdAt','desc'), limit(200)), s => {
-    ALL_DMS = s.docs.map(d=>({id:d.id,...d.data()}));
+  }, onSnapErr('reports')));
+  streamUnsubs.push(onSnapshot(query(collection(db,'messages'), limit(200)), s => {
+    ALL_DMS = s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
     renderDmThreads();
-  });
-  onSnapshot(query(collection(db,'users',ME.uid,'notifications'), orderBy('createdAt','desc'), limit(30)), s => {
+  }, onSnapErr('messages')));
+  streamUnsubs.push(onSnapshot(query(collection(db,'users',ME.uid,'notifications'), orderBy('createdAt','desc'), limit(30)), s => {
     NOTIFS = s.docs.map(d=>({id:d.id,...d.data()}));
     const unread = NOTIFS.filter(n=>!n.read);
     $('bellCount').textContent = unread.length; $('bellCount').classList.toggle('hide', !unread.length);
     if(!initialLoad && unread.some(n=>!lastBellIds.has('n_'+n.id))){ unread.forEach(n=>lastBellIds.add('n_'+n.id)); playBellRing(); }
     renderNotifs();
     setTimeout(()=>{ initialLoad = false; }, 1200);
-  });
+  }, onSnapErr('notifications')));
 }
 
 function renderNotifs(){
@@ -582,18 +575,14 @@ window.openNotif = async (id, sec) => {
 $('markAllRead').onclick = async () => {
   await Promise.all(NOTIFS.filter(n=>!n.read).map(n=>updateDoc(doc(db,'users',ME.uid,'notifications',n.id),{read:true}).catch(()=>{})));
 };
-
 async function notifyUser(uid, title, body, section='chats'){
   if(!uid || uid===ME?.uid) return;
   await addDoc(collection(db,'users',uid,'notifications'),{title,body,section,read:false,createdAt:serverTimestamp()}).catch(()=>{});
 }
 
-/* 1. Overview */
 function renderDash(){
-  const verified = USERS.filter(u=>u.verified).length;
-  const suspended = USERS.filter(u=>u.status==='suspended').length;
-  const liveMeets = MEETS.filter(m=>m.status==='live').length;
-  const openRep = REPORTS.filter(r=>(r.status||'open')==='open').length;
+  const verified = USERS.filter(u=>u.verified).length, suspended = USERS.filter(u=>u.status==='suspended').length;
+  const liveMeets = MEETS.filter(m=>m.status==='live').length, openRep = REPORTS.filter(r=>(r.status||'open')==='open').length;
   $('kpiGrid').innerHTML = [
     ['Experts & Users', USERS.length, `${verified} verified • ${suspended} suspended`],
     ['Live Meetings', liveMeets, `${MEETS.length} total scheduled/hosted`],
@@ -617,7 +606,6 @@ function renderDash(){
   $('actFeed').innerHTML = feed.length ? feed.join('') : '<div class="mut">No recent activity.</div>';
 }
 
-/* 2. Users */
 $('uSearch').oninput = $('uDomFilter').onchange = $('uStatFilter').onchange = () => renderUsers();
 function renderUsers(){
   const q = $('uSearch').value.toLowerCase().trim(), d = $('uDomFilter').value, st = $('uStatFilter').value;
@@ -632,8 +620,7 @@ function renderUsers(){
   });
   $('uCount').textContent = `${list.length} of ${USERS.length} experts`;
   $('uBody').innerHTML = list.map(u=>{
-    const susp = u.status==='suspended';
-    const langs = Array.isArray(u.languages) ? u.languages.join(', ') : (u.languages||'—');
+    const susp = u.status==='suspended', langs = Array.isArray(u.languages) ? u.languages.join(', ') : (u.languages||'—');
     return `<tr>
       <td><div class="row"><div class="av">${u.photoURL?`<img src="${esc(safeUrl(u.photoURL))}">`:esc((u.name||u.email||'U')[0].toUpperCase())}</div>
         <div><b>${esc(u.name||'Unnamed')}</b> ${u.verified?'<span class="tag ok">✓ Verified</span>':''}<div class="mut">${esc(u.email||'')}</div></div></div></td>
@@ -659,87 +646,64 @@ window.openUserEdit = uid => {
       <select id="ueRole">${EXPERT_ROLES.map(r=>`<option ${u.role===r?'selected':''}>${esc(r)}</option>`).join('')}</select>
       <select id="ueDom">${Object.entries(DOMAINS).map(([k,v])=>`<option value="${k}" ${u.domain===k?'selected':''}>${esc(v)}</option>`).join('')}</select>
       <input id="ueOrg" class="inp" value="${esc(u.organization||'')}" placeholder="School / Organization"/>
-      <input id="ueLang" class="inp" value="${esc(Array.isArray(u.languages)?u.languages.join(', '):(u.languages||''))}" placeholder="Languages (e.g. Kinyarwanda, English)"/>
+      <input id="ueLang" class="inp" value="${esc(Array.isArray(u.languages)?u.languages.join(', '):(u.languages||''))}" placeholder="Languages"/>
       <input id="ueCountry" class="inp" value="${esc(u.country||'Rwanda')}" placeholder="Country"/>
       <label class="row"><input id="ueVer" type="checkbox" ${u.verified?'checked':''}/> <b>Verified Nursery PhET Expert Badge</b></label>
-      <div class="row" style="justify-content:flex-end;margin-top:6px">
-        <button type="button" class="btn" onclick="closeModal()">Cancel</button>
-        <button class="btn p" type="submit">Save Changes</button>
-      </div>
+      <div class="row" style="justify-content:flex-end;margin-top:6px"><button type="button" class="btn" onclick="closeModal()">Cancel</button><button class="btn p" type="submit">Save Changes</button></div>
     </form>`);
   $('uEditForm').onsubmit = async e => {
     e.preventDefault();
     const langs = $('ueLang').value.split(',').map(s=>s.trim()).filter(Boolean);
-    await updateDoc(doc(db,'users',uid),{
-      name:$('ueName').value.trim(), role:$('ueRole').value, domain:$('ueDom').value,
-      organization:$('ueOrg').value.trim(), languages:langs, country:$('ueCountry').value.trim(), verified:$('ueVer').checked
-    });
+    await updateDoc(doc(db,'users',uid),{name:$('ueName').value.trim(),role:$('ueRole').value,domain:$('ueDom').value,organization:$('ueOrg').value.trim(),languages:langs,country:$('ueCountry').value.trim(),verified:$('ueVer').checked});
     if($('ueVer').checked && !u.verified) notifyUser(uid,'Expert Badge Verified','Your IKAZE CONNECT expert profile has been verified by Admin.','profile');
     closeModal(); toast('Expert profile updated');
   };
 };
-
 window.toggleSuspend = async (uid, isSusp) => {
   await updateDoc(doc(db,'users',uid),{status: isSusp?'active':'suspended'});
-  notifyUser(uid, isSusp?'Account Reinstated':'Account Suspended', isSusp?'Your access has been restored.':'Your account was suspended by an administrator.','overview');
+  notifyUser(uid, isSusp?'Account Reinstated':'Account Suspended', isSusp?'Your access has been restored.':'Your account was suspended by an administrator.','home');
   toast(isSusp?'User reinstated':'User suspended');
 };
-
 window.deleteUser = uid => {
   const u = USERS.find(x=>x.id===uid);
-  openModal(`
-    <h3 style="margin-top:0;color:#fda4af">Remove Expert Account</h3>
-    <p>Delete <b>${esc(u?.name||u?.email||uid)}</b> from the platform directory and working groups?</p>
-    <div class="row" style="justify-content:flex-end;margin-top:14px">
-      <button class="btn" onclick="closeModal()">Cancel</button>
-      <button class="btn d" id="cfDelUser">Delete Permanently</button>
-    </div>`);
+  openModal(`<h3 style="margin-top:0;color:#fda4af">Remove Expert Account</h3><p>Delete <b>${esc(u?.name||u?.email||uid)}</b> from the directory and groups?</p>
+    <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn d" id="cfDelUser">Delete Permanently</button></div>`);
   $('cfDelUser').onclick = async () => {
     await Promise.all(GROUPS.filter(g=>(g.members||[]).includes(uid)).map(g=>updateDoc(doc(db,'groups',g.id),{members:arrayRemove(uid)}).catch(()=>{})));
-    await deleteDoc(doc(db,'users',uid));
-    closeModal(); toast('User removed');
+    await deleteDoc(doc(db,'users',uid)); closeModal(); toast('User removed');
   };
 };
 
-/* 3 & 4. Shared Rich Chat Renderer (Attachments, Voice Notes, Emojis, Reactions, Reply, Edit, Delete) */
 function buildComposer(kind){
-  const p = kind==='dm'?'dm':'grp';
-  const rep = replyCtx[kind], edt = editCtx[kind];
+  const p = kind==='dm'?'dm':'grp', rep = replyCtx[kind], edt = editCtx[kind];
   return `
-    ${rep?`<div class="row" style="justify-content:space-between;background:rgba(56,189,248,.1);padding:5px 9px;border-radius:8px;font-size:12px"><span>Replying to <b>${esc(rep.senderName)}</b>: ${esc((rep.text||'Attachment').slice(0,45))}</span><button onclick="clearCtx('${kind}')">✕</button></div>`:''}
+    ${rep?`<div class="row" style="justify-content:space-between;background:rgba(56,189,248,.1);padding:5px 9px;border-radius:8px;font-size:12px"><span>Replying to <b>${esc(rep.senderName)}</b></span><button onclick="clearCtx('${kind}')">✕</button></div>`:''}
     ${edt?`<div class="row" style="justify-content:space-between;background:rgba(245,158,11,.14);padding:5px 9px;border-radius:8px;font-size:12px"><span>Editing message...</span><button onclick="clearCtx('${kind}')">Cancel</button></div>`:''}
     <div class="comp-row">
       <input type="file" id="${p}File" class="hide" onchange="sendChatFile('${kind}',this)"/>
-      <button class="btn sm" title="Attach any file" onclick="$('${p}File').click()">📎</button>
-      <button class="btn sm" id="${p}Mic" title="Record Voice Note" onclick="toggleVoice('${kind}')">🎙️</button>
-      <button class="btn sm" title="Emoji" onclick="openEmojiPop('${kind}')">😊</button>
+      <button class="btn sm" onclick="$('${p}File').click()">📎</button>
+      <button class="btn sm" id="${p}Mic" onclick="toggleVoice('${kind}')">🎙️</button>
+      <button class="btn sm" onclick="openEmojiPop('${kind}')">😊</button>
       <input type="text" id="${p}Text" class="inp" placeholder="${edt?'Edit message...':'Write a message...'}" value="${edt?esc(edt.text||''):''}" onkeydown="if(event.key==='Enter')sendChat('${kind}')"/>
       <button class="btn sm p" onclick="sendChat('${kind}')">${edt?'Save':'Send'}</button>
     </div>`;
 }
-
 function renderMsgHtml(m, kind, targetId){
   const mine = m.senderId === ME?.uid;
   const rHtml = m.replyTo ? `<div class="msg-reply"><b>${esc(m.replyTo.senderName)}:</b> ${esc((m.replyTo.text||'Attachment').slice(0,60))}</div>` : '';
   let attHtml = '';
   if(m.attachment){
     const u = safeMedia(m.attachment.url || m.attachment.fallbackData);
-    if(u && (m.attachment.type||'').startsWith('image/')) attHtml = `<img class="att-img" src="${esc(u)}" onclick="previewMedia('${esc(u)}','image','${esc(m.attachment.name||'Image')}')"/>`;
+    if(u && (m.attachment.type||'').startsWith('image/')) attHtml = `<img class="att-img" src="${esc(u)}" onclick="previewMedia('${esc(u)}','${esc(m.attachment.name||'Image')}')"/>`;
     else if(u && (m.attachment.type||'').startsWith('video/')) attHtml = `<video class="att-img" controls src="${esc(u)}"></video>`;
     else if(u) attHtml = `<a class="att-file" href="${esc(u)}" target="_blank" rel="noopener">📄 ${esc(m.attachment.name||'Attachment')}</a>`;
   }
   let audHtml = '';
-  if(m.audio?.url){
-    const au = safeMedia(m.audio.url);
-    if(au) audHtml = `<div class="vnote"><span>🎙️</span><audio controls src="${esc(au)}"></audio><button class="btn sm" onclick="const a=this.previousSibling;a.playbackRate=a.playbackRate===1?1.5:1;this.textContent=a.playbackRate+'x'">1x</button></div>`;
-  }
-  const reacts = m.reactions ? Object.entries(m.reactions).filter(([,arr])=>arr?.length).map(([em,arr])=>
-    `<button class="react" onclick="toggleReact('${kind}','${targetId}','${m.id}','${em}')">${em} ${arr.length}</button>`).join('') : '';
+  if(m.audio?.url){ const au = safeMedia(m.audio.url); if(au) audHtml = `<div class="vnote"><span>🎙️</span><audio controls src="${esc(au)}"></audio><button class="btn sm" onclick="const a=this.previousSibling;a.playbackRate=a.playbackRate===1?1.5:1;this.textContent=a.playbackRate+'x'">1x</button></div>`; }
+  const reacts = m.reactions ? Object.entries(m.reactions).filter(([,arr])=>arr?.length).map(([em,arr])=>`<button class="react" onclick="toggleReact('${kind}','${targetId}','${m.id}','${em}')">${em} ${arr.length}</button>`).join('') : '';
   return `<div class="msg ${mine?'me':''}">
     <div class="msg-meta"><b>${esc(m.senderName||'User')}</b><span>${fmtTime(m.createdAt)}</span>${m.edited?'<span>(edited)</span>':''}</div>
-    ${rHtml}
-    ${m.text?`<div>${esc(m.text)}</div>`:''}
-    ${attHtml}${audHtml}
+    ${rHtml}${m.text?`<div>${esc(m.text)}</div>`:''}${attHtml}${audHtml}
     ${reacts?`<div class="reacts">${reacts}</div>`:''}
     <div class="msg-acts">
       <button onclick="setReply('${kind}','${m.id}','${esc(m.senderName||'User')}','${esc((m.text||'').slice(0,50))}')">Reply</button>
@@ -749,53 +713,29 @@ function renderMsgHtml(m, kind, targetId){
     </div>
   </div>`;
 }
-
 window.clearCtx = k => { replyCtx[k]=null; editCtx[k]=null; $(k==='dm'?'dmComp':'grpComp').innerHTML = buildComposer(k); };
 window.setReply = (k,id,senderName,text) => { replyCtx[k]={id,senderName,text}; editCtx[k]=null; $(k==='dm'?'dmComp':'grpComp').innerHTML = buildComposer(k); };
 window.setEdit = (k,id,text) => { editCtx[k]={id,text}; replyCtx[k]=null; $(k==='dm'?'dmComp':'grpComp').innerHTML = buildComposer(k); };
-window.openEmojiPop = k => {
-  openModal(`<h4>Insert Emoji</h4><div class="row">${EMOJIS.map(e=>`<button class="btn" style="font-size:20px" onclick="const inp=$(('${k}'==='dm'?'dm':'grp')+'Text');inp.value+='${e}';closeModal();inp.focus()">${e}</button>`).join('')}</div>`);
-};
-window.pickReact = (k, tid, mid) => {
-  openModal(`<h4>React to Message</h4><div class="row">${EMOJIS.slice(0,6).map(e=>`<button class="btn" style="font-size:20px" onclick="toggleReact('${k}','${tid}','${mid}','${e}');closeModal()">${e}</button>`).join('')}</div>`);
-};
-window.previewMedia = (u, type, name) => openModal(`<h4>${esc(name)}</h4><img src="${esc(u)}" style="width:100%;border-radius:10px"/>`);
-
-function chatDocRef(k, tid, mid){
-  return k==='dm' ? doc(db,'messages',mid) : doc(db,'groups',tid,'messages',mid);
-}
-function chatColRef(k, tid){
-  return k==='dm' ? collection(db,'messages') : collection(db,'groups',tid,'messages');
-}
+window.openEmojiPop = k => openModal(`<h4>Insert Emoji</h4><div class="row">${EMOJIS.map(e=>`<button class="btn" style="font-size:20px" onclick="$('${k==='dm'?'dm':'grp'}Text').value+='${e}';closeModal()">${e}</button>`).join('')}</div>`);
+window.pickReact = (k, tid, mid) => openModal(`<h4>React</h4><div class="row">${EMOJIS.slice(0,6).map(e=>`<button class="btn" style="font-size:20px" onclick="toggleReact('${k}','${tid}','${mid}','${e}');closeModal()">${e}</button>`).join('')}</div>`);
+window.previewMedia = (u, name) => openModal(`<h4>${esc(name)}</h4><img src="${esc(u)}" style="width:100%;border-radius:10px"/>`);
+const chatDocRef = (k,tid,mid) => k==='dm'?doc(db,'messages',mid):doc(db,'groups',tid,'messages',mid);
+const chatColRef = (k,tid) => k==='dm'?collection(db,'messages'):collection(db,'groups',tid,'messages');
 
 window.toggleReact = async (k, tid, mid, em) => {
-  const ref = chatDocRef(k, tid, mid);
-  const snap = await getDoc(ref); if(!snap.exists()) return;
-  const r = snap.data().reactions || {}; const arr = r[em] || [];
-  const next = arr.includes(ME.uid) ? arr.filter(x=>x!==ME.uid) : [...arr, ME.uid];
-  await updateDoc(ref, { [`reactions.${em}`]: next });
+  const ref = chatDocRef(k, tid, mid), snap = await getDoc(ref); if(!snap.exists()) return;
+  const arr = (snap.data().reactions || {})[em] || [];
+  await updateDoc(ref, { [`reactions.${em}`]: arr.includes(ME.uid) ? arr.filter(x=>x!==ME.uid) : [...arr, ME.uid] });
 };
 window.delMsg = async (k, tid, mid) => { await deleteDoc(chatDocRef(k, tid, mid)); toast('Message deleted'); };
-
 window.sendChat = async k => {
-  const inp = $((k==='dm'?'dm':'grp')+'Text');
-  const text = inp.value.trim(); if(!text) return;
-  const tid = k==='dm' ? curDmPeer : curGrpId; if(!tid) return;
-  if(editCtx[k]){
-    await updateDoc(chatDocRef(k, tid, editCtx[k].id), { text, edited:true });
-    editCtx[k] = null;
-  } else {
-    const payload = {
-      senderId: ME.uid, senderName: ME.displayName || ME.email, text, createdAt: serverTimestamp(),
-      ...(replyCtx[k] ? { replyTo: replyCtx[k] } : {})
-    };
-    if(k==='dm'){
-      payload.participants = [ME.uid, tid];
-      payload.participantsKey = [ME.uid, tid].sort().join('_');
-      notifyUser(tid, `Admin Message from ${payload.senderName}`, text.slice(0,80), 'chats');
-    }
-    await addDoc(chatColRef(k, tid), payload);
-    replyCtx[k] = null;
+  const inp = $((k==='dm'?'dm':'grp')+'Text'), text = inp.value.trim(), tid = k==='dm'?curDmPeer:curGrpId;
+  if(!text || !tid) return;
+  if(editCtx[k]){ await updateDoc(chatDocRef(k, tid, editCtx[k].id), { text, edited:true }); editCtx[k] = null; }
+  else {
+    const payload = { senderId: ME.uid, senderName: ME.displayName || ME.email, text, createdAt: serverTimestamp(), ...(replyCtx[k] ? { replyTo: replyCtx[k] } : {}) };
+    if(k==='dm'){ payload.participants = [ME.uid, tid]; payload.participantsKey = [ME.uid, tid].sort().join('_'); notifyUser(tid, `Admin Message from ${payload.senderName}`, text.slice(0,80), 'chats'); }
+    await addDoc(chatColRef(k, tid), payload); replyCtx[k] = null;
   }
   $(k==='dm'?'dmComp':'grpComp').innerHTML = buildComposer(k);
 };
@@ -811,305 +751,141 @@ async function uploadOrFallback(file){
     return { url, name: file.name, type: file.type, size: file.size };
   }
 }
-
 window.sendChatFile = async (k, input) => {
-  const file = input.files?.[0]; if(!file) return;
-  const tid = k==='dm' ? curDmPeer : curGrpId; if(!tid) return;
-  toast('Uploading attachment...');
+  const file = input.files?.[0], tid = k==='dm'?curDmPeer:curGrpId; if(!file||!tid) return;
+  toast('Uploading...');
   try{
     const attachment = await uploadOrFallback(file);
     const payload = { senderId:ME.uid, senderName:ME.displayName||ME.email, text:'', attachment, createdAt:serverTimestamp() };
     if(k==='dm'){ payload.participants=[ME.uid,tid]; payload.participantsKey=[ME.uid,tid].sort().join('_'); notifyUser(tid,'Admin sent an attachment',file.name,'chats'); }
-    await addDoc(chatColRef(k, tid), payload);
-    toast('Attachment sent');
+    await addDoc(chatColRef(k, tid), payload); toast('Attachment sent');
   }catch(err){ toast(err.message); }
   input.value = '';
 };
-
 window.toggleVoice = async k => {
   const btn = $((k==='dm'?'dm':'grp')+'Mic');
-  if(recState.rec && recState.rec.state==='recording'){
-    recState.rec.stop(); btn.textContent = '🎙️'; return;
-  }
+  if(recState.rec && recState.rec.state==='recording'){ recState.rec.stop(); btn.textContent = '🎙️'; return; }
   try{
-    const stream = await navigator.mediaDevices.getUserMedia({audio:true});
-    const rec = new MediaRecorder(stream);
-    recState = { rec, chunks: [], target: k };
+    const stream = await navigator.mediaDevices.getUserMedia({audio:true}), rec = new MediaRecorder(stream);
+    recState = { rec, chunks: [] };
     rec.ondataavailable = e => { if(e.data.size) recState.chunks.push(e.data); };
     rec.onstop = async () => {
       stream.getTracks().forEach(t=>t.stop());
-      const blob = new Blob(recState.chunks, {type:'audio/webm'});
-      const tid = k==='dm' ? curDmPeer : curGrpId; if(!tid) return;
-      const file = new File([blob], `voice_${Date.now()}.webm`, {type:'audio/webm'});
-      try{
-        const up = await uploadOrFallback(file);
-        const payload = { senderId:ME.uid, senderName:ME.displayName||ME.email, text:'', audio:{url:up.url}, createdAt:serverTimestamp() };
-        if(k==='dm'){ payload.participants=[ME.uid,tid]; payload.participantsKey=[ME.uid,tid].sort().join('_'); notifyUser(tid,'Admin Voice Message','New voice note','chats'); }
-        await addDoc(chatColRef(k, tid), payload);
-      }catch(e){ toast(e.message); }
+      const tid = k==='dm'?curDmPeer:curGrpId; if(!tid) return;
+      const file = new File([new Blob(recState.chunks, {type:'audio/webm'})], `voice_${Date.now()}.webm`, {type:'audio/webm'});
+      const up = await uploadOrFallback(file);
+      const payload = { senderId:ME.uid, senderName:ME.displayName||ME.email, text:'', audio:{url:up.url}, createdAt:serverTimestamp() };
+      if(k==='dm'){ payload.participants=[ME.uid,tid]; payload.participantsKey=[ME.uid,tid].sort().join('_'); notifyUser(tid,'Admin Voice Message','New voice note','chats'); }
+      await addDoc(chatColRef(k, tid), payload);
     };
     rec.start(); btn.textContent = '⏹️'; toast('Recording voice note...');
   }catch{ toast('Microphone permission denied'); }
 };
 
-/* 3. DM Threads */
 $('dmSearch').oninput = () => renderDmThreads();
 function renderDmThreads(){
-  const q = $('dmSearch').value.toLowerCase().trim();
-  const map = new Map();
-  ALL_DMS.forEach(m => {
-    const peer = (m.participants||[]).find(id=>id!==ME?.uid) || m.participants?.[0];
-    if(!peer || map.has(peer)) return;
-    map.set(peer, m);
-  });
+  const q = $('dmSearch').value.toLowerCase().trim(), map = new Map();
+  ALL_DMS.forEach(m => { const peer = (m.participants||[]).find(id=>id!==ME?.uid) || m.participants?.[0]; if(peer && !map.has(peer)) map.set(peer, m); });
   let html = '';
   map.forEach((last, peerId) => {
-    const u = USERS.find(x=>x.id===peerId);
-    const name = u?.name || u?.email || peerId.slice(0,8);
+    const u = USERS.find(x=>x.id===peerId), name = u?.name || u?.email || peerId.slice(0,8);
     if(q && !name.toLowerCase().includes(q)) return;
-    html += `<button class="titem ${curDmPeer===peerId?'on':''}" onclick="startDm('${peerId}')">
-      <div class="av">${esc(name[0].toUpperCase())}</div>
-      <div style="min-width:0;flex:1"><div style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(name)}</div>
-      <div class="mut" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(last.text||(last.attachment?'📎 Attachment':'🎙️ Voice'))}</div></div>
-    </button>`;
+    html += `<button class="titem ${curDmPeer===peerId?'on':''}" onclick="startDm('${peerId}')"><div class="av">${esc(name[0].toUpperCase())}</div><div style="min-width:0;flex:1"><div style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(name)}</div><div class="mut" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(last.text||(last.attachment?'📎 Attachment':'🎙️ Voice'))}</div></div></button>`;
   });
   $('dmThreads').innerHTML = html || '<div class="mut" style="padding:14px">No DM threads yet. Click + New DM.</div>';
 }
-
-window.openNewDmModal = () => {
-  openModal(`<h3>Start Private Message</h3><div class="grid" style="gap:6px;max-height:55vh;overflow-y:auto">${USERS.filter(u=>u.id!==ME.uid).map(u=>`
-    <button class="titem" onclick="closeModal();startDm('${u.id}')"><div class="av">${esc((u.name||u.email||'U')[0].toUpperCase())}</div><div><b>${esc(u.name||u.email)}</b><div class="mut">${esc(u.role||'Expert')}</div></div></button>`).join('')}</div>`);
-};
-
+window.openNewDmModal = () => openModal(`<h3>Start Private Message</h3><div class="grid" style="gap:6px;max-height:55vh;overflow-y:auto">${USERS.filter(u=>u.id!==ME.uid).map(u=>`<button class="titem" onclick="closeModal();startDm('${u.id}')"><div class="av">${esc((u.name||u.email||'U')[0].toUpperCase())}</div><div><b>${esc(u.name||u.email)}</b><div class="mut">${esc(u.role||'Expert')}</div></div></button>`).join('')}</div>`);
 window.startDm = peerId => {
   go('chats'); curDmPeer = peerId;
   const u = USERS.find(x=>x.id===peerId);
   $('dmPeerTitle').textContent = u?.name || u?.email || peerId;
   $('dmPeerMeta').textContent = u ? `${u.role||'Expert'} • ${u.country||'Africa'}` : '';
-  $('dmSplit').classList.add('chat-open');
-  $('dmComp').classList.remove('hide'); $('dmComp').innerHTML = buildComposer('dm');
+  $('dmSplit').classList.add('chat-open'); $('dmComp').classList.remove('hide'); $('dmComp').innerHTML = buildComposer('dm');
   renderDmThreads();
   if(unsubDm) unsubDm();
   const key = [ME.uid, peerId].sort().join('_');
-  unsubDm = onSnapshot(query(collection(db,'messages'), orderBy('createdAt','asc')), s => {
-    const list = s.docs.map(d=>({id:d.id,...d.data()})).filter(m=>m.participantsKey===key || ((m.participants||[]).includes(ME.uid)&&(m.participants||[]).includes(peerId)));
-    const box = $('dmMsgs');
-    box.innerHTML = list.length ? list.map(m=>renderMsgHtml(m,'dm',peerId)).join('') : '<div class="mut" style="margin:auto">No messages yet. Say hello!</div>';
+  unsubDm = onSnapshot(collection(db,'messages'), s => {
+    const list = s.docs.map(d=>({id:d.id,...d.data()})).filter(m=>m.participantsKey===key || ((m.participants||[]).includes(ME.uid)&&(m.participants||[]).includes(peerId))).sort((a,b)=>(a.createdAt?.seconds||0)-(b.createdAt?.seconds||0));
+    const box = $('dmMsgs'); box.innerHTML = list.length ? list.map(m=>renderMsgHtml(m,'dm',peerId)).join('') : '<div class="mut" style="margin:auto">No messages yet. Say hello!</div>';
     box.scrollTop = box.scrollHeight;
-  });
+  }, onSnapErr('dm-thread'));
 };
 
-/* 4. Working Groups */
 function renderGroups(){
-  $('grpList').innerHTML = GROUPS.map(g=>`
-    <button class="titem ${curGrpId===g.id?'on':''}" onclick="openGroup('${g.id}')">
-      <div class="av">#</div>
-      <div style="min-width:0;flex:1"><b>${esc(g.name)}</b><div class="mut">${(g.members||[]).length} members • ${esc(DOMAINS[g.domain]||g.domain||'General')}</div></div>
-    </button>`).join('') || '<div class="mut" style="padding:14px">No groups yet.</div>';
+  $('grpList').innerHTML = GROUPS.map(g=>`<button class="titem ${curGrpId===g.id?'on':''}" onclick="openGroup('${g.id}')"><div class="av">#</div><div style="min-width:0;flex:1"><b>${esc(g.name)}</b><div class="mut">${(g.members||[]).length} members • ${esc(DOMAINS[g.domain]||g.domain||'General')}</div></div></button>`).join('') || '<div class="mut" style="padding:14px">No groups yet.</div>';
 }
 window.openGroup = gid => {
   curGrpId = gid; const g = GROUPS.find(x=>x.id===gid); if(!g) return;
-  $('grpTitle').textContent = g.name;
-  $('grpHeadActs').innerHTML = `<button class="btn sm d" onclick="delGroup('${gid}')">Delete</button>`;
-  $('grpSplit').classList.add('chat-open');
-  $('grpComp').classList.remove('hide'); $('grpComp').innerHTML = buildComposer('grp');
+  $('grpTitle').textContent = g.name; $('grpHeadActs').innerHTML = `<button class="btn sm d" onclick="delGroup('${gid}')">Delete</button>`;
+  $('grpSplit').classList.add('chat-open'); $('grpComp').classList.remove('hide'); $('grpComp').innerHTML = buildComposer('grp');
   renderGroups();
   if(unsubGrp) unsubGrp();
   unsubGrp = onSnapshot(query(collection(db,'groups',gid,'messages'), orderBy('createdAt','asc')), s => {
-    const box = $('grpMsgs');
-    box.innerHTML = s.docs.length ? s.docs.map(d=>renderMsgHtml({id:d.id,...d.data()},'grp',gid)).join('') : '<div class="mut" style="margin:auto">No group messages yet.</div>';
+    const box = $('grpMsgs'); box.innerHTML = s.docs.length ? s.docs.map(d=>renderMsgHtml({id:d.id,...d.data()},'grp',gid)).join('') : '<div class="mut" style="margin:auto">No group messages yet.</div>';
     box.scrollTop = box.scrollHeight;
-  });
+  }, onSnapErr('group-chat'));
 };
 window.openGroupModal = () => {
-  openModal(`<h3>Create Working Group</h3><form id="gForm" class="grid" style="gap:10px">
-    <input id="gName" class="inp" placeholder="Group Name (e.g. Kinyarwanda Counting Sim Team)" required/>
-    <select id="gDom">${Object.entries(DOMAINS).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join('')}</select>
-    <textarea id="gDesc" class="inp" rows="2" placeholder="Purpose..."></textarea>
-    <div class="row" style="justify-content:flex-end"><button type="button" class="btn" onclick="closeModal()">Cancel</button><button class="btn p" type="submit">Create</button></div>
-  </form>`);
-  $('gForm').onsubmit = async e => {
-    e.preventDefault();
-    await addDoc(collection(db,'groups'),{name:$('gName').value.trim(),domain:$('gDom').value,description:$('gDesc').value.trim(),members:[ME.uid],createdBy:ME.uid,createdAt:serverTimestamp()});
-    closeModal(); toast('Working group created');
-  };
+  openModal(`<h3>Create Working Group</h3><form id="gForm" class="grid" style="gap:10px"><input id="gName" class="inp" placeholder="Group Name" required/><select id="gDom">${Object.entries(DOMAINS).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join('')}</select><textarea id="gDesc" class="inp" rows="2" placeholder="Purpose..."></textarea><div class="row" style="justify-content:flex-end"><button type="button" class="btn" onclick="closeModal()">Cancel</button><button class="btn p" type="submit">Create</button></div></form>`);
+  $('gForm').onsubmit = async e => { e.preventDefault(); await addDoc(collection(db,'groups'),{name:$('gName').value.trim(),domain:$('gDom').value,description:$('gDesc').value.trim(),members:[ME.uid],createdBy:ME.uid,createdAt:serverTimestamp()}); closeModal(); toast('Working group created'); };
 };
 window.delGroup = async gid => { await deleteDoc(doc(db,'groups',gid)); curGrpId=null; $('grpComp').classList.add('hide'); $('grpMsgs').innerHTML=''; toast('Group deleted'); };
 
-/* 5. Live Meets */
 $('mFilter').onchange = () => renderMeets();
 function renderMeets(){
-  const f = $('mFilter').value;
-  const list = MEETS.filter(m => !f || m.status === f);
+  const f = $('mFilter').value, list = MEETS.filter(m => !f || m.status === f);
   $('meetGrid').innerHTML = list.map(m => {
     const live = m.status === 'live';
-    return `<div class="card">
-      <div class="row" style="justify-content:space-between">
-        <span class="tag ${live?'live':(m.status==='cancelled'?'bad':'')}">${live?'● LIVE NOW':esc(m.status||'scheduled')}</span>
-        <span class="mut">${fmtKigali(m.scheduledAt)}</span>
-      </div>
-      <h3 style="margin:10px 0 4px">${esc(m.title)}</h3>
-      <div class="mut">${esc(DOMAINS[m.domain]||m.domain||'All Domains')} • Host: ${esc(m.hostName||'Admin')}</div>
+    return `<div class="card"><div class="row" style="justify-content:space-between"><span class="tag ${live?'live':(m.status==='cancelled'?'bad':'')}">${live?'● LIVE NOW':esc(m.status||'scheduled')}</span><span class="mut">${fmtKigali(m.scheduledAt)}</span></div>
+      <h3 style="margin:10px 0 4px">${esc(m.title)}</h3><div class="mut">${esc(DOMAINS[m.domain]||m.domain||'All Domains')} • Host: ${esc(m.hostName||'Admin')}</div>
       ${m.agenda?`<p class="mut" style="margin:8px 0">${esc(m.agenda)}</p>`:''}
-      <div class="row" style="margin-top:12px">
-        ${live?`<a class="btn sm p" href="dashboard.html?section=meet&join=${m.id}">Enter Room ↗</a><button class="btn sm warn" onclick="setMeetStat('${m.id}','ended')">End Live</button>`:`<button class="btn sm ok" onclick="setMeetStat('${m.id}','live')">Go Live</button>`}
-        <button class="btn sm d" onclick="delMeet('${m.id}')">Delete</button>
-      </div>
-    </div>`;
+      <div class="row" style="margin-top:12px">${live?`<a class="btn sm p" href="dashboard.html?section=meet&join=${m.id}">Enter Room ↗</a><button class="btn sm warn" onclick="setMeetStat('${m.id}','ended')">End Live</button>`:`<button class="btn sm ok" onclick="setMeetStat('${m.id}','live')">Go Live</button>`}<button class="btn sm d" onclick="delMeet('${m.id}')">Delete</button></div></div>`;
   }).join('') || '<div class="card mut">No meetings found.</div>';
 }
 window.setMeetStat = async (id, status) => { await updateDoc(doc(db,'meetings',id),{status}); toast(`Meeting marked ${status}`); };
 window.delMeet = async id => { await deleteDoc(doc(db,'meetings',id)); toast('Meeting deleted'); };
 window.openMeetModal = () => {
-  openModal(`<h3>Start or Schedule Meeting</h3><form id="mForm" class="grid" style="gap:10px">
-    <input id="mTitle" class="inp" placeholder="Meeting Title" required/>
-    <select id="mDom">${Object.entries(DOMAINS).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join('')}</select>
-    <input id="mWhen" class="inp" type="datetime-local"/>
-    <textarea id="mAgenda" class="inp" rows="2" placeholder="Agenda / PhET Nursery Simulation focus"></textarea>
-    <label class="row"><input id="mLiveNow" type="checkbox" checked/> <b>Start LIVE NOW immediately</b></label>
-    <div class="row" style="justify-content:flex-end"><button type="button" class="btn" onclick="closeModal()">Cancel</button><button class="btn p" type="submit">Create Meet</button></div>
-  </form>`);
-  $('mForm').onsubmit = async e => {
-    e.preventDefault();
-    const live = $('mLiveNow').checked;
-    const when = $('mWhen').value ? new Date($('mWhen').value) : new Date();
-    await addDoc(collection(db,'meetings'),{
-      title:$('mTitle').value.trim(), domain:$('mDom').value, agenda:$('mAgenda').value.trim(),
-      scheduledAt:when, status:live?'live':'scheduled', hostId:ME.uid, hostName:ME.displayName||ME.email, createdAt:serverTimestamp()
-    });
-    closeModal(); toast(live?'Meeting is LIVE NOW':'Meeting scheduled');
-  };
+  openModal(`<h3>Start or Schedule Meeting</h3><form id="mForm" class="grid" style="gap:10px"><input id="mTitle" class="inp" placeholder="Meeting Title" required/><select id="mDom">${Object.entries(DOMAINS).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join('')}</select><input id="mWhen" class="inp" type="datetime-local"/><textarea id="mAgenda" class="inp" rows="2" placeholder="Agenda"></textarea><label class="row"><input id="mLiveNow" type="checkbox" checked/> <b>Start LIVE NOW immediately</b></label><div class="row" style="justify-content:flex-end"><button type="button" class="btn" onclick="closeModal()">Cancel</button><button class="btn p" type="submit">Create Meet</button></div></form>`);
+  $('mForm').onsubmit = async e => { e.preventDefault(); const live = $('mLiveNow').checked; await addDoc(collection(db,'meetings'),{title:$('mTitle').value.trim(),domain:$('mDom').value,agenda:$('mAgenda').value.trim(),scheduledAt:$('mWhen').value?new Date($('mWhen').value):new Date(),status:live?'live':'scheduled',hostId:ME.uid,hostName:ME.displayName||ME.email,createdAt:serverTimestamp()}); closeModal(); toast(live?'Meeting is LIVE NOW':'Meeting scheduled'); };
 };
 
-/* 6. Sim Lab (Projects) */
 $('sDomFilter').onchange = $('sStageFilter').onchange = () => renderSims();
 function renderSims(){
-  const d = $('sDomFilter').value, st = $('sStageFilter').value;
-  const list = SIMS.filter(s => (!d || s.domain===d) && (!st || s.stage===st));
-  $('simGrid').innerHTML = list.map(s => `
-    <div class="card">
-      <div class="row" style="justify-content:space-between">
-        <span class="tag">${esc(s.stage||'Prototype')}</span>
-        <span class="tag ok">${esc(s.ageGroup||'Nursery')}</span>
-      </div>
-      <h3 style="margin:10px 0 4px">${esc(s.title)}</h3>
-      <div class="mut">${esc(s.lang||'Kinyarwanda / EN')} • ${s.offlineReady?'Offline-Ready':'Online'} • ${esc(s.cname||'Community')}</div>
-      <p class="mut" style="margin:8px 0">${esc(s.summary||'')}</p>
-      <div class="row" style="margin-top:10px">
-        ${safeUrl(s.simUrl)?`<button class="btn sm p" onclick="previewSim('${esc(safeUrl(s.simUrl))}','${esc(s.title)}')">Test Sandbox</button>`:''}
-        <button class="btn sm" onclick="viewReviews('${s.cid}','${s.id}')">Reviews (${(s.reviews||[]).length})</button>
-        <button class="btn sm d" onclick="delSim('${s.cid}','${s.id}')">Delete</button>
-      </div>
-    </div>`).join('') || '<div class="card mut">No simulations in Sim Lab yet.</div>';
+  const d = $('sDomFilter').value, st = $('sStageFilter').value, list = SIMS.filter(s => (!d || s.domain===d) && (!st || s.stage===st));
+  $('simGrid').innerHTML = list.map(s => `<div class="card"><div class="row" style="justify-content:space-between"><span class="tag">${esc(s.stage||'Prototype')}</span><span class="tag ok">${esc(s.ageGroup||'Nursery')}</span></div><h3 style="margin:10px 0 4px">${esc(s.title)}</h3><div class="mut">${esc(s.lang||'Kinyarwanda / EN')} • ${s.offlineReady?'Offline-Ready':'Online'} • ${esc(s.cname||'Community')}</div><p class="mut" style="margin:8px 0">${esc(s.summary||'')}</p><div class="row" style="margin-top:10px">${safeUrl(s.simUrl)?`<button class="btn sm p" onclick="previewSim('${esc(safeUrl(s.simUrl))}','${esc(s.title)}')">Test Sandbox</button>`:''}<button class="btn sm" onclick="viewReviews('${s.cid}','${s.id}')">Reviews (${(s.reviews||[]).length})</button><button class="btn sm d" onclick="delSim('${s.cid}','${s.id}')">Delete</button></div></div>`).join('') || '<div class="card mut">No simulations in Sim Lab yet.</div>';
 }
 window.previewSim = (url, title) => openModal(`<h3>${esc(title)} — Sandbox</h3><iframe src="${esc(url)}" style="width:100%;height:65vh;border:1px solid var(--line);border-radius:10px;background:#fff" sandbox="allow-scripts allow-same-origin"></iframe>`, true);
-window.viewReviews = (cid, id) => {
-  const s = SIMS.find(x=>x.id===id && x.cid===cid);
-  const revs = s?.reviews || [];
-  openModal(`<h3>Educator Reviews — ${esc(s?.title||'')}</h3>${revs.length?revs.map(r=>`<div class="card" style="margin-bottom:8px"><b>${esc(r.name)}</b> (${'★'.repeat(r.rating||5)})<div class="mut">${esc(r.comment)}</div></div>`).join(''):'<div class="mut">No educator reviews yet.</div>'}`);
-};
+window.viewReviews = (cid, id) => { const s = SIMS.find(x=>x.id===id && x.cid===cid); const revs = s?.reviews || []; openModal(`<h3>Educator Reviews — ${esc(s?.title||'')}</h3>${revs.length?revs.map(r=>`<div class="card" style="margin-bottom:8px"><b>${esc(r.name)}</b> (${'★'.repeat(r.rating||5)})<div class="mut">${esc(r.comment)}</div></div>`).join(''):'<div class="mut">No educator reviews yet.</div>'}`); };
 window.delSim = async (cid, id) => { await deleteDoc(doc(db,'communities',cid,'items',id)); SIMS=SIMS.filter(x=>x.id!==id); renderSims(); toast('Simulation deleted'); };
 window.openSimModal = () => {
   if(!COMMS.length) return toast('Create a community first');
-  openModal(`<h3>Add Nursery Simulation</h3><form id="simForm" class="grid" style="gap:10px">
-    <select id="siComm">${COMMS.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select>
-    <input id="siTitle" class="inp" placeholder="Simulation Title (e.g. Counting Bananas 1-10)" required/>
-    <select id="siDom">${Object.entries(DOMAINS).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join('')}</select>
-    <select id="siAge"><option>Nursery 1 (3-4y)</option><option>Nursery 2 (4-5y)</option><option>Nursery 3 (5-6y)</option><option>All Nursery</option></select>
-    <input id="siLang" class="inp" value="Kinyarwanda, English" placeholder="Languages"/>
-    <select id="siStage"><option>Prototype</option><option>Classroom Pilot</option><option>Published</option></select>
-    <input id="siUrl" class="inp" type="url" placeholder="HTML5 / PhET Embed URL (https://...)"/>
-    <textarea id="siSum" class="inp" rows="2" placeholder="Pedagogical objective..."></textarea>
-    <label class="row"><input id="siOff" type="checkbox" checked/> Offline-Ready HTML5 Bundle</label>
-    <div class="row" style="justify-content:flex-end"><button type="button" class="btn" onclick="closeModal()">Cancel</button><button class="btn p" type="submit">Add to Sim Lab</button></div>
-  </form>`);
-  $('simForm').onsubmit = async e => {
-    e.preventDefault();
-    const cid = $('siComm').value;
-    await addDoc(collection(db,'communities',cid,'items'),{
-      title:$('siTitle').value.trim(), domain:$('siDom').value, ageGroup:$('siAge').value, lang:$('siLang').value.trim(),
-      stage:$('siStage').value, simUrl:$('siUrl').value.trim(), summary:$('siSum').value.trim(), offlineReady:$('siOff').checked,
-      authorId:ME.uid, authorName:ME.displayName||ME.email, reviews:[], createdAt:serverTimestamp()
-    });
-    closeModal(); toast('Simulation added');
-  };
+  openModal(`<h3>Add Nursery Simulation</h3><form id="simForm" class="grid" style="gap:10px"><select id="siComm">${COMMS.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select><input id="siTitle" class="inp" placeholder="Simulation Title" required/><select id="siDom">${Object.entries(DOMAINS).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join('')}</select><select id="siAge"><option>Nursery 1 (3-4y)</option><option>Nursery 2 (4-5y)</option><option>Nursery 3 (5-6y)</option><option>All Nursery</option></select><input id="siLang" class="inp" value="Kinyarwanda, English"/><select id="siStage"><option>Prototype</option><option>Classroom Pilot</option><option>Published</option></select><input id="siUrl" class="inp" type="url" placeholder="HTML5 / PhET URL"/><textarea id="siSum" class="inp" rows="2" placeholder="Objective..."></textarea><label class="row"><input id="siOff" type="checkbox" checked/> Offline-Ready Bundle</label><div class="row" style="justify-content:flex-end"><button type="button" class="btn" onclick="closeModal()">Cancel</button><button class="btn p" type="submit">Add</button></div></form>`);
+  $('simForm').onsubmit = async e => { e.preventDefault(); await addDoc(collection(db,'communities',$('siComm').value,'items'),{title:$('siTitle').value.trim(),domain:$('siDom').value,ageGroup:$('siAge').value,lang:$('siLang').value.trim(),stage:$('siStage').value,simUrl:$('siUrl').value.trim(),summary:$('siSum').value.trim(),offlineReady:$('siOff').checked,authorId:ME.uid,authorName:ME.displayName||ME.email,reviews:[],createdAt:serverTimestamp()}); closeModal(); toast('Simulation added'); };
 };
 
-/* 7. Communities & Polls */
 function renderComms(){
   $('commGrid').innerHTML = COMMS.map(c => {
     const pend = c.pendingMembers || [];
-    return `<div class="card">
-      <div class="row" style="justify-content:space-between"><b>${esc(c.name)}</b><span class="tag">${(c.members||[]).length} members</span></div>
-      <div class="mut" style="margin:6px 0">${esc(c.description||'')}</div>
-      ${pend.length?`<div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--line)"><b style="font-size:12px">Pending (${pend.length}):</b>${pend.map(uid=>`<div class="row" style="justify-content:space-between;margin-top:5px"><span class="mut">${esc(USERS.find(u=>u.id===uid)?.name||uid.slice(0,8))}</span><div class="row"><button class="btn sm ok" onclick="approveJoin('${c.id}','${uid}',true)">Approve</button><button class="btn sm d" onclick="approveJoin('${c.id}','${uid}',false)">Reject</button></div></div>`).join('')}</div>`:''}
-      <div class="row" style="margin-top:10px"><button class="btn sm d" onclick="delComm('${c.id}')">Delete</button></div>
-    </div>`;
+    return `<div class="card"><div class="row" style="justify-content:space-between"><b>${esc(c.name)}</b><span class="tag">${(c.members||[]).length} members</span></div><div class="mut" style="margin:6px 0">${esc(c.description||'')}</div>${pend.length?`<div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--line)"><b style="font-size:12px">Pending (${pend.length}):</b>${pend.map(uid=>`<div class="row" style="justify-content:space-between;margin-top:5px"><span class="mut">${esc(USERS.find(u=>u.id===uid)?.name||uid.slice(0,8))}</span><div class="row"><button class="btn sm ok" onclick="approveJoin('${c.id}','${uid}',true)">Approve</button><button class="btn sm d" onclick="approveJoin('${c.id}','${uid}',false)">Reject</button></div></div>`).join('')}</div>`:''}<div class="row" style="margin-top:10px"><button class="btn sm d" onclick="delComm('${c.id}')">Delete</button></div></div>`;
   }).join('') || '<div class="card mut">No communities yet.</div>';
-
-  $('postGrid').innerHTML = POSTS.slice(0,12).map(p => `
-    <div class="card">
-      <div class="row" style="justify-content:space-between"><span class="tag">${esc(p.postType||'Update')}</span><span class="mut">${esc(p.cname)} • ${fmtTime(p.createdAt)}</span></div>
-      <div style="margin:8px 0"><b>${esc(p.authorName||'Member')}:</b> ${esc(p.content||'')}</div>
-      ${safeMedia(p.imageUrl)?`<img class="att-img" src="${esc(safeMedia(p.imageUrl))}"/>`:''}
-      ${p.poll?`<div style="margin-top:8px;padding:8px;background:rgba(255,255,255,.04);border-radius:9px"><b>Poll: ${esc(p.poll.question)}</b>${(p.poll.options||[]).map(o=>`<div class="mut">• ${esc(o.text)}: <b>${(o.votes||[]).length} votes</b></div>`).join('')}</div>`:''}
-      <div class="row" style="margin-top:10px"><button class="btn sm d" onclick="delPost('${p.cid}','${p.id}')">Remove Post</button></div>
-    </div>`).join('') || '<div class="card mut">No recent posts.</div>';
+  $('postGrid').innerHTML = POSTS.slice(0,12).map(p => `<div class="card"><div class="row" style="justify-content:space-between"><span class="tag">${esc(p.postType||'Update')}</span><span class="mut">${esc(p.cname)} • ${fmtTime(p.createdAt)}</span></div><div style="margin:8px 0"><b>${esc(p.authorName||'Member')}:</b> ${esc(p.content||'')}</div>${safeMedia(p.imageUrl)?`<img class="att-img" src="${esc(safeMedia(p.imageUrl))}"/>`:''}${p.poll?`<div style="margin-top:8px;padding:8px;background:rgba(255,255,255,.04);border-radius:9px"><b>Poll: ${esc(p.poll.question)}</b>${(p.poll.options||[]).map(o=>`<div class="mut">• ${esc(o.text)}: <b>${(o.votes||[]).length} votes</b></div>`).join('')}</div>`:''}<div class="row" style="margin-top:10px"><button class="btn sm d" onclick="delPost('${p.cid}','${p.id}')">Remove Post</button></div></div>`).join('') || '<div class="card mut">No recent posts.</div>';
 }
-window.approveJoin = async (cid, uid, ok) => {
-  await updateDoc(doc(db,'communities',cid), ok ? {pendingMembers:arrayRemove(uid), members:arrayUnion(uid)} : {pendingMembers:arrayRemove(uid)});
-  if(ok) notifyUser(uid,'Community Approved','You have been accepted into a domain community.','comms');
-  toast(ok?'Approved':'Rejected');
-};
+window.approveJoin = async (cid, uid, ok) => { await updateDoc(doc(db,'communities',cid), ok ? {pendingMembers:arrayRemove(uid), members:arrayUnion(uid)} : {pendingMembers:arrayRemove(uid)}); if(ok) notifyUser(uid,'Community Approved','You have been accepted into a domain community.','comms'); toast(ok?'Approved':'Rejected'); };
 window.delComm = async cid => { await deleteDoc(doc(db,'communities',cid)); toast('Community deleted'); };
 window.delPost = async (cid, pid) => { await deleteDoc(doc(db,'communities',cid,'posts',pid)); POSTS=POSTS.filter(x=>x.id!==pid); renderComms(); toast('Post removed'); };
 window.openCommModal = () => {
-  openModal(`<h3>New Domain Community</h3><form id="cForm" class="grid" style="gap:10px">
-    <input id="cName" class="inp" placeholder="Community Name" required/>
-    <select id="cDom">${Object.entries(DOMAINS).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join('')}</select>
-    <textarea id="cDesc" class="inp" rows="2" placeholder="Description"></textarea>
-    <div class="row" style="justify-content:flex-end"><button type="button" class="btn" onclick="closeModal()">Cancel</button><button class="btn p" type="submit">Create</button></div>
-  </form>`);
-  $('cForm').onsubmit = async e => {
-    e.preventDefault();
-    await addDoc(collection(db,'communities'),{name:$('cName').value.trim(),domain:$('cDom').value,description:$('cDesc').value.trim(),members:[ME.uid],pendingMembers:[],createdAt:serverTimestamp()});
-    closeModal(); toast('Community created');
-  };
+  openModal(`<h3>New Domain Community</h3><form id="cForm" class="grid" style="gap:10px"><input id="cName" class="inp" placeholder="Community Name" required/><select id="cDom">${Object.entries(DOMAINS).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join('')}</select><textarea id="cDesc" class="inp" rows="2" placeholder="Description"></textarea><div class="row" style="justify-content:flex-end"><button type="button" class="btn" onclick="closeModal()">Cancel</button><button class="btn p" type="submit">Create</button></div></form>`);
+  $('cForm').onsubmit = async e => { e.preventDefault(); await addDoc(collection(db,'communities'),{name:$('cName').value.trim(),domain:$('cDom').value,description:$('cDesc').value.trim(),members:[ME.uid],pendingMembers:[],createdAt:serverTimestamp()}); closeModal(); toast('Community created'); };
 };
 
-/* 8. Reports & System */
-window.setModTab = t => {
-  $('modRep').classList.toggle('hide', t!=='rep');
-  $('modSys').classList.toggle('hide', t!=='sys');
-  $('tabRepBtn').className = 'btn ' + (t==='rep'?'p':'');
-  $('tabSysBtn').className = 'btn ' + (t==='sys'?'p':'');
-};
+window.setModTab = t => { $('modRep').classList.toggle('hide', t!=='rep'); $('modSys').classList.toggle('hide', t!=='sys'); $('tabRepBtn').className = 'btn ' + (t==='rep'?'p':''); $('tabSysBtn').className = 'btn ' + (t==='sys'?'p':''); };
 function renderReports(){
-  $('modRep').innerHTML = REPORTS.map(r => `
-    <div class="card">
-      <div class="row" style="justify-content:space-between"><span class="tag ${r.status==='resolved'?'ok':(r.status==='dismissed'?'':'bad')}">${esc(r.status||'open')}</span><span class="mut">${fmtTime(r.createdAt)}</span></div>
-      <h4 style="margin:8px 0 4px">${esc(r.reason||'Reported Content')}</h4>
-      <div class="mut">Reporter: ${esc(r.reporterName||r.reporterId||'User')} • Target: ${esc(r.targetType||'item')}</div>
-      <div class="row" style="margin-top:10px">
-        <button class="btn sm ok" onclick="setRep('${r.id}','resolved')">Resolve</button>
-        <button class="btn sm" onclick="setRep('${r.id}','dismissed')">Dismiss</button>
-        <button class="btn sm d" onclick="delRep('${r.id}')">Delete</button>
-      </div>
-    </div>`).join('') || '<div class="card mut">Reports queue is clean.</div>';
+  $('modRep').innerHTML = REPORTS.map(r => `<div class="card"><div class="row" style="justify-content:space-between"><span class="tag ${r.status==='resolved'?'ok':(r.status==='dismissed'?'':'bad')}">${esc(r.status||'open')}</span><span class="mut">${fmtTime(r.createdAt)}</span></div><h4 style="margin:8px 0 4px">${esc(r.reason||'Reported Content')}</h4><div class="mut">Reporter: ${esc(r.reporterName||r.reporterId||'User')} • Target: ${esc(r.targetType||'item')}</div><div class="row" style="margin-top:10px"><button class="btn sm ok" onclick="setRep('${r.id}','resolved')">Resolve</button><button class="btn sm" onclick="setRep('${r.id}','dismissed')">Dismiss</button><button class="btn sm d" onclick="delRep('${r.id}')">Delete</button></div></div>`).join('') || '<div class="card mut">Reports queue is clean.</div>';
 }
 window.setRep = async (id, status) => { await updateDoc(doc(db,'reports',id),{status}); toast(`Report ${status}`); };
 window.delRep = async id => { await deleteDoc(doc(db,'reports',id)); toast('Report deleted'); };
-
-window.exportJson = () => {
-  const blob = new Blob([JSON.stringify({exportedAt:new Date().toISOString(),users:USERS,meets:MEETS,communities:COMMS,sims:SIMS,reports:REPORTS},null,2)],{type:'application/json'});
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `ikaze_backup_${Date.now()}.json`; a.click();
-};
-window.wipeDms = async () => {
-  if($('wipeConfirm').value.trim() !== 'WIPE') return toast('Type WIPE exactly to confirm');
-  const snap = await getDocs(collection(db,'messages'));
-  const batch = writeBatch(db); snap.docs.forEach(d=>batch.delete(d.ref));
-  await batch.commit(); $('wipeConfirm').value = ''; toast('All DM chats wiped');
-};
+window.exportJson = () => { const blob = new Blob([JSON.stringify({exportedAt:new Date().toISOString(),users:USERS,meets:MEETS,communities:COMMS,sims:SIMS,reports:REPORTS},null,2)],{type:'application/json'}); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `ikaze_backup_${Date.now()}.json`; a.click(); };
+window.wipeDms = async () => { if($('wipeConfirm').value.trim() !== 'WIPE') return toast('Type WIPE exactly to confirm'); const snap = await getDocs(collection(db,'messages')); const batch = writeBatch(db); snap.docs.forEach(d=>batch.delete(d.ref)); await batch.commit(); $('wipeConfirm').value = ''; toast('All DM chats wiped'); };
 
 function openModal(html, wide=false){ $('modal').innerHTML=html; $('modal').className='modal'+(wide?' wide':''); $('mbg').classList.add('on'); }
 window.closeModal = () => { $('mbg').classList.remove('on'); $('modal').innerHTML=''; };
